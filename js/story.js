@@ -107,13 +107,13 @@ function build() {
   teardown(); var myBuild = buildToken;
   var vh = innerHeight, k = story.clientWidth / W;
   var maxInk = Math.max.apply(null, BEATS.map(function (b) { return WORDS[b[0]].bbox[2] - WORDS[b[0]].bbox[0]; }));
-  var SC = MOB ? .92 * W / maxInk : .40, XH = 100 * SC, X = XH;
+  var SC = MOB ? .80 * W / maxInk : .40, XH = 100 * SC, X = XH; /* mobile: words leave a lane on the right for the trail to run down */
   var PITCH = MOB ? 500 : 600, TOP = MOB ? 190 : 250, TAIL = MOB ? 340 : 300;
   var H = TOP + 5 * PITCH + TAIL;
   var SW = Math.max(STEM * SC, 1.8 / k); /* ONE stroke width for words, connectors, crossbars, i-dot rings, CTA loop */
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, story);
   svg.style.pointerEvents = 'none';
-  story.style.overflowX = MOB ? 'clip' : ''; /* mobile: the line runs off the right edge and comes back in from the left */
+  story.style.overflowX = MOB ? 'clip' : ''; /* mobile: the trail turns round just off the left edge */
   snapStory();
 
   /* copy blocks first (their rects constrain the connectors) */
@@ -125,7 +125,7 @@ function build() {
     var bt = document.createElement('div'); bt.className = 'bt';
     bt.innerHTML = '<h2>' + b[2] + '</h2><p>' + b[3] + '</p>';
     var under = MOB || left;
-    if (MOB) { bt.style.top = ((base + Math.max(bb[3], 0) * SC + 56) / H * 100) + '%'; bt.style.left = '5%'; bt.style.width = '78%'; }
+    if (MOB) { bt.style.top = ((base + Math.max(bb[3], 0) * SC + 56) / H * 100) + '%'; bt.style.left = '5%'; bt.style.width = '72%'; }
     else { bt.style.top = ((base + (under ? Math.max(bb[3], 0) * SC + 40 : 0) + 34) / H * 100) + '%'; bt.style.left = '6%'; bt.style.width = '26%'; }
     story.appendChild(bt);
     var sx = bt.offsetLeft / k, sy = bt.offsetTop / k;
@@ -171,9 +171,13 @@ function build() {
   function exitWps(i) { /* leave the word along its own exit stroke, crest wide, then turn clockwise into a long descent */
     var wd = words[i], E = wd.exit, T0 = wd.T0, dx = E[0] + 2.4 * X;
     if (wd.under) dx = Math.max(dx, wd.rect[2] + .8 * X);
-    if (MOB) dx = E[0] + 2.3 * X;
-    dx = Math.min(dx, W - 36 - (MOB ? .6 * X : 0));
-    return [[E[0], E[1], T0[0], T0[1], .5, .45], wp(E[0] + (MOB ? .95 : 1.1) * X, E[1] - (MOB ? 1.2 : 1.4) * X, 1, 0, .5, .5), wp(dx, E[1] + .2 * X, MOB ? .12 : .3, .95, .5, .5)];
+    if (MOB) { /* crest, then turn down into the lane right of the copy */
+      dx = Math.min(W - 22, Math.max(E[0] + 1.6 * X, wd.rect[2] + 1.3 * X));
+      var cw = dx - E[0];
+      return [[E[0], E[1], T0[0], T0[1], .5, .45], wp(E[0] + Math.min(.95 * X, .55 * cw), E[1] - Math.min(X, .5 * cw), 1, 0, .5, .5), wp(dx, E[1] + .5 * X, .05, 1, .5, .5)];
+    }
+    dx = Math.min(dx, W - 36);
+    return [[E[0], E[1], T0[0], T0[1], .5, .45], wp(E[0] + 1.1 * X, E[1] - 1.4 * X, 1, 0, .5, .5), wp(dx, E[1] + .2 * X, .3, .95, .5, .5)];
   }
   function intoWps(nx, rl) { /* the scoop that arrives at the next word's entry point from the left, below: wide radii, tangent into the first stroke */
     var P = nx.P, TP = nx.TP, B;
@@ -233,28 +237,19 @@ function build() {
     w.push(wp(tg[0], tg[1], tg[2], tg[3], .4, .4));
     return w;
   }
-  /* mobile: no reversal. The line leaves the word along its exit stroke, runs off the right edge (a pen lift), and re-enters from the left edge at the next word's baseline straight into its lead-in */
-  function endB(wd) {
-    var off = W + 14, w, tg;
-    if (cta) {
-      var ccx = (cta.x0 + cta.x1) / 2, ccy = (cta.y0 + cta.y1) / 2, ra = (cta.x1 - cta.x0) / 2 + 26, rb = (cta.y1 - cta.y0) / 2 + 17, LP = [];
-      for (var s2 = 0; s2 <= 66; s2++) {
-        var u = s2 / 66 * 1.15, th = Math.PI / 2 + u * 2 * Math.PI, rr2 = 1 + .09 * u;
-        LP.push([ccx + ra * rr2 * Math.cos(th), ccy + rb * rr2 * Math.sin(th) + 2 * Math.sin(th * 2)]);
-      }
-      loop = cr(LP); var ls = loop[0][0], lt = unit(loop[0][0], loop[0][1]);
-      w = [wp(off, ls[1] + .4 * X, -1, -.08, .4, .4), wp(ls[0], ls[1], lt[0], lt[1], .4, .4)];
-    } else {
-      var y1 = Math.max(wd.rect[3] + 1.5 * X, wd.base + 3 * X);
-      w = [wp(off, y1, -1, .1, .4, .4), wp(W * .56 + 1.5 * X, y1 + .55 * (H - 4 - y1), -.45, .89, .4, .4), wp(W * .56, H - 4, 0, 1, .4, .4)];
-    }
-    return chain(w);
-  }
+  /* mobile: a visible trail. The line crests off the word, runs down the lane right of the copy, turns under it and sweeps
+     left across the screen, leaving the left edge above the next word; it comes back in from the left edge on the next word's
+     baseline (the short turn-around off-screen is a pen lift). The last word runs down the lane to the CTA loop / page tail. */
   function mobConn(i) {
-    var wd = words[i], nx = words[i + 1], E = wd.exit, T = wd.T0, A = straight(E, T, (W + 14 - E[0]) / Math.max(.3, T[0])), Ae = A[0][3], Bc;
-    if (nx) { var Ls = nx.P[0] + 14, B0 = [nx.P[0] - nx.TP[0] * Ls, nx.P[1] - nx.TP[1] * Ls]; Bc = straight(B0, nx.TP, Ls); } else Bc = endB(wd);
-    var Bs = Bc[0][0];
-    conns[i] = { cubs: A.concat([[Ae, Ae, Bs, Bs]], Bc), wps: [], retr: 0, n0: A.length + 1 + Bc.length, J: A.length };
+    var wd = words[i], nx = words[i + 1], w = exitWps(i), A;
+    if (!nx) { w = endWps(i); A = chain(w); conns[i] = { cubs: A, wps: w, retr: 0, n0: A.length }; return; }
+    var xr = w[2][0], yb = Math.max(wd.rect[3] - .2 * X, w[2][1] + 1.5 * X);
+    var yOut = nx.base + nx.D.bbox[1] * SC - .9 * X;
+    w.push(wp(xr - .3 * X, yb, -.1, 1, .27, .5));  /* leaning gently down the lane, then ... */
+    w.push(wp(-16, yOut, -.96, .28, .45, .45));    /* ... one wide, round swoosh under the copy that flattens as it leaves the left edge */
+    A = chain(w);
+    var Ae = A[A.length - 1][3], Ls = nx.P[0] + 14, B0 = [nx.P[0] - nx.TP[0] * Ls, nx.P[1] - nx.TP[1] * Ls], Bc = straight(B0, nx.TP, Ls), Bs = Bc[0][0];
+    conns[i] = { cubs: A.concat([[Ae, Ae, Bs, Bs]], Bc), wps: w, retr: 0, n0: A.length + 1 + Bc.length, J: A.length };
   }
   words.forEach(function (wd, i) {
     var w, cubs, nx = words[i + 1], retr = 0;
