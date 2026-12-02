@@ -7,7 +7,7 @@
 :root{--bg:#fafaf7;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--pen:#16a34a}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw 30px;pointer-events:none;background:linear-gradient(var(--bg) 55%,rgba(250,250,247,0))}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;pointer-events:none;background:rgba(250,250,247,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(15,17,21,.04),0 8px 30px rgba(15,17,21,.04)}
 .top img{height:20px;pointer-events:auto}
 .top .prog{width:120px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
 .top .prog i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
