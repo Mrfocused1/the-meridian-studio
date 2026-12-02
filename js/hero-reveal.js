@@ -58,8 +58,8 @@
   var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 150); }).observe(hero);
 
   var x = 0, y = 0, lx = 0, ly = 0, has = false, lastInput = -1e9, running = false, visible = true, lastFrame = 0;
-  var autopilot = !fine; // touch devices: self-drawing drift whenever nobody is touching
-  var AUTO_AFTER = 2200;  // ms of no touch before the autopilot takes over again
+  var autopilot = true;   // all devices: self-drawing drift whenever nobody is moving the mouse or touching
+  var AUTO_AFTER = 2200;  // ms of no input before the autopilot takes over again
 
   function stamp(px, py, R) {
     var g = c.createRadialGradient(px, py, 0, px, py, R);
@@ -101,8 +101,9 @@
   hero.addEventListener('pointermove', function (e) {
     var b = hero.getBoundingClientRect();
     x = e.clientX - b.left; y = e.clientY - b.top;
-    if (!has) { lx = x; ly = y; has = true; }
-    lastInput = performance.now();
+    var now = performance.now();
+    if (!has || now - lastInput > AUTO_AFTER) { lx = x; ly = y; has = true; } // taking over from the autopilot: no streak across
+    lastInput = now;
     start();
   }, { passive: true });
   hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') has = false; });
