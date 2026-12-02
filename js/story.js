@@ -105,7 +105,7 @@ function build() {
   teardown(); var myBuild = buildToken;
   var vh = innerHeight, k = story.clientWidth / W;
   var maxInk = Math.max.apply(null, BEATS.map(function (b) { return WORDS[b[0]].bbox[2] - WORDS[b[0]].bbox[0]; }));
-  var SC = MOB ? .70 * W / maxInk : .40, XH = 100 * SC, X = XH;
+  var SC = MOB ? .58 * W / maxInk : .40, XH = 100 * SC, X = XH;
   var PITCH = MOB ? 500 : 600, TOP = MOB ? 190 : 250, TAIL = MOB ? 340 : 300;
   var H = TOP + 5 * PITCH + TAIL;
   var SW = Math.max(STEM * SC, 1.8 / k); /* ONE stroke width for words, connectors, crossbars, i-dot rings, CTA loop */
@@ -116,12 +116,12 @@ function build() {
   var rects = [], words = [];
   BEATS.forEach(function (b, i) {
     var wd0 = WORDS[b[0]], left = MOB ? true : i % 2 === 0, base = TOP + i * PITCH, bb = wd0.bbox, w = (bb[2] - bb[0]) * SC;
-    var x = MOB ? W * .15 - bb[0] * SC : (left ? W * .12 - bb[0] * SC : W * .82 - bb[2] * SC);
+    var x = MOB ? W * .19 - bb[0] * SC : (left ? W * .15 - bb[0] * SC : W * .82 - bb[2] * SC);
     var bt = document.createElement('div'); bt.className = 'bt';
     bt.innerHTML = '<h2>' + b[2] + '</h2><p>' + b[3] + '</p>';
     var under = MOB || left;
-    if (MOB) { bt.style.top = ((base + Math.max(bb[3], 0) * SC + 26) / H * 100) + '%'; bt.style.left = '5%'; bt.style.width = '78%'; }
-    else { bt.style.top = ((base + (under ? Math.max(bb[3], 0) * SC : 0) + 34) / H * 100) + '%'; bt.style.left = '6%'; bt.style.width = '26%'; }
+    if (MOB) { bt.style.top = ((base + Math.max(bb[3], 0) * SC + 56) / H * 100) + '%'; bt.style.left = '5%'; bt.style.width = '78%'; }
+    else { bt.style.top = ((base + (under ? Math.max(bb[3], 0) * SC + 40 : 0) + 34) / H * 100) + '%'; bt.style.left = '6%'; bt.style.width = '26%'; }
     story.appendChild(bt);
     var sx = bt.offsetLeft / k, sy = bt.offsetTop / k;
     var rc = [sx, sy, sx + bt.offsetWidth / k, sy + bt.offsetHeight / k];
@@ -154,47 +154,56 @@ function build() {
     wd.cubs = wordCubs(wd.D.d, SC, wd.x, wd.base);
     wd.start = wd.cubs[0][0]; wd.startTan = wd.D.startTan;
     var lc = wd.cubs[wd.cubs.length - 1]; wd.exit = lc[3]; wd.T0 = wd.D.endTan;
-    if (wd.D.lead) { var lp = wd.D.lead.pt; wd.P = [wd.x + lp[0] * SC, wd.base + lp[1] * SC]; wd.TP = wd.D.lead.tan; wd.leadN = wd.D.lead.n; }
+    if (wd.D.lead) { var lp = wd.D.lead.pt; wd.P = [wd.x + lp[0] * SC, wd.base + lp[1] * SC]; wd.TP = wd.D.lead.tan; wd.leadN = wd.D.lead.n;
+      var LN = { websites: 2 }[wd.key]; /* enter the w nearer its tip so the approach is a soft diagonal instead of a vertical run up its stem */
+      if (LN) { var lc2 = wd.cubs[LN - 1]; wd.P = lc2[3]; wd.TP = unit(lc2[3], lc2[2]); wd.leadN = LN; } }
     else { wd.P = wd.start; wd.TP = wd.startTan; wd.leadN = 0; }
   });
 
   /* ---------- connectors: waypoint chains of cubic Hermite segments (exact tangents at every waypoint) ---------- */
   var conns = [], loop = null;
   function wp(x, y, tx, ty, h0, h1) { var t = nrm([tx, ty]); return [x, y, t[0], t[1], h0, h1]; }
-  function exitWps(i) { /* leave the word along its own exit stroke, crest, turn clockwise */
-    var wd = words[i], E = wd.exit, T0 = wd.T0, dx = E[0] + 1.6 * X;
+  function exitWps(i) { /* leave the word along its own exit stroke, crest wide, then turn clockwise into a long descent */
+    var wd = words[i], E = wd.exit, T0 = wd.T0, dx = E[0] + 2.4 * X;
     if (wd.under) dx = Math.max(dx, wd.rect[2] + .8 * X);
-    dx = Math.min(dx, W - 26);
-    return [[E[0], E[1], T0[0], T0[1], .45, .4], wp(E[0] + .75 * X, E[1] - .95 * X, 1, 0, .4, .4), wp(dx, E[1] - .1 * X, dx > W - 60 ? .08 : .35, .94, .4, .4)];
+    if (MOB) dx = E[0] + 1.7 * X;
+    dx = Math.min(dx, W - 40);
+    return [[E[0], E[1], T0[0], T0[1], .5, .45], wp(E[0] + (MOB ? .8 : 1.1) * X, E[1] - (MOB ? 1.2 : 1.4) * X, 1, 0, .5, .5), wp(dx, E[1] + .2 * X, .3, .95, .5, .5)];
   }
-  function intoWps(nx, rl) { /* the J / swing that arrives at the next word's entry point from the left, below */
-    var P = nx.P, TP = nx.TP, mob = MOB;
-    var bo = mob ? ([-1.1, .3]) : (rl ? [-1.7, .75] : [-1.8, .25]), B = [P[0] + bo[0] * X, P[1] + (bo[1] + (MOB && TP[1] < -.95 ? .6 : 0)) * X];
-    var hh = rl && !MOB ? [.45, .45] : MOB ? [.4, .4] : [.4, .35]; return [wp(B[0], B[1], 1, 0, hh[0], hh[0]), wp(P[0], P[1], TP[0], TP[1], hh[1], hh[1])];
+  function intoWps(nx, rl) { /* the scoop that arrives at the next word's entry point from the left, below: wide radii, tangent into the first stroke */
+    var P = nx.P, TP = nx.TP, B;
+    if (MOB) B = [P[0] - 1.2 * X, P[1] + (TP[1] < -.95 ? 1.1 : .8) * X];
+    else B = [P[0] - (rl ? 1.9 : 2.2) * X, P[1] + (rl ? .9 : .8) * X];
+    if (!MOB || rl) return [wp(P[0], P[1], TP[0], TP[1], .62, .62)];
+    return [wp(B[0], B[1], 1, 0, .6, .6), wp(P[0], P[1], TP[0], TP[1], .55, .55)];
   }
-  function ltr(i) { /* left word -> right word: one long S down the middle, swing in from the left */
+  function ltr(i) { /* left word -> right word: one long S down the middle, wide scoop in from the left */
     var w = exitWps(i), nx = words[i + 1], P = nx.P;
-    w.push(wp(P[0] - 3.0 * X, P[1] - 1.0 * X, .4, .92, .35, .4));
+    w.push(wp(P[0] - 4.4 * X, P[1] - 2.8 * X, .5, .87, .55, .6));
     return w.concat(intoWps(nx));
   }
-  function rtl(i) { /* right word (desktop) or any word (mobile) -> next word on the left: down the margin, wave left, J into the next word */
+  function rtl(i) { /* right word (desktop) or any word (mobile) -> next word on the left: long diagonal sweep, shallow wave, wide round scoop into the next word */
     var wd = words[i], nx = words[i + 1], w = exitWps(i), Dn = w[2], P = nx.P;
     var yLow = Math.max(wd.rect[3], wd.base + Math.max(wd.D.bbox[3], 0) * SC), nTop = nx.base + nx.D.bbox[1] * SC;
-    var yr = (yLow + nTop) / 2, xr = Math.min(W - 24, Dn[0] + .3 * X);
-    var xL = Math.max(MOB ? 18 : 22, nx.ink[0] - (MOB ? 1.5 : 2.0) * X), r = (MOB ? .8 : 1.6) * X, By = P[1] + (MOB ? .7 : .85) * X;
-    w.push(wp(xr, yr - 2 * X, 0, 1, .4, .4));
-    w.push(wp(xr - 2 * X, yr, -1, 0, .4, .4));
-    var xm1 = xr * .62 + xL * .38 + r * .2, xm2 = xr * .35 + xL * .65;
-    w.push(wp(xm1, yr + .5 * X, -1, 0, .4, .4));
-    w.push(wp(xm2, yr - .5 * X, -1, 0, .4, .4));
-    w.push(wp(xL + r, yr, -1, 0, .4, .4));
-    w.push(wp(xL, yr + r, 0, 1, .4, .4));
-    w.push(wp(xL, By - (MOB ? 1.1 : 1.4) * X, 0, 1, .4, .4));
+    var yr = (yLow + nTop) / 2, xr = MOB ? Math.min(W - 22, Math.max(Dn[0] + .3 * X, wd.rect[2] + .9 * X)) : Math.min(W - 30, Dn[0] + .3 * X);
+    var xL = Math.max(MOB ? 24 : 28, nx.ink[0] - (MOB ? 3 : 2.4) * X);
+    if (MOB) {
+      w.push(wp(xr, Dn[1] + 2.2 * X, -.1, 1, .45, .45));
+      w.push(wp(xr - 2.6 * X, yr - .2 * X, -1, .3, .45, .45));
+      w.push(wp((xr + xL) / 2, yr + .7 * X, -1, -.12, .45, .45));
+      w.push(wp(xL + 2.2 * X, yr - .05 * X, -1, .1, .45, .45));
+    } else {
+      w.push(wp(xr, Dn[1] + 2.6 * X, -.12, 1, .5, .5));
+      w.push(wp(W * .80, yr - .5 * X, -1, .35, .5, .5));
+      w.push(wp(W * .52, yr + .55 * X, -1, -.1, .5, .5));
+      w.push(wp(W * .27, yr - .1 * X, -1, .05, .5, .5));
+    }
+    w.push(wp(xL, P[1] - (MOB ? 3 : 3.4) * X, MOB ? 0 : .12, 1, .5, .6));
     return w.concat(intoWps(nx, true));
   }
   function endWps(i) { /* growth: leave, then run to the CTA loop (or the tail on the home page) */
     var w = exitWps(i), Dn = w[2], wd = words[i];
-    var xr = Math.min(W - 24, Dn[0] + .3 * X), tg;
+    var xr = MOB ? Math.min(W - 22, Math.max(Dn[0] + .3 * X, wd.rect[2] + .9 * X)) : Math.min(W - 24, Dn[0] + .3 * X), tg;
     if (cta) {
       var ccx = (cta.x0 + cta.x1) / 2, ccy = (cta.y0 + cta.y1) / 2, ra = (cta.x1 - cta.x0) / 2 + 26, rb = (cta.y1 - cta.y0) / 2 + 17, LP = [];
       for (var s = 0; s <= 66; s++) {
@@ -367,7 +376,7 @@ function build() {
       r.edge = Math.min.apply(null, pts.map(function (p) { return Math.min(p[0], W - p[0]); }));
       /* R3 distance from word centrelines */
       m = 1e9;
-      pts.forEach(function (p) { if (p[2] < .9 * X || (nx && tot - p[2] < .9 * X)) return; wl.forEach(function (w, wi) { for (var a = 0; a < w.length; a++) { var d = Math.hypot(p[0] - w[a][0], p[1] - w[a][1]); if (d < m) { m = d; r.inkAt = [Math.round(p[0]), Math.round(p[1]), wi, Math.round(p[2] / X * 10) / 10]; } } }); });
+      pts.forEach(function (p) { if (p[2] < .9 * X || (nx && tot - p[2] < 1.8 * X)) return; wl.forEach(function (w, wi) { for (var a = 0; a < w.length; a++) { var d = Math.hypot(p[0] - w[a][0], p[1] - w[a][1]); if (d < m) { m = d; r.inkAt = [Math.round(p[0]), Math.round(p[1]), wi, Math.round(p[2] / X * 10) / 10]; } } }); });
       r.ink = (m - SW) / X; /* needs >= .55 */
       /* cross */
       var cx = 0, mine = pts, oth = [];
