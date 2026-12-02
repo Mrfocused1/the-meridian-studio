@@ -58,7 +58,8 @@
   var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 150); }).observe(hero);
 
   var x = 0, y = 0, lx = 0, ly = 0, has = false, lastInput = -1e9, running = false, visible = true, lastFrame = 0;
-  var autopilot = !fine; // touch devices: gentle self-drawing drift so the effect is visible
+  var autopilot = !fine; // touch devices: self-drawing drift whenever nobody is touching
+  var AUTO_AFTER = 2200;  // ms of no touch before the autopilot takes over again
 
   function stamp(px, py, R) {
     var g = c.createRadialGradient(px, py, 0, px, py, R);
@@ -70,10 +71,11 @@
     if (!running) return;
     var dt = lastFrame ? now - lastFrame : 16.67; lastFrame = now;
     var idle = now - lastInput;
-    if (autopilot) {
-      x = w * (0.5 + 0.36 * Math.sin(now * 0.00045) + 0.06 * Math.sin(now * 0.0017));
-      y = h * (0.5 + 0.3 * Math.sin(now * 0.0007 + 1) + 0.05 * Math.cos(now * 0.0021));
-      if (!has) { lx = x; ly = y; has = true; }
+    if (autopilot && idle > AUTO_AFTER) {
+      var ax = w * (0.5 + 0.36 * Math.sin(now * 0.00045) + 0.06 * Math.sin(now * 0.0017));
+      var ay = h * (0.5 + 0.3 * Math.sin(now * 0.0007 + 1) + 0.05 * Math.cos(now * 0.0021));
+      if (!has) { x = lx = ax; y = ly = ay; has = true; }
+      else { var k = Math.min(1, (idle - AUTO_AFTER) / 1500) * 0.08 + 0.02; x += (ax - x) * k; y += (ay - y) * k; } // glide from the finger onto the drift path
       idle = 0;
     }
     c.globalCompositeOperation = 'source-over';
@@ -103,7 +105,18 @@
     lastInput = performance.now();
     start();
   }, { passive: true });
-  hero.addEventListener('pointerleave', function () { has = false; });
+  hero.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') has = false; });
+
+  // touch: drag a finger across the hero to reveal (scrolling still works; nothing is prevented)
+  function touchAt(t, fresh) {
+    var b = hero.getBoundingClientRect();
+    x = t.clientX - b.left; y = t.clientY - b.top;
+    if (fresh || !has) { lx = x; ly = y; has = true; }
+    lastInput = performance.now();
+    start();
+  }
+  hero.addEventListener('touchstart', function (e) { if (e.touches[0]) touchAt(e.touches[0], true); }, { passive: true });
+  hero.addEventListener('touchmove', function (e) { if (e.touches[0]) touchAt(e.touches[0], false); }, { passive: true });
 
   new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && autopilot) start(); }, { threshold: 0 }).observe(hero);
   document.addEventListener('visibilitychange', function () { if (!document.hidden && autopilot) start(); });
