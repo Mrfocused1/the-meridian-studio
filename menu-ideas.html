@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu button — 10 ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--pen:#16a34a;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;padding:56px 4vw 100px}
+.top{max-width:1240px;margin:0 auto 40px}
+.top h1{font-size:clamp(2rem,4vw,3rem);font-weight:600;letter-spacing:-.04em}
+.top p{color:var(--mut);margin-top:8px}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:34px 28px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.lbl{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--acc)}
+.desc{color:var(--mut);font-size:.92rem;margin:6px 0 12px;min-height:2.6em}
+
+/* stage */
+.stage{position:relative;height:420px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);isolation:isolate}
+.bar{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;z-index:6;pointer-events:none}
+.bar>*{pointer-events:auto}
+.bar img{height:17px;transition:filter .4s}
+.ph{position:absolute;left:24px;bottom:26px;font-size:1.65rem;font-weight:600;letter-spacing:-.035em;line-height:1.05;max-width:72%}
+.ph small{display:block;font-size:.8rem;font-weight:500;letter-spacing:0;color:var(--mut);margin-top:10px}
+.tg{background:none;border:0;cursor:pointer;color:var(--fg);font:inherit;position:relative;-webkit-tap-highlight-color:transparent}
+.tg:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:50%}
+.scrim{position:absolute;inset:0;z-index:3;background:rgba(15,17,21,.14);opacity:0;pointer-events:none;transition:opacity .5s;display:none}
+.open .scrim{opacity:1;pointer-events:auto}
+.panel{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:center;padding:74px 28px 28px;pointer-events:none}
+.open .panel{pointer-events:auto}
+.panel ul{list-style:none}
+.panel a{color:var(--fg);text-decoration:none;font-size:1.9rem;font-weight:600;letter-spacing:-.035em;line-height:1.28;display:inline-flex;align-items:baseline;gap:10px;position:relative}
+.panel .n,.panel .u{display:none}
+.panel .n{font-size:.72rem;letter-spacing:.1em;color:var(--acc);font-weight:600}
+.sw{display:block;height:1.2em;line-height:1.2em;overflow:hidden}
+.sw i{display:block;font-style:normal;transition:transform .5s var(--ease)}
+.sw b{display:block;font-weight:600}
+.open .sw i{transform:translateY(-1.2em)}
+
+/* 01 pen scribble */
+.v1 .tg{width:44px;height:44px}
+.v1 .tg svg{width:44px;height:44px;overflow:visible}
+.v1 .tg path{fill:none;stroke:var(--fg);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:1;transform-box:fill-box}
+.v1 .l{stroke-dashoffset:0;transition:stroke-dashoffset .3s ease}
+.v1 .l2{transition-delay:.06s}
+.v1 .x{stroke-dashoffset:1;transition:stroke-dashoffset .35s ease}
+.v1.open .l{stroke-dashoffset:1}
+.v1.open .x1{stroke-dashoffset:0;transition-delay:.25s}
+.v1.open .x2{stroke-dashoffset:0;transition-delay:.42s}
+.v1:not(.open) .tg:hover .l1{animation:wig .7s ease}
+.v1:not(.open) .tg:hover .l2{animation:wig .7s ease .08s}
+@keyframes wig{30%{transform:translateX(3px) rotate(-3deg)}65%{transform:translateX(-2px) rotate(2deg)}}
+.v1 .panel{background:var(--bg);opacity:0;transition:opacity .35s}
+.v1.open .panel{opacity:1}
+.v1 .panel li{overflow:hidden;padding-bottom:4px}
+.v1 .panel a{transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.7,.2,1) calc(.15s + var(--i)*.05s)}
+.v1.open .panel a{transform:none}
+.v1 .panel .u{display:block;position:absolute;left:-4px;right:-4px;bottom:-2px;height:12px;width:calc(100% + 8px);overflow:visible}
+.v1 .u path{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+.v1 .panel a:hover .u path{stroke-dashoffset:0}
+
+/* 02 word + hand-drawn loop */
+.v2 .tg{height:44px;padding:0 18px;font-size:.95rem}
+.v2 .tg .loop{position:absolute;inset:-2px -8px;width:calc(100% + 16px);height:calc(100% + 4px);overflow:visible;pointer-events:none}
+.v2 .loop path{fill:none;stroke:var(--acc);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.v2 .tg:hover .loop path,.v2.open .loop path{stroke-dashoffset:0}
+.v2 .panel{background:var(--bg2);clip-path:inset(0 0 100% 0);transition:clip-path .75s var(--ease)}
+.v2.open .panel{clip-path:inset(0 0 0 0)}
+.v2 .panel a{opacity:0;transform:translateY(22px);transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.v2.open .panel a{opacity:1;transform:none;transition-delay:calc(.35s + var(--i)*.06s)}
+.v2 .panel a:hover{color:var(--acc)}
+
+/* 03 two dots → drawer */
+.v3 .tg{width:44px;height:44px}
+.v3 .d{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:3px;background:var(--fg);transition:width .45s var(--ease),height .45s var(--ease),transform .45s var(--ease),background .3s}
+.v3 .d1{transform:translate(-50%,-50%) translateY(-5px)}
+.v3 .d2{transform:translate(-50%,-50%) translateY(5px);background:var(--pen)}
+.v3 .tg:hover .d{width:22px}
+.v3.open .d{width:22px;height:2px;background:var(--fg)}
+.v3.open .d1{transform:translate(-50%,-50%) rotate(45deg)}
+.v3.open .d2{transform:translate(-50%,-50%) rotate(-45deg)}
+.v3 .scrim{display:block}
+.v3 .panel{left:auto;width:62%;background:rgba(250,250,247,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-left:1px solid var(--line);transform:translateX(101%);transition:transform .65s var(--ease)}
+.v3.open .panel{transform:none}
+.v3 .panel .n{display:inline}
+.v3 .panel a{font-size:1.55rem;opacity:0;transform:translateX(30px);transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1),color .2s}
+.v3.open .panel a{opacity:1;transform:none;transition-delay:calc(.25s + var(--i)*.05s),calc(.25s + var(--i)*.05s),0s}
+.v3 .panel a:hover{color:var(--acc)}
+
+/* 04 teal blob */
+.v4 .tg{width:44px;height:44px;border-radius:50%;background:var(--acc);transition:background .4s,transform .3s}
+.v4 .tg:hover{transform:scale(1.08)}
+.v4 .tg i{position:absolute;left:14px;width:16px;height:1.6px;background:#fff;transition:transform .45s var(--ease),background .4s}
+.v4 .tg i:nth-child(1){top:18.5px}.v4 .tg i:nth-child(2){top:24px}
+.v4.open .tg{background:#fff}
+.v4.open .tg i{background:var(--acc)}
+.v4.open .tg i:nth-child(1){transform:translateY(2.75px) rotate(45deg)}
+.v4.open .tg i:nth-child(2){transform:translateY(-2.75px) rotate(-45deg)}
+.v4 .blob{position:absolute;top:20px;right:22px;width:44px;height:44px;border-radius:50%;background:var(--acc);transform:scale(0);transition:transform .8s var(--ease);z-index:3}
+.v4.open .blob{transform:scale(34)}
+.v4.open .bar img{filter:brightness(0) invert(1)}
+.v4 .panel a{color:#fff;opacity:0;transform:translateY(16px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.v4.open .panel a{opacity:1;transform:none;transition-delay:calc(.4s + var(--i)*.05s)}
+.v4 .panel a:hover{opacity:.7}
+
+/* 05 uneven lines → split curtain */
+.v5 .tg{width:44px;height:44px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:5px;padding-right:10px}
+.v5 .tg i{display:block;height:2px;border-radius:2px;background:var(--fg);transition:width .4s var(--ease),transform .45s var(--ease),opacity .3s}
+.v5 .tg i:nth-child(1){width:24px}.v5 .tg i:nth-child(2){width:13px}.v5 .tg i:nth-child(3){width:18px}
+.v5 .tg:hover i{width:24px}
+.v5.open .tg i{width:24px}
+.v5.open .tg i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.v5.open .tg i:nth-child(2){opacity:0;transform:scaleX(0)}
+.v5.open .tg i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.v5 .panel{align-items:center;text-align:center}
+.v5 .panel::before,.v5 .panel::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--bg2);z-index:-1;transition:transform .7s var(--ease)}
+.v5 .panel::before{top:0;transform:translateY(-100%)}
+.v5 .panel::after{bottom:0;transform:translateY(100%)}
+.v5.open .panel::before,.v5.open .panel::after{transform:none}
+.v5 .panel li{overflow:hidden}
+.v5 .panel a{transform:translateY(110%);transition:transform .6s cubic-bezier(.2,.7,.2,1),color .2s}
+.v5.open .panel a{transform:none;transition-delay:calc(.35s + var(--i)*.05s),0s}
+.v5 .panel a::before,.v5 .panel a::after{content:"";width:0;height:2px;background:var(--acc);align-self:center;transition:width .35s var(--ease)}
+.v5 .panel a:hover::before,.v5 .panel a:hover::after{width:22px}
+
+/* 06 dynamic island */
+.v6 .island{position:absolute;top:16px;right:16px;z-index:6;width:104px;height:44px;border-radius:22px;background:var(--fg);color:#fafaf7;overflow:hidden;transition:width .65s cubic-bezier(.5,-.15,.2,1.15),height .65s cubic-bezier(.5,-.15,.2,1.15),border-radius .65s;box-shadow:0 10px 30px rgba(15,17,21,.18)}
+.v6.open .island{width:300px;height:318px;border-radius:28px}
+.v6 .tg{color:#fafaf7;height:44px;padding:0 18px;display:flex;align-items:center;gap:10px;font-size:.9rem;width:100%}
+.v6 .dot{width:8px;height:8px;border-radius:50%;background:var(--pen);flex:none;animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}50%{box-shadow:0 0 0 5px rgba(22,163,74,0)}}
+.v6 .panel{position:static;display:block;padding:8px 18px 18px}
+.v6 .panel a{color:#fafaf7;font-size:1.45rem;line-height:1.45;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .3s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.v6.open .panel a{opacity:1;transform:none;transition-delay:calc(.3s + var(--i)*.05s)}
+.v6 .panel a:hover{color:#7fd3a0}
+
+/* 07 3x3 dots → X, app tiles */
+.v7 .tg{width:44px;height:44px;display:grid;grid-template-columns:repeat(3,4px);gap:4px;place-content:center;transition:transform .5s var(--ease)}
+.v7 .tg i{width:4px;height:4px;border-radius:50%;background:var(--fg);transition:transform .4s var(--ease),opacity .3s,background .3s}
+.v7 .tg:hover{transform:rotate(90deg)}
+.v7 .tg:hover i:nth-child(5){background:var(--pen)}
+.v7.open .tg{transform:rotate(180deg)}
+.v7.open .tg i:nth-child(2n){transform:scale(0);opacity:0}
+.v7.open .tg i:nth-child(5){background:var(--pen)}
+.v7 .panel{background:var(--bg);opacity:0;transition:opacity .35s;justify-content:flex-start;padding-top:80px}
+.v7.open .panel{opacity:1}
+.v7 .panel ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v7 .panel li:last-child{grid-column:span 2}
+.v7 .panel a{display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;font-size:1.2rem;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;opacity:0;transform:translateY(16px) scale(.88);transition:opacity .3s,transform .55s cubic-bezier(.3,1.5,.5,1),border-color .2s,box-shadow .2s}
+.v7.open .panel a{opacity:1;transform:none;transition-delay:calc(.1s + var(--i)*.06s),calc(.1s + var(--i)*.06s),0s,0s}
+.v7 .panel a:hover{border-color:var(--acc);box-shadow:0 8px 24px rgba(11,138,130,.12)}
+.v7 .panel .n{display:inline}
+
+/* 08 rolling letters → dark outline panel */
+.v8 .tg{height:44px;padding:0 6px;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transition:color .4s}
+.v8 .roll{position:relative;display:block;height:1.2em;line-height:1.2em;overflow:hidden}
+.v8 .row{display:flex;white-space:pre}
+.v8 .row+.row{position:absolute;right:0;top:0}
+.v8 .row span{display:inline-block;transition:transform .45s var(--ease);transition-delay:calc(var(--j)*.03s)}
+.v8 .row+.row span{transform:translateY(110%)}
+.v8.open .row:first-child span{transform:translateY(-110%)}
+.v8.open .row+.row span{transform:none}
+.v8 .tg::after{content:"";position:absolute;left:6px;right:calc(6px + .22em);bottom:8px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.v8 .tg:hover::after{transform:scaleX(1);transform-origin:left}
+.v8.open .tg{color:#fafaf7}
+.v8.open .bar img{filter:brightness(0) invert(1)}
+.v8 .panel{background:var(--fg);transform:translateX(-101%);transition:transform .7s var(--ease)}
+.v8.open .panel{transform:none}
+.v8 .panel a{font-size:2.4rem;line-height:1.12;color:transparent;-webkit-text-stroke:1px rgba(250,250,247,.75);opacity:0;transform:translateX(-40px);transition:opacity .4s,transform .6s cubic-bezier(.2,.7,.2,1),color .25s}
+.v8.open .panel a{opacity:1;transform:none;transition-delay:calc(.3s + var(--i)*.05s),calc(.3s + var(--i)*.05s),0s}
+.v8 .panel a:hover{color:#fafaf7}
+
+/* 09 wave line → diagonal wipe */
+.v9 .tg{width:44px;height:44px}
+.v9 .tg svg{width:44px;height:44px;overflow:hidden;display:block}
+.v9 .wv{fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linecap:round;transition:opacity .25s,transform .35s var(--ease)}
+.v9 .tg:hover .wv{animation:wave 1s linear infinite}
+.v9 .tg:hover .wv2{animation-duration:1.4s;animation-direction:reverse}
+@keyframes wave{to{transform:translateX(24px)}}
+.v9 .xx{fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .35s ease}
+.v9.open .wv{opacity:0}
+.v9.open .tg:hover .wv{animation:none}
+.v9.open .xx1{stroke-dashoffset:0;transition-delay:.15s}
+.v9.open .xx2{stroke-dashoffset:0;transition-delay:.3s}
+.v9 .panel{background:var(--bg2);clip-path:polygon(100% 0,100% 0,100% 0);transition:clip-path .8s var(--ease)}
+.v9.open .panel{clip-path:polygon(-100% 0,100% 0,100% 200%)}
+.v9 .panel .n{display:inline}
+.v9 .panel a{opacity:0;transition:opacity .4s,color .2s}
+.v9.open .panel a{opacity:1;transition-delay:calc(.35s + var(--i)*.06s),0s}
+.v9 .panel a::after{content:"→";color:var(--acc);opacity:0;transform:translateX(-10px);transition:opacity .25s,transform .35s var(--ease)}
+.v9 .panel a:hover::after{opacity:1;transform:none}
+
+/* 10 magnetic plus → bottom sheet */
+.v10 .navr{display:flex;align-items:center;gap:12px;font-size:.88rem;font-weight:600}
+.v10 .tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);transition:border-color .3s,background .3s,transform .25s ease-out}
+.v10 .tg:hover{border-color:var(--fg)}
+.v10 .pl{position:absolute;inset:0;transition:transform .55s cubic-bezier(.5,-.2,.2,1.4)}
+.v10 .pl i{position:absolute;left:50%;top:50%;width:14px;height:1.6px;background:var(--fg);transform:translate(-50%,-50%)}
+.v10 .pl i+i{transform:translate(-50%,-50%) rotate(90deg)}
+.v10.open .pl{transform:rotate(135deg)}
+.v10.open .tg{background:#fff}
+.v10 .scrim{display:block}
+.v10 .panel{top:auto;height:74%;background:#fff;border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(15,17,21,.12);justify-content:flex-start;padding:34px 24px 20px;transform:translateY(102%);transition:transform .6s cubic-bezier(.3,1.15,.5,1)}
+.v10.open .panel{transform:none}
+.v10 .panel::before{content:"";position:absolute;top:12px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+.v10 .panel li{border-bottom:1px solid var(--line)}
+.v10 .panel a{display:flex;justify-content:space-between;align-items:center;width:100%;font-size:1.2rem;padding:11px 2px;transition:color .2s,padding .3s}
+.v10 .panel a::after{content:"↗";font-size:1rem;color:var(--mut);transition:transform .3s,color .2s}
+.v10 .panel a:hover{color:var(--acc);padding-left:8px}
+.v10 .panel a:hover::after{color:var(--acc);transform:translate(2px,-2px)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;animation:none!important}}
+</style></head>
+<body>
+<div class="top">
+ <h1>Menu button — 10 ideas</h1>
+ <p>Hover, then click each button to open its menu. Each pairs an icon animation with its own menu reveal.</p>
+</div>
+
+<div class="grid">
+
+<article class="demo v1"><div class="lbl">01 · Pen scribble</div><p class="desc">Two hand-drawn lines wobble on hover, un-draw, and a pen writes the ×. Links get the scribble underline from your buttons.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 44 44"><path class="l l1" pathLength="1" d="M12 17.5 C 18 15.5, 25 19.5, 32 16.5"/><path class="l l2" pathLength="1" d="M12 26.5 C 19 24.5, 25 28.5, 32 25.5"/><path class="x x1" pathLength="1" d="M15 14 C 20 19, 24 25, 29.5 30.5"/><path class="x x2" pathLength="1" d="M29.5 14 C 24 19.5, 20 24.5, 14.5 30"/></svg></button></div>
+<div class="ph">Websites and apps people love to use.<small>Hover the lines, then click</small></div><nav class="panel"></nav></div></article>
+
+<article class="demo v2"><div class="lbl">02 · Word + drawn loop</div><p class="desc">Plain "Menu" that the teal loop circles on hover. Text rolls to "Close" and the menu curtain drops from the top.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-expanded="false"><span class="sw"><i><b>Menu</b><b>Close</b></i></span><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></button></div>
+<div class="ph">Websites and apps people love to use.</div><nav class="panel"></nav></div></article>
+
+<article class="demo v3"><div class="lbl">03 · Two dots</div><p class="desc">Two dots (one pen-green) stretch into lines on hover and cross into ×. A frosted drawer slides in with numbered links.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-label="Menu" aria-expanded="false"><i class="d d1"></i><i class="d d2"></i></button></div>
+<div class="ph">Websites and apps people love to use.</div><div class="scrim"></div><nav class="panel"></nav></div></article>
+
+<article class="demo v4"><div class="lbl">04 · Teal drop</div><p class="desc">A solid teal button. On click it floods the screen from the corner like an ink drop, with white links.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div>
+<div class="ph">Websites and apps people love to use.</div><div class="blob"></div><nav class="panel"></nav></div></article>
+
+<article class="demo v5"><div class="lbl">05 · Uneven lines</div><p class="desc">Three lines of different lengths that even out on hover. Two curtains meet in the middle and the links rise in, centred.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button></div>
+<div class="ph">Websites and apps people love to use.</div><nav class="panel"></nav></div></article>
+
+<article class="demo v6"><div class="lbl">06 · Dynamic island</div><p class="desc">A black pill with a live green dot. On click it springs open into a compact menu card, like the iPhone's Dynamic Island.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""></div>
+<div class="island"><button class="tg" aria-expanded="false"><i class="dot"></i><span class="sw"><i><b>Menu</b><b>Close</b></i></span></button><nav class="panel"></nav></div>
+<div class="ph">Websites and apps people love to use.</div></div></article>
+
+<article class="demo v7"><div class="lbl">07 · App grid</div><p class="desc">A 3×3 dot grid (an app-launcher nod). It spins on hover, then sheds four dots to leave an ×. Links pop in as app tiles.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button></div>
+<div class="ph">Websites and apps people love to use.</div><nav class="panel"></nav></div></article>
+
+<article class="demo v8"><div class="lbl">08 · Letter roll</div><p class="desc">"MENU" in spaced caps rolls letter by letter into "CLOSE". A dark panel slides in with outlined links that fill on hover.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-expanded="false" data-a="Menu" data-b="Close"></button></div>
+<div class="ph">Websites and apps people love to use.</div><nav class="panel"></nav></div></article>
+
+<article class="demo v9"><div class="lbl">09 · Wave lines</div><p class="desc">Two wavy lines that ripple on hover, a nod to the scroll-story line. Opens with a diagonal wipe; an arrow slides in on hover.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><button class="tg" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 44 44"><path class="wv wv1" d="M-24 17.5 q6 -3.5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/><path class="wv wv2" d="M-30 26.5 q6 -3.5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0"/><path class="xx xx1" pathLength="1" d="M15 15 L29 29"/><path class="xx xx2" pathLength="1" d="M29 15 L15 29"/></svg></button></div>
+<div class="ph">Websites and apps people love to use.</div><nav class="panel"></nav></div></article>
+
+<article class="demo v10"><div class="lbl">10 · Magnetic plus</div><p class="desc">A "+" that leans toward your cursor and spins into ×. The menu rises as a bottom sheet, like a native app.</p>
+<div class="stage"><div class="bar"><img src="images/logo.svg" alt=""><div class="navr"><span>Menu</span><button class="tg" aria-label="Menu" aria-expanded="false"><span class="pl"><i></i><i></i></span></button></div></div>
+<div class="ph">Websites and apps people love to use.</div><div class="scrim"></div><nav class="panel"></nav></div></article>
+
+</div>
+
+<script>
+(function(){
+var LINKS=['Services','About','Process','Contact','Support'];
+var U='<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg>';
+document.querySelectorAll('.demo').forEach(function(d){
+  var p=d.querySelector('.panel'),t=d.querySelector('.tg'),s=d.querySelector('.scrim');
+  p.innerHTML='<ul>'+LINKS.map(function(l,i){return '<li style="--i:'+i+'"><a href="#"><span class="n">0'+(i+1)+'</span><span class="t">'+l+'</span>'+U+'</a></li>'}).join('')+'</ul>';
+  function set(o){d.classList.toggle('open',o);t.setAttribute('aria-expanded',o)}
+  t.addEventListener('click',function(){set(!d.classList.contains('open'))});
+  p.addEventListener('click',function(e){if(e.target.closest('a')){e.preventDefault();set(false)}});
+  if(s)s.addEventListener('click',function(){set(false)});
+  if(t.dataset.a){ // letter roll
+    var row=function(w){return '<span class="row">'+w.split('').map(function(c,j){return '<span style="--j:'+j+'">'+c+'</span>'}).join('')+'</span>'};
+    t.innerHTML='<span class="roll">'+row(t.dataset.a)+row(t.dataset.b)+'</span>';
+  }
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.demo.open').forEach(function(d){d.classList.remove('open');d.querySelector('.tg').setAttribute('aria-expanded','false')})});
+// magnetic (10)
+var m=document.querySelector('.v10 .tg');
+if(matchMedia('(pointer:fine)').matches){
+  m.addEventListener('mousemove',function(e){var r=m.getBoundingClientRect();m.style.transform='translate('+(e.clientX-r.left-r.width/2)*.35+'px,'+(e.clientY-r.top-r.height/2)*.35+'px)'});
+  m.addEventListener('mouseleave',function(){m.style.transform=''});
+}
+})();
+</script>
+</body></html>
