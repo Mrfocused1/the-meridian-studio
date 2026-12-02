@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll story lettering — 10 fonts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&family=Sacramento&family=Ms+Madi&family=Whisper&family=Corinthia&family=Grey+Qo&family=Meow+Script&family=Waterfall&family=Playwrite+GB+J:wght@100..400&family=Playwrite+IT+Moderna:wght@100..400&family=Playwrite+US+Modern:wght@100..400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--pen:#16a34a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);padding:56px 5vw 100px;-webkit-font-smoothing:antialiased}
+h1{font-size:clamp(2rem,4vw,3rem);font-weight:600;letter-spacing:-.04em}
+.sub{color:var(--mut);margin:8px 0 40px}
+.f{border-top:1px solid var(--line);padding:26px 0 30px}
+.lbl{display:flex;gap:14px;align-items:baseline;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--acc)}
+.lbl span{color:var(--mut);letter-spacing:0;text-transform:none;font-weight:400;font-size:.9rem}
+.hello{font-size:var(--hs);line-height:1.3;margin-top:6px;display:flex;align-items:center}
+.hello::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--pen);margin-left:14px;flex:none}
+.words{display:flex;flex-wrap:wrap;gap:4px 44px;font-size:var(--ws);line-height:1.4}
+</style></head><body>
+<h1>Scroll story lettering — 10 fonts</h1>
+<p class="sub">Each font shows "hello" at large size, then all six words. Pick a number. Whichever you choose will be drawn by the pen as one line, exactly as the font looks here.</p>
+<div id="list"></div>
+<script>
+var F=[
+ ['Sacramento',"font-family:'Sacramento'",'Thin monoline script, the closest to the Apple "hello"',7.5,3.6],
+ ['Ms Madi',"font-family:'Ms Madi'",'Elegant monoline, tall loops',6.5,3.2],
+ ['Whisper',"font-family:'Whisper'",'Very fine, airy and neat',6.5,3.2],
+ ['Corinthia',"font-family:'Corinthia'",'Refined and light, slight contrast',7.5,3.6],
+ ['Grey Qo',"font-family:'Grey Qo'",'Calligraphic pen, light thick-thin contrast',6.5,3.2],
+ ['Meow Script',"font-family:'Meow Script'",'Bolder pen script, slightly bouncy',6,3],
+ ['Waterfall',"font-family:'Waterfall'",'Light, graceful, long loops',7,3.4],
+ ['Playwrite GB J',"font-family:'Playwrite GB J';font-weight:150",'Very clean joined school script, no loops on h/l',4.2,2.2],
+ ['Playwrite IT Moderna',"font-family:'Playwrite IT Moderna';font-weight:150",'Modern Italian joined hand, tidy and even',4.2,2.2],
+ ['Playwrite US Modern',"font-family:'Playwrite US Modern';font-weight:150",'Upright, simple, very legible',4.2,2.2]
+];
+var W=['design','websites','apps','launch','growth'];
+document.getElementById('list').innerHTML=F.map(function(f,i){
+ return '<section class="f"><div class="lbl">'+String(i+1).padStart(2,'0')+' · '+f[0]+' <span>'+f[2]+'</span></div>'+
+  '<div class="hello" style="'+f[1]+';--hs:'+f[3]+'rem">hello</div>'+
+  '<div class="words" style="'+f[1]+';--ws:'+f[4]+'rem">'+W.map(function(w){return '<span>'+w+'</span>'}).join('')+'</div></section>';
+}).join('');
+</script>
+</body></html>
