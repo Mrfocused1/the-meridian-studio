@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From hello to growth — The Meridian Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw 30px;pointer-events:none;background:linear-gradient(var(--bg) 55%,rgba(250,250,247,0))}
+.top img{height:20px;pointer-events:auto}
+.top .prog{width:120px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}
+.top .prog i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+
+.intro{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 6vw 0}
+.intro .eb{color:var(--acc);font-size:.78rem;letter-spacing:.18em;font-weight:600}
+.intro h1{font-size:clamp(2.8rem,8vw,6.4rem);font-weight:600;letter-spacing:-.05em;line-height:.98;margin:14px 0 20px}
+.intro p{color:var(--mut);max-width:520px;font-size:1.08rem;line-height:1.55}
+.intro .cue{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mut);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.intro .cue i{width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(11,138,130,.15);animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+.story{position:relative;max-width:1200px;margin:0 auto}
+.story svg{display:block;width:100%;height:auto;overflow:visible}
+.ln{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ln.wd{stroke-width:3.4}
+.pen{fill:var(--acc)}
+.halo{fill:rgba(11,138,130,.16)}
+
+.bt{position:absolute;width:40%;transform:translateY(-50%)}
+.bt .n{display:flex;align-items:center;gap:12px;color:var(--acc);font-size:.78rem;letter-spacing:.16em;font-weight:600;text-transform:uppercase}
+.bt .n::after{content:"";height:1px;width:46px;background:currentColor;opacity:.5}
+.bt h2{font-size:clamp(1.5rem,3vw,2.5rem);font-weight:600;letter-spacing:-.035em;line-height:1.08;margin-top:12px}
+.bt p{color:var(--mut);margin-top:12px;font-size:clamp(.9rem,1.25vw,1.02rem);line-height:1.6;max-width:400px}
+.bt ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.bt li{font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:#fff}
+
+.outro{min-height:80vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 6vw 120px}
+.outro h2{font-size:clamp(2.4rem,6.4vw,5rem);font-weight:600;letter-spacing:-.045em;line-height:1}
+.outro p{color:var(--mut);margin-top:16px;max-width:460px}
+.scrib{position:relative;display:inline-flex;align-items:center;gap:9px;margin-top:34px;padding:14px 26px;font-weight:600;font-size:1rem;color:var(--fg);text-decoration:none}
+.scrib svg{position:absolute;inset:-6px -12px;width:calc(100% + 24px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.scrib path{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.scrib:hover path,.scrib:focus-visible path{stroke-dashoffset:0;opacity:1}
+.scrib:focus-visible{outline:none}
+
+@media(max-width:759px){
+ .bt{width:88%;transform:none;background:var(--bg);padding:6px 0}
+ .bt .n::after{display:none}
+ .bt ul{display:none}
+}
+</style></head>
+<body>
+<header class="top"><img src="images/logo.svg" alt="The Meridian Studio"><div class="prog" aria-hidden="true"><i></i></div></header>
+
+<section class="intro">
+ <span class="eb">HOW WE WORK</span>
+ <h1>From hello<br>to growth.</h1>
+ <p>Every website and app we make follows one continuous line, from the first conversation to the day it goes live and beyond. Scroll to write it.</p>
+ <div class="cue"><i></i>Scroll</div>
+</section>
+
+<section class="story" id="story" aria-label="Our process: hello, design, websites, apps, launch, growth"></section>
+
+<section class="outro">
+ <h2>Let's write yours.</h2>
+ <p>Tell us what you're building. We'll reply within a day with next steps.</p>
+ <a class="scrib" href="index.html#contact">Start a project <svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js"></script>
+<script src="js/story.js"></script>
+</body></html>

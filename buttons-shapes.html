@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button shapes — The Meridian Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc-d:#076b65;--acc-l:#6fe0d6;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;padding:56px 20px 90px}
+.top{max-width:1160px;margin:0 auto 40px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.top img{height:22px}
+.top h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;font-weight:600;margin-top:22px}
+.top p{color:var(--mut);max-width:440px;font-size:.95rem}
+.top a{color:var(--acc)}
+.grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 26px 30px;display:flex;flex-direction:column;gap:18px;min-height:290px}
+.num{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.card h2{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.note{color:var(--mut);font-size:.85rem;line-height:1.5;margin-top:4px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;padding:18px 0}
+:where(button,a.b){font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;color:inherit;border:0;background:none;display:inline-flex;align-items:center;gap:10px}
+svg.ar{width:16px;height:16px;flex:none}
+
+/* 01 Chamfer — cut corners swap sides */
+.cham{padding:19px 34px;background:var(--fg);color:#fff;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:clip-path .45s var(--ease),background .3s}
+.cham:hover{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));background:var(--acc)}
+.cham.t{background:var(--acc)}.cham.t:hover{background:var(--fg)}
+
+/* 02 Ticket — perforated stub tears away */
+.ticket{gap:0;filter:drop-shadow(0 10px 18px rgba(11,138,130,.25))}
+.ticket .m,.ticket .s{display:flex;align-items:center;height:58px;background:var(--acc);color:#fff}
+.ticket .m{padding:0 26px 0 30px;border-radius:14px 0 0 14px;-webkit-mask:radial-gradient(circle 8px at 100% 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 100% 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 8px at 100% 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 100% 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.ticket .s{width:58px;justify-content:center;border-radius:0 14px 14px 0;background-image:linear-gradient(rgba(255,255,255,.55) 50%,transparent 0);background-size:1.5px 8px;background-repeat:repeat-y;background-position:0 4px;transform-origin:0 100%;transition:transform .5s var(--spring);-webkit-mask:radial-gradient(circle 8px at 0 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 0 100%,#0000 97%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(circle 8px at 0 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 0 100%,#0000 97%,#000) bottom/100% 51% no-repeat}
+.ticket:hover .s{transform:translate(6px,2px) rotate(9deg)}
+.ticket.d{filter:drop-shadow(0 10px 18px rgba(0,0,0,.2))}
+.ticket.d .m,.ticket.d .s{background-color:var(--fg)}
+
+/* 03 Signpost — arrow-shaped body grows a tail */
+.sign{padding:19px 48px 19px 28px;background:var(--fg);color:#fff;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,0 50%);transition:clip-path .5s var(--ease),padding .5s var(--ease),background .3s}
+.sign:hover{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 50%,calc(100% - 24px) 100%,0 100%,18px 50%);padding:19px 40px 19px 40px;background:var(--acc)}
+.sign.t{background:var(--acc)}.sign.t:hover{background:var(--fg)}
+
+/* 04 Morphing blob */
+.blob{padding:28px 42px;color:#fff;background:radial-gradient(circle at 30% 25%,#14b3a8,var(--acc) 55%,var(--acc-d));border-radius:42% 58% 63% 37%/45% 40% 60% 55%;animation:morph 7s ease-in-out infinite;transition:transform .5s var(--spring);box-shadow:0 16px 30px -14px rgba(11,138,130,.7)}
+.blob:hover{transform:scale(1.07) rotate(-3deg);animation-duration:2.2s}
+.blob.d{background:radial-gradient(circle at 30% 25%,#3a3f4a,var(--fg) 60%);box-shadow:0 16px 30px -14px rgba(0,0,0,.5);animation-delay:-3s}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}33%{border-radius:63% 37% 44% 56%/58% 55% 45% 42%}66%{border-radius:38% 62% 52% 48%/38% 62% 38% 62%}}
+
+/* 05 Gooey split — circle melts into the pill */
+.goo{position:relative;height:56px;padding:0 92px 0 28px;color:#fff}
+.goo .layer{position:absolute;inset:0;filter:url(#goo);z-index:0}
+.goo .layer i{position:absolute;top:0;height:56px;background:var(--fg);border-radius:999px}
+.goo .layer .p{left:0;right:70px}
+.goo .layer .c{right:0;width:56px;transition:transform .55s var(--spring)}
+.goo .txt,.goo .arw{position:relative;z-index:1}
+.goo .arw{position:absolute;right:0;width:56px;height:56px;display:grid;place-items:center;transition:transform .55s var(--spring)}
+.goo:hover .layer .c,.goo:hover .arw{transform:translateX(-16px)}
+.goo:hover .arw svg{transform:rotate(-45deg)}
+.goo .arw svg{transition:transform .4s var(--ease)}
+.goo.t .layer i{background:var(--acc)}
+
+/* 06 Rotating text badge (compass) */
+.badge{position:relative;width:136px;height:136px;justify-content:center;border-radius:50%}
+.badge svg.ring{position:absolute;inset:0;width:100%;height:100%;animation:rot 14s linear infinite;transition:transform .5s}
+.badge text{font-size:10.6px;font-weight:700;letter-spacing:.24em;fill:var(--fg);text-transform:uppercase}
+.badge .core{width:62px;height:62px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;transition:transform .5s var(--spring),background .3s}
+.badge .core svg{width:20px;height:20px;transform:rotate(-45deg);transition:transform .5s var(--spring)}
+.badge:hover svg.ring{animation-duration:4s}
+.badge:hover .core{transform:scale(1.18);background:var(--fg)}
+.badge:hover .core svg{transform:rotate(0)}
+.badge.d .core{background:var(--fg)}.badge.d:hover .core{background:var(--acc)}
+@keyframes rot{to{transform:rotate(360deg)}}
+
+/* 07 Folder tab */
+.folder{position:relative;margin-top:12px;padding:20px 32px;background:var(--acc);color:#fff;border-radius:0 16px 16px 16px;transition:transform .4s var(--spring),box-shadow .4s}
+.folder::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:44%;height:13px;background:inherit;border-radius:10px 10px 0 0;clip-path:polygon(0 0,78% 0,100% 100%,0 100%);transition:width .45s var(--ease)}
+.folder::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.folder:hover{transform:translateY(-4px);box-shadow:0 16px 26px -14px rgba(11,138,130,.8)}
+.folder:hover::before{width:78%}
+.folder.d{background:var(--fg)}.folder.d:hover{box-shadow:0 16px 26px -14px rgba(0,0,0,.6)}
+
+/* 08 Leaf — asymmetric corners flip */
+.leaf{padding:20px 34px;background:var(--fg);color:#fff;border-radius:30px 4px 30px 4px;transition:border-radius .5s var(--spring),background .3s}
+.leaf:hover{border-radius:4px 30px 4px 30px;background:var(--acc)}
+.leaf .lc{width:26px;height:26px;display:grid;place-items:center;background:var(--acc);border-radius:12px 2px 12px 2px;transition:border-radius .5s var(--spring),background .3s,transform .5s var(--spring)}
+.leaf:hover .lc{border-radius:2px 12px 2px 12px;background:var(--fg);transform:rotate(90deg)}
+.leaf .lc svg{width:12px;height:12px}
+.leaf.o{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+.leaf.o:hover{background:var(--fg);color:#fff}
+
+/* 09 Skewed offset stack */
+.skew{position:relative;display:inline-block;transform:skewX(-14deg)}
+.skew::before{content:"";position:absolute;inset:0;border:1.5px solid var(--fg);transform:translate(8px,8px);transition:transform .3s var(--ease);z-index:-1}
+.skew .face{display:inline-flex;align-items:center;gap:10px;padding:18px 32px;background:var(--acc);color:#fff;font-weight:700;transition:transform .3s var(--ease)}
+.skew .face span{display:inline-flex;align-items:center;gap:10px;transform:skewX(14deg)}
+.skew:hover .face{transform:translate(-3px,-3px)}
+.skew:hover::before{transform:translate(10px,10px)}
+.skew:active .face{transform:translate(8px,8px)}
+.skew.d .face{background:var(--fg)}
+.skew.d::before{border-color:var(--acc)}
+
+/* 10 Meridian swoosh link */
+.swoosh{position:relative;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 4px 20px;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+.swoosh .t{display:inline-flex;align-items:center;gap:10px}
+.swoosh .t svg{transform:translateX(-6px);opacity:0;transition:transform .4s var(--ease),opacity .3s}
+.swoosh:hover .t svg{transform:none;opacity:1}
+.swoosh svg.sw{position:absolute;left:-6px;right:-6px;bottom:0;width:calc(100% + 12px);height:16px;overflow:visible}
+.swoosh svg.sw path{fill:none;stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:.55;transition:stroke-dashoffset .7s var(--ease)}
+.swoosh:hover svg.sw path{stroke-dashoffset:0}
+.swoosh.d svg.sw path{stroke:var(--fg)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+ <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <path id="circ" d="M68,68 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/>
+</defs></svg>
+
+<div class="top">
+ <div><img src="images/logo.svg" alt="The Meridian Studio"><h1>Button shapes</h1></div>
+ <p>Ten distinct silhouettes, each with its own motion. Hover, move across them and click. Primary in teal or ink, secondary in the other. (The previous set is at <a href="buttons.html">buttons.html</a>.)</p>
+</div>
+
+<div class="grid">
+ <div class="card"><div><div class="num">01</div><h2>Chamfer</h2><p class="note">Precision cut corners that swap diagonals on hover. Architectural, engineered.</p></div>
+  <div class="stage"><a class="b cham" href="#">Start a project</a><a class="b cham t" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">02</div><h2>Ticket</h2><p class="note">A perforated stub that tears away on hover. Playful, but still tidy.</p></div>
+  <div class="stage"><a class="b ticket" href="#"><span class="m">Start a project</span><span class="s"><svg class="ar"><use href="#ar"/></svg></span></a><a class="b ticket d" href="#"><span class="m">Our services</span><span class="s"><svg class="ar"><use href="#ar"/></svg></span></a></div></div>
+
+ <div class="card"><div><div class="num">03</div><h2>Signpost</h2><p class="note">The button itself is an arrow. On hover it grows a notched tail and becomes a flag pointing forward.</p></div>
+  <div class="stage"><a class="b sign" href="#">Start a project</a><a class="b sign t" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">04</div><h2>Living blob</h2><p class="note">An organic shape that slowly breathes, then speeds up and swells when you approach.</p></div>
+  <div class="stage"><a class="b blob" href="#">Start a project</a><a class="b blob d" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">05</div><h2>Gooey split</h2><p class="note">A detached arrow orb that melts into the pill like liquid when you hover.</p></div>
+  <div class="stage"><a class="b goo" href="#"><span class="layer" aria-hidden="true"><i class="p"></i><i class="c"></i></span><span class="txt">Start a project</span><span class="arw"><svg class="ar"><use href="#ar"/></svg></span></a><a class="b goo t" href="#"><span class="layer" aria-hidden="true"><i class="p"></i><i class="c"></i></span><span class="txt">Our services</span><span class="arw"><svg class="ar"><use href="#ar"/></svg></span></a></div></div>
+
+ <div class="card"><div><div class="num">06</div><h2>Compass badge</h2><p class="note">A circular seal with orbiting type, a nod to "Meridian". Spins faster and points the way on hover.</p></div>
+  <div class="stage">
+   <a class="b badge" href="#" aria-label="Start a project"><svg class="ring" viewBox="0 0 136 136" aria-hidden="true"><text><textPath href="#circ" textLength="324" lengthAdjust="spacing">Start a project • Start a project • </textPath></text></svg><span class="core"><svg viewBox="0 0 16 16"><use href="#ar"/></svg></span></a>
+   <a class="b badge d" href="#" aria-label="Our services"><svg class="ring" viewBox="0 0 136 136" aria-hidden="true"><text><textPath href="#circ" textLength="324" lengthAdjust="spacing">Our services • Our services • Our services • </textPath></text></svg><span class="core"><svg viewBox="0 0 16 16"><use href="#ar"/></svg></span></a>
+  </div></div>
+
+ <div class="card"><div><div class="num">07</div><h2>Folder tab</h2><p class="note">A file-folder silhouette whose tab slides open and lifts, like pulling out a project.</p></div>
+  <div class="stage"><a class="b folder" href="#">Start a project</a><a class="b folder d" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">08</div><h2>Leaf</h2><p class="note">Opposing rounded and sharp corners that flip with a spring, echoed by a leaf-shaped arrow chip.</p></div>
+  <div class="stage"><a class="b leaf" href="#">Start a project<span class="lc"><svg viewBox="0 0 16 16" style="color:#fff"><use href="#ar"/></svg></span></a><a class="b leaf o" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">09</div><h2>Offset slant</h2><p class="note">A forward-leaning parallelogram over an outline shadow. Lifts on hover, presses flat on click.</p></div>
+  <div class="stage"><a class="b skew" href="#"><span class="face"><span>Start a project <svg class="ar"><use href="#ar"/></svg></span></span></a><a class="b skew d" href="#"><span class="face"><span>Our services</span></span></a></div></div>
+
+ <div class="card"><div><div class="num">10</div><h2>Meridian swoosh</h2><p class="note">Borrowed from your logo: a teal swoosh under the words that sweeps fully across on hover.</p></div>
+  <div class="stage">
+   <a class="b swoosh" href="#"><span class="t">Start a project <svg class="ar"><use href="#ar"/></svg></span><svg class="sw" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 60 9, 130 6, 196 3"/></svg></a>
+   <a class="b swoosh d" href="#"><span class="t">Our services <svg class="ar"><use href="#ar"/></svg></span><svg class="sw" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14 C 60 9, 130 6, 196 3"/></svg></a>
+  </div></div>
+</div>
+<script>document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});</script>
+</body></html>

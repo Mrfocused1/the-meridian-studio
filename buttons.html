@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button variations — The Meridian Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc-d:#076b65;--acc2:#4b8be8;--coral:#e8734b;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;padding:56px 20px 90px}
+.top{max-width:1160px;margin:0 auto 40px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.top img{height:22px}
+.top h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;font-weight:600;margin-top:22px}
+.top p{color:var(--mut);max-width:440px;font-size:.95rem}
+.grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 26px 30px;display:flex;flex-direction:column;gap:22px;min-height:270px}
+.card.dark{background:#0f1115;border-color:#0f1115;color:#f3f1ec}
+.card.dark .note{color:#9aa0ac}
+.num{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.card h2{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.note{color:var(--mut);font-size:.85rem;line-height:1.5;margin-top:4px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:18px 0}
+:where(button,a.b){font:inherit;cursor:pointer;text-decoration:none;color:inherit;border:0;background:none}
+
+/* 1 — Magnetic pill with arrow chip */
+.mag{position:relative;display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 26px;border-radius:999px;background:var(--fg);color:#fff;font-weight:600;font-size:.95rem;transition:transform .5s var(--ease),background .3s}
+.mag .lbl{display:inline-block;transition:transform .5s var(--ease)}
+.mag .chip{width:42px;height:42px;border-radius:50%;background:var(--acc);display:grid;place-items:center;overflow:hidden;position:relative;transition:transform .5s var(--ease)}
+.mag .chip svg{width:16px;height:16px;transition:transform .45s var(--ease)}
+.mag .chip svg+svg{position:absolute;transform:translateX(-200%)}
+.mag:hover .chip svg:first-child{transform:translateX(200%)}
+.mag:hover .chip svg+svg{transform:none}
+.mag.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.mag.ghost .chip{background:var(--fg);color:#fff}
+
+/* 2 — Direction-aware liquid fill */
+.fill{position:relative;overflow:hidden;isolation:isolate;padding:17px 32px;border-radius:999px;font-weight:600;font-size:.95rem;box-shadow:inset 0 0 0 1.5px var(--fg);transition:color .45s var(--ease)}
+.fill::before{content:"";position:absolute;z-index:-1;left:var(--x,50%);top:var(--y,50%);width:0;height:0;border-radius:50%;background:var(--fill,var(--fg));transform:translate(-50%,-50%);transition:width .6s var(--ease),height .6s var(--ease)}
+.fill:hover{color:#fff}
+.fill:hover::before{width:300%;height:300%}
+.fill.teal{--fill:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--acc)}
+.fill.teal:hover{color:#fff}
+
+/* 3 — Letter roll */
+.roll{padding:17px 30px;border-radius:14px;background:var(--acc);color:#fff;font-weight:600;font-size:.95rem;display:inline-flex;transition:background .3s,transform .3s var(--ease)}
+.roll:hover{background:var(--acc-d)}
+.roll:active{transform:scale(.97)}
+.roll .w{display:inline-flex;overflow:hidden;height:1.25em;line-height:1.25em}
+.roll .c{display:inline-flex;flex-direction:column;transition:transform .5s var(--ease);transition-delay:calc(var(--i)*18ms)}
+.roll .c span{height:1.25em;white-space:pre}
+.roll:hover .c{transform:translateY(-50%)}
+.roll.line{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1px var(--line)}
+.roll.line:hover{box-shadow:inset 0 0 0 1px var(--fg);background:transparent}
+
+/* 4 — Rotating gradient border */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.aura{position:relative;padding:17px 32px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--fg);background:linear-gradient(#fff,#fff) padding-box,conic-gradient(from var(--a),var(--acc),var(--acc2),var(--coral),#8b6be8,var(--acc)) border-box;border:1.5px solid transparent;animation:spin 4s linear infinite;transition:transform .3s var(--ease)}
+.aura::after{content:"";position:absolute;inset:-6px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--a),var(--acc),var(--acc2),var(--coral),#8b6be8,var(--acc));filter:blur(14px);opacity:0;transition:opacity .4s}
+.aura:hover{transform:translateY(-2px)}
+.aura:hover::after{opacity:.45}
+.aura.solid{color:#fff;background:linear-gradient(var(--fg),var(--fg)) padding-box,conic-gradient(from var(--a),var(--acc),var(--acc2),var(--coral),#8b6be8,var(--acc)) border-box}
+@keyframes spin{to{--a:360deg}}
+
+/* 5 — Cursor spotlight glass */
+.spot{position:relative;overflow:hidden;padding:17px 32px;border-radius:16px;font-weight:600;font-size:.95rem;color:#f3f1ec;background:#1a1d24;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 10px 30px -12px rgba(0,0,0,.6);transition:transform .3s var(--ease)}
+.spot::before{content:"";position:absolute;inset:0;background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),rgba(111,224,214,.35),transparent 60%);opacity:0;transition:opacity .3s}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(120px circle at var(--x,50%) var(--y,50%),rgba(111,224,214,.9),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.spot:hover::before,.spot:hover::after{opacity:1}
+.spot span{position:relative}
+.spot.teal{background:var(--acc);box-shadow:0 10px 30px -12px rgba(11,138,130,.7)}
+.spot.teal::before{background:radial-gradient(160px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.3),transparent 60%)}
+
+/* 6 — Expanding circle icon */
+.grow{position:relative;display:inline-flex;align-items:center;height:56px;padding:0 28px 0 70px;border-radius:999px;font-weight:600;font-size:.95rem;isolation:isolate;transition:color .5s var(--ease),padding .5s var(--ease)}
+.grow::before{content:"";position:absolute;z-index:-1;left:0;top:0;width:56px;height:56px;border-radius:999px;background:var(--acc);transition:width .55s var(--ease)}
+.grow .ic{position:absolute;left:0;top:0;width:56px;height:56px;display:grid;place-items:center;color:#fff;transition:transform .55s var(--ease)}
+.grow .ic svg{width:18px;height:18px}
+.grow:hover{color:#fff;padding:0 70px 0 28px}
+.grow:hover::before{width:100%}
+.grow:hover .ic{transform:translateX(calc(var(--w,200px) - 56px))}
+.grow.dark::before{background:var(--fg)}
+
+/* 7 — 3D tilt with sheen */
+.tilt{perspective:600px;display:inline-block}
+.tilt button{position:relative;overflow:hidden;padding:18px 34px;border-radius:16px;font-weight:700;font-size:.95rem;color:#fff;letter-spacing:.01em;background:linear-gradient(135deg,#12a79d,#0b8a82 45%,#065f5a);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -2px 0 rgba(0,0,0,.15) inset,0 18px 30px -14px rgba(11,138,130,.8);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .15s,box-shadow .3s;will-change:transform}
+.tilt button::after{content:"";position:absolute;top:0;bottom:0;width:60%;left:-80%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+.tilt button:hover::after{animation:sheen .9s var(--ease)}
+.tilt button:active{box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 16px -10px rgba(11,138,130,.8)}
+.tilt.ink button{background:linear-gradient(135deg,#2a2e37,#0f1115);box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 18px 30px -14px rgba(0,0,0,.7)}
+@keyframes sheen{to{left:130%}}
+
+.hero-demo{max-width:1160px;margin:20px auto 0;color:var(--mut);font-size:.8rem}
+.hero-demo a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<div class="top">
+ <div><img src="images/logo.svg" alt="The Meridian Studio"><h1>Button variations</h1></div>
+ <p>Seven premium, interactive directions in the site's teal, ink and Plus Jakarta Sans. Hover, move your cursor across them and click. Each card shows a primary and a secondary style.</p>
+</div>
+
+<div class="grid">
+ <div class="card"><div><div class="num">01</div><h2>Magnetic arrow pill</h2><p class="note">Pulls toward your cursor, label lags for depth, arrow swaps inside the chip.</p></div>
+  <div class="stage">
+   <a class="b mag" data-magnetic href="#"><span class="lbl">Start a project</span><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+   <a class="b mag ghost" data-magnetic href="#"><span class="lbl">Our services</span><span class="chip"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+  </div></div>
+
+ <div class="card"><div><div class="num">02</div><h2>Liquid fill</h2><p class="note">Ink floods in from wherever your cursor enters and drains out the way it leaves.</p></div>
+  <div class="stage"><button class="fill" data-fill>Start a project</button><button class="fill teal" data-fill>Our services</button></div></div>
+
+ <div class="card"><div><div class="num">03</div><h2>Letter roll</h2><p class="note">Each letter rolls up in a staggered wave. Quiet, crisp, very editorial.</p></div>
+  <div class="stage"><button class="roll" data-roll>Start a project</button><button class="roll line" data-roll>Our services</button></div></div>
+
+ <div class="card"><div><div class="num">04</div><h2>Aurora border</h2><p class="note">A slow-rotating brand gradient border that blooms into a soft glow on hover.</p></div>
+  <div class="stage"><button class="aura solid">Start a project</button><button class="aura">Our services</button></div></div>
+
+ <div class="card dark"><div><div class="num">05</div><h2>Spotlight glass</h2><p class="note">A teal light follows your cursor across the surface and lights the edge it's nearest.</p></div>
+  <div class="stage"><button class="spot teal" data-spot><span>Start a project</span></button><button class="spot" data-spot><span>Our services</span></button></div></div>
+
+ <div class="card"><div><div class="num">06</div><h2>Expanding orb</h2><p class="note">The icon orb stretches into the full button and the arrow travels to the far end.</p></div>
+  <div class="stage"><a class="b grow" data-grow href="#"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>Start a project</a><a class="b grow dark" data-grow href="#"><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span>Our services</a></div></div>
+
+ <div class="card"><div><div class="num">07</div><h2>Tilt & sheen</h2><p class="note">Tactile 3D tilt toward the cursor, a light sheen sweep on hover, and a pressed state.</p></div>
+  <div class="stage"><span class="tilt" data-tilt><button>Start a project</button></span><span class="tilt ink" data-tilt><button>Our services</button></span></div></div>
+</div>
+<p class="hero-demo">Tip: pick one style for primary actions and one for secondary. Mixing directions (e.g. 01 primary + 03 secondary) also works.</p>
+
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+// 01 magnetic
+document.querySelectorAll('[data-magnetic]').forEach(function(b){
+ if(reduce||!fine)return; var l=b.querySelector('.lbl'),c=b.querySelector('.chip');
+ b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  b.style.transform='translate('+x*.25+'px,'+y*.35+'px)';l.style.transform='translate('+x*.1+'px,'+y*.15+'px)';c.style.transform='translate('+x*.12+'px,'+y*.18+'px)'});
+ b.addEventListener('pointerleave',function(){b.style.transform=l.style.transform=c.style.transform=''})});
+// 02 direction-aware fill
+document.querySelectorAll('[data-fill]').forEach(function(b){
+ function at(e){var r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')}
+ b.addEventListener('pointerenter',at);b.addEventListener('pointerleave',at)});
+// 03 letter roll
+document.querySelectorAll('[data-roll]').forEach(function(b){
+ var t=b.textContent;b.setAttribute('aria-label',t);b.textContent='';var w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+ t.split('').forEach(function(ch,i){var c=document.createElement('span');c.className='c';c.style.setProperty('--i',i);c.innerHTML='<span></span><span></span>';c.children[0].textContent=c.children[1].textContent=ch;w.appendChild(c)});b.appendChild(w)});
+// 05 spotlight
+document.querySelectorAll('[data-spot]').forEach(function(b){
+ b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect();b.style.setProperty('--x',(e.clientX-r.left)+'px');b.style.setProperty('--y',(e.clientY-r.top)+'px')})});
+// 06 grow: arrow travel distance
+function sizeGrow(){document.querySelectorAll('[data-grow]').forEach(function(b){b.style.setProperty('--w',b.offsetWidth+'px')})}
+sizeGrow();addEventListener('resize',sizeGrow);document.fonts&&document.fonts.ready.then(sizeGrow);
+// 07 tilt
+document.querySelectorAll('[data-tilt]').forEach(function(w){
+ if(reduce||!fine)return;var b=w.querySelector('button');
+ w.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;b.style.setProperty('--ry',x*18+'deg');b.style.setProperty('--rx',-y*18+'deg')});
+ w.addEventListener('pointerleave',function(){b.style.setProperty('--ry','0deg');b.style.setProperty('--rx','0deg')})});
+})();
+</script>
+</body></html>

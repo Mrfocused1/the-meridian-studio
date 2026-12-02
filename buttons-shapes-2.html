@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button shapes II — The Meridian Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc-d:#065f5a;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;padding:56px 20px 90px}
+.top{max-width:1160px;margin:0 auto 40px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.top img{height:22px}
+.top h1{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.03em;font-weight:600;margin-top:22px}
+.top p{color:var(--mut);max-width:440px;font-size:.95rem}
+.top a{color:var(--acc)}
+.grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 26px 30px;display:flex;flex-direction:column;gap:18px;min-height:300px}
+.num{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:600}
+.card h2{font-size:1.15rem;font-weight:600;letter-spacing:-.01em;margin-top:6px}
+.note{color:var(--mut);font-size:.85rem;line-height:1.5;margin-top:4px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;padding:18px 0}
+:where(button,a.b){font:inherit;font-weight:600;font-size:.95rem;cursor:pointer;text-decoration:none;color:inherit;border:0;background:none;display:inline-flex;align-items:center;gap:10px;position:relative}
+svg.ar{width:16px;height:16px;flex:none}
+
+/* 11 Hexagon */
+.hex{padding:20px 42px;background:var(--fg);color:#fff;clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,20px 100%,0 50%);transition:clip-path .5s var(--spring),background .3s,padding .5s var(--ease)}
+.hex:hover{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);background:var(--acc)}
+.hex.t{background:var(--acc)}.hex.t:hover{background:var(--fg)}
+
+/* 12 Postage stamp */
+.stamp{padding:22px 34px;background:var(--acc);color:#fff;outline:1.5px dashed rgba(255,255,255,.55);outline-offset:-11px;
+ -webkit-mask:radial-gradient(circle 5px,#0000 96%,#000) -7px -7px/14px 14px round,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;
+ mask:radial-gradient(circle 5px,#0000 96%,#000) -7px -7px/14px 14px round,linear-gradient(#000 0 0) center/calc(100% - 12px) calc(100% - 12px) no-repeat;
+ transition:transform .5s var(--spring)}
+.stampw{display:inline-block;transition:filter .4s;filter:drop-shadow(0 6px 10px rgba(11,138,130,.2))}
+.stampw:hover{filter:drop-shadow(0 14px 18px rgba(11,138,130,.35))}
+.stampw:hover .stamp{transform:rotate(-4deg) scale(1.05)}
+.stampw.d .stamp{background:var(--fg)}.stampw.d{filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+
+/* 13 Speech bubble */
+.bub{padding:18px 30px;background:var(--acc);color:#fff;border-radius:22px;margin-bottom:10px;transition:transform .4s var(--spring)}
+.bub::after{content:"";position:absolute;left:26px;bottom:-11px;width:20px;height:14px;background:inherit;clip-path:polygon(0 0,100% 0,0 100%);transition:left .55s var(--spring),transform .55s var(--spring)}
+.bub:hover{transform:translateY(-3px)}
+.bub:hover::after{left:calc(100% - 46px);transform:scaleX(-1)}
+.bub .wave{display:inline-block;transform-origin:70% 70%}
+.bub:hover .wave{animation:wave .8s ease}
+.bub.d{background:var(--fg)}
+@keyframes wave{20%{transform:rotate(18deg)}40%{transform:rotate(-10deg)}60%{transform:rotate(14deg)}80%{transform:rotate(-4deg)}}
+
+/* 14 Keycap */
+.key{padding:16px 30px 18px;border-radius:14px;color:#fff;background:linear-gradient(#14a99f,var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 0 var(--acc-d),0 12px 20px -6px rgba(11,138,130,.55);transform:translateY(0);transition:transform .12s,box-shadow .12s}
+.key kbd{font:600 .7rem/1 inherit;font-family:inherit;padding:4px 6px;border-radius:6px;background:rgba(255,255,255,.18)}
+.key:hover{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 0 var(--acc-d),0 8px 14px -6px rgba(11,138,130,.55)}
+.key:active{transform:translateY(6px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 0 var(--acc-d),0 2px 6px -2px rgba(11,138,130,.5)}
+.key.l{color:var(--fg);background:linear-gradient(#fff,#f1efe8);box-shadow:inset 0 0 0 1px var(--line),0 6px 0 #d4d1c5,0 12px 20px -6px rgba(0,0,0,.18)}
+.key.l kbd{background:#e9e7df}
+.key.l:hover{box-shadow:inset 0 0 0 1px var(--line),0 4px 0 #d4d1c5,0 8px 14px -6px rgba(0,0,0,.18)}
+.key.l:active{box-shadow:inset 0 0 0 1px var(--line),0 0 0 #d4d1c5,0 2px 6px -2px rgba(0,0,0,.18)}
+
+/* 15 Toggle switch */
+.tog{height:58px;padding:0 28px 0 72px;border-radius:999px;background:#e9e7df;color:var(--fg);transition:background .4s,color .4s,padding .55s var(--spring)}
+.tog .knob{position:absolute;left:5px;top:5px;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--fg);display:grid;place-items:center;box-shadow:0 4px 10px -2px rgba(0,0,0,.2);transition:transform .55s var(--spring),color .3s}
+.tog:hover{background:var(--acc);color:#fff;padding:0 72px 0 28px}
+.tog:hover .knob{transform:translateX(calc(var(--w,220px) - 58px));color:var(--acc)}
+.tog.d:hover{background:var(--fg)}.tog.d:hover .knob{color:var(--fg)}
+
+/* 16 Starburst sticker */
+.burst{width:140px;height:140px;justify-content:center;text-align:center;color:#fff;line-height:1.15;font-weight:800;font-size:.9rem;letter-spacing:-.01em}
+.burst svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s var(--spring)}
+.burst svg polygon{fill:var(--acc)}
+.burst span{position:relative;transition:transform .5s var(--spring)}
+.burst:hover svg{transform:rotate(45deg) scale(1.06)}
+.burst:hover span{transform:rotate(-6deg) scale(1.06)}
+.burst.d svg polygon{fill:var(--fg)}
+
+/* 17 Corner brackets */
+.brk{--c:var(--fg);padding:18px 30px;color:var(--fg);
+ background:linear-gradient(var(--c) 0 0) 0 0/16px 2px,linear-gradient(var(--c) 0 0) 0 0/2px 16px,linear-gradient(var(--c) 0 0) 100% 0/16px 2px,linear-gradient(var(--c) 0 0) 100% 0/2px 16px,linear-gradient(var(--c) 0 0) 0 100%/16px 2px,linear-gradient(var(--c) 0 0) 0 100%/2px 16px,linear-gradient(var(--c) 0 0) 100% 100%/16px 2px,linear-gradient(var(--c) 0 0) 100% 100%/2px 16px;
+ background-repeat:no-repeat;transition:background-size .5s var(--ease),padding .5s var(--ease),color .3s,background-color .4s .15s}
+.brk:hover{padding:18px 38px;background-size:51% 2px,2px 51%,51% 2px,2px 51%,51% 2px,2px 51%,51% 2px,2px 51%;background-color:var(--c);color:#fff}
+.brk.t{--c:var(--acc);color:var(--acc)}.brk.t:hover{color:#fff}
+
+/* 18 Bitten pill */
+.bite{gap:0}
+.bite .p{height:56px;display:flex;align-items:center;padding:0 52px 0 28px;background:var(--fg);color:#fff;border-radius:999px;-webkit-mask:radial-gradient(circle 34px at calc(100% - 6px) 50%,#0000 97%,#000);mask:radial-gradient(circle 34px at calc(100% - 6px) 50%,#0000 97%,#000)}
+.bite .o{width:56px;height:56px;margin-left:-34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;transition:transform .55s var(--spring),background .3s}
+.bite .o svg{transition:transform .5s var(--spring)}
+.bite:hover .o{transform:translateX(12px) scale(1.08)}
+.bite:hover .o svg{transform:rotate(-45deg)}
+.bite.t .p{background:var(--acc)}.bite.t .o{background:var(--fg)}
+
+/* 19 Hand-drawn scribble */
+.scrib{padding:18px 30px;font-size:1.05rem;font-weight:700}
+.scrib svg.loop{position:absolute;inset:-8px -14px;width:calc(100% + 28px);height:calc(100% + 16px);overflow:visible;pointer-events:none}
+.scrib svg.loop path{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s var(--ease),opacity .15s}
+.scrib:hover svg.loop path{stroke-dashoffset:0;opacity:1}
+.scrib .ar{transition:transform .4s var(--ease)}
+.scrib:hover .ar{transform:translateX(4px)}
+.scrib.d svg.loop path{stroke:var(--fg)}
+
+/* 20 Arch doorway */
+.arch{flex-direction:column;gap:8px;padding:30px 30px 20px;border-radius:999px 999px 12px 12px;background:var(--fg);color:#fff;overflow:hidden;isolation:isolate}
+.arch::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:160%;aspect-ratio:1;border-radius:50%;background:var(--acc);transform:translateX(-50%);transition:top .7s var(--ease)}
+.arch:hover::before{top:20%}
+.arch .ar{transform:rotate(-90deg);transition:transform .5s var(--spring)}
+.arch:hover .ar{transform:rotate(-90deg) translateX(4px)}
+.arch.t{background:var(--acc)}.arch.t::before{background:var(--fg)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="ar" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<div class="top">
+ <div><img src="images/logo.svg" alt="The Meridian Studio"><h1>Button shapes II</h1></div>
+ <p>Ten more silhouettes, numbered on from the last set. Hover, click and press them. Earlier sets: <a href="buttons-shapes.html">shapes I</a> · <a href="buttons.html">dynamic</a>.</p>
+</div>
+
+<div class="grid">
+ <div class="card"><div><div class="num">11</div><h2>Hexagon</h2><p class="note">Pointed ends that invert into notches on hover. Technical, structural.</p></div>
+  <div class="stage"><a class="b hex" href="#">Start a project</a><a class="b hex t" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">12</div><h2>Postage stamp</h2><p class="note">Perforated edges and a stitched inner line. Tilts like it's being picked up.</p></div>
+  <div class="stage"><a class="b stampw" href="#"><span class="stamp">Start a project</span></a><a class="b stampw d" href="#"><span class="stamp">Our services</span></a></div></div>
+
+ <div class="card"><div><div class="num">13</div><h2>Speech bubble</h2><p class="note">A conversation starter. The tail swings across on hover and the hand waves.</p></div>
+  <div class="stage"><a class="b bub" href="#">Let's talk <span class="wave">👋</span></a><a class="b bub d" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">14</div><h2>Keycap</h2><p class="note">A physical keyboard key with real depth. Dips on hover and bottoms out on click.</p></div>
+  <div class="stage"><a class="b key" href="#">Start a project <kbd>↵</kbd></a><a class="b key l" href="#">Our services <kbd>⌘S</kbd></a></div></div>
+
+ <div class="card"><div><div class="num">15</div><h2>Toggle switch</h2><p class="note">The knob flicks to "on" and the track lights up. Perfect for an app studio.</p></div>
+  <div class="stage"><a class="b tog" data-w href="#"><span class="knob"><svg class="ar"><use href="#ar"/></svg></span>Start a project</a><a class="b tog d" data-w href="#"><span class="knob"><svg class="ar"><use href="#ar"/></svg></span>Our services</a></div></div>
+
+ <div class="card"><div><div class="num">16</div><h2>Starburst sticker</h2><p class="note">A bold promo seal that twists on hover. Great for one standout call to action.</p></div>
+  <div class="stage"><a class="b burst" href="#"><svg viewBox="0 0 140 140" aria-hidden="true"><polygon data-star="18"/></svg><span>Start a<br>project</span></a><a class="b burst d" href="#"><svg viewBox="0 0 140 140" aria-hidden="true"><polygon data-star="12"/></svg><span>Our<br>services</span></a></div></div>
+
+ <div class="card"><div><div class="num">17</div><h2>Corner brackets</h2><p class="note">Just four corner marks at rest. On hover they stretch into a frame and fill solid.</p></div>
+  <div class="stage"><a class="b brk" href="#">Start a project</a><a class="b brk t" href="#">Our services</a></div></div>
+
+ <div class="card"><div><div class="num">18</div><h2>Bitten pill</h2><p class="note">The pill has a bite taken out where the orb nests. The orb pops free on hover.</p></div>
+  <div class="stage"><a class="b bite" href="#"><span class="p">Start a project</span><span class="o"><svg class="ar"><use href="#ar"/></svg></span></a><a class="b bite t" href="#"><span class="p">Our services</span><span class="o"><svg class="ar"><use href="#ar"/></svg></span></a></div></div>
+
+ <div class="card"><div><div class="num">19</div><h2>Hand-drawn loop</h2><p class="note">No box at all. A marker loop is scribbled around the words as you hover.</p></div>
+  <div class="stage">
+   <a class="b scrib" href="#">Start a project <svg class="ar"><use href="#ar"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a>
+   <a class="b scrib d" href="#">Our services <svg class="ar"><use href="#ar"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a>
+  </div></div>
+
+ <div class="card"><div><div class="num">20</div><h2>Arch doorway</h2><p class="note">A doorway silhouette. Colour rises inside like a sunrise and the arrow points upward.</p></div>
+  <div class="stage"><a class="b arch" href="#"><svg class="ar"><use href="#ar"/></svg>Start a project</a><a class="b arch t" href="#"><svg class="ar"><use href="#ar"/></svg>Our services</a></div></div>
+</div>
+
+<script>
+(function(){
+document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+document.querySelectorAll('polygon[data-star]').forEach(function(p){var n=+p.dataset.star,pts=[];for(var i=0;i<n*2;i++){var r=i%2?58:70,a=Math.PI*i/n-Math.PI/2;pts.push((70+r*Math.cos(a)).toFixed(1)+','+(70+r*Math.sin(a)).toFixed(1))}p.setAttribute('points',pts.join(' '))});
+function sizeW(){document.querySelectorAll('[data-w]').forEach(function(b){b.style.setProperty('--w',b.offsetWidth+'px')})}
+sizeW();addEventListener('resize',sizeW);document.fonts&&document.fonts.ready.then(sizeW);
+})();
+</script>
+</body></html>
