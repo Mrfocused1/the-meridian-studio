@@ -49,9 +49,9 @@ function unit(a, b) { var x = b[0] - a[0], y = b[1] - a[1], l = Math.hypot(x, y)
 function nrm(v) { var l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; }
 function docXY(e) { var x = 0, y = 0; while (e) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return [x, y]; }
 /* a word's path (single M, absolute C only) -> cubic list, scaled by sc and placed at (ox, base) */
-function wordCubs(d, sc, ox, base) {
+function wordCubs(d, sc, scy, ox, base) {
   var n = d.match(/-?\d+(?:\.\d+)?/g).map(Number), P = [], i, out = [];
-  for (i = 0; i < n.length; i += 2) P.push([ox + n[i] * sc, base + n[i + 1] * sc]);
+  for (i = 0; i < n.length; i += 2) P.push([ox + n[i] * sc, base + n[i + 1] * scy]);
   for (i = 1; i + 2 < P.length; i += 3) out.push([P[i - 1], P[i], P[i + 1], P[i + 2]]);
   return out;
 }
@@ -107,19 +107,21 @@ function build() {
   teardown(); var myBuild = buildToken;
   var vh = innerHeight, k = story.clientWidth / W;
   var maxInk = Math.max.apply(null, BEATS.map(function (b) { return WORDS[b[0]].bbox[2] - WORDS[b[0]].bbox[0]; }));
-  var SC = MOB ? .66 * W / maxInk : .40, XH = 100 * SC, X = XH;
+  var SC = MOB ? .92 * W / maxInk : .40, XH = 100 * SC, X = XH;
   var PITCH = MOB ? 500 : 600, TOP = MOB ? 190 : 250, TAIL = MOB ? 340 : 300;
   var H = TOP + 5 * PITCH + TAIL;
   var SW = Math.max(STEM * SC, 1.8 / k); /* ONE stroke width for words, connectors, crossbars, i-dot rings, CTA loop */
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, story);
   svg.style.pointerEvents = 'none';
+  story.style.overflowX = MOB ? 'clip' : ''; /* mobile: the line runs off the right edge and comes back in from the left */
   snapStory();
 
   /* copy blocks first (their rects constrain the connectors) */
   var rects = [], words = [];
   BEATS.forEach(function (b, i) {
-    var wd0 = WORDS[b[0]], left = MOB ? true : i % 2 === 0, base = TOP + i * PITCH, bb = wd0.bbox, w = (bb[2] - bb[0]) * SC;
-    var x = MOB ? W * .095 - bb[0] * SC : (left ? W * .12 - bb[0] * SC : W * .82 - bb[2] * SC);
+    var wd0 = WORDS[b[0]], left = MOB ? true : i % 2 === 0, base = TOP + i * PITCH, bb = wd0.bbox, tx = 1;
+        var w = (bb[2] - bb[0]) * SC * tx;
+    var x = MOB ? W * .04 - bb[0] * SC : (left ? W * .27 - bb[0] * SC : W * .82 - bb[2] * SC);
     var bt = document.createElement('div'); bt.className = 'bt';
     bt.innerHTML = '<h2>' + b[2] + '</h2><p>' + b[3] + '</p>';
     var under = MOB || left;
@@ -130,9 +132,9 @@ function build() {
     var rc = [sx, sy, sx + bt.offsetWidth / k, sy + bt.offsetHeight / k];
     rects.push(rc);
     var pad = .25 * XH;
-    words.push({ i: i, key: b[0], D: wd0, base: base, x: x, w: w, left: left, under: under, bt: bt, rect: rc,
-      ink: [x + bb[0] * SC, base + bb[1] * SC, x + bb[2] * SC, base + bb[3] * SC],
-      bbox: [x + bb[0] * SC - pad, base + bb[1] * SC - pad, x + bb[2] * SC + pad, base + Math.max(bb[3], 8) * SC + pad] });
+    words.push({ i: i, key: b[0], D: wd0, sx: tx, base: base, x: x, w: w, left: left, under: under, bt: bt, rect: rc,
+      ink: [x + bb[0] * SC * tx, base + bb[1] * SC, x + bb[2] * SC * tx, base + bb[3] * SC],
+      bbox: [x + bb[0] * SC * tx - pad, base + bb[1] * SC - pad, x + bb[2] * SC * tx + pad, base + Math.max(bb[3], 8) * SC + pad] });
   });
 
   /* outro: CTA rect and text rects in svg coordinates */
@@ -154,10 +156,10 @@ function build() {
 
   /* word geometry in svg space */
   words.forEach(function (wd) {
-    wd.cubs = wordCubs(wd.D.d, SC, wd.x, wd.base);
+    wd.cubs = wordCubs(wd.D.d, SC * wd.sx, SC, wd.x, wd.base);
     wd.start = wd.cubs[0][0]; wd.startTan = unit(wd.cubs[0][0], wd.cubs[0][1]);
     var lc = wd.cubs[wd.cubs.length - 1]; wd.exit = lc[3]; wd.T0 = unit(lc[2], lc[3]);
-    if (wd.D.lead) { var lp = wd.D.lead.pt; wd.P = [wd.x + lp[0] * SC, wd.base + lp[1] * SC]; wd.TP = wd.D.lead.tan; wd.leadN = wd.D.lead.n;
+    if (wd.D.lead) { var lp = wd.D.lead.pt; wd.P = [wd.x + lp[0] * SC * wd.sx, wd.base + lp[1] * SC]; wd.TP = wd.D.lead.tan; wd.leadN = wd.D.lead.n;
       var LN = { websites: 2 }[wd.key]; /* enter the w nearer its tip so the approach is a soft diagonal instead of a vertical run up its stem */
       if (LN) { var lc2 = wd.cubs[LN - 1]; wd.P = lc2[3]; wd.TP = unit(lc2[3], lc2[2]); wd.leadN = LN; } }
     else { wd.P = wd.start; wd.TP = wd.startTan; wd.leadN = 0; }
@@ -189,20 +191,24 @@ function build() {
     var wd = words[i], nx = words[i + 1], w = exitWps(i), Dn = w[2], P = nx.P;
     var yLow = Math.max(wd.rect[3], wd.base + Math.max(wd.D.bbox[3], 0) * SC), nTop = nx.base + nx.D.bbox[1] * SC;
     var yr = (yLow + nTop) / 2, xr = MOB ? Math.min(W - 36, Math.max(Dn[0] + .3 * X, wd.rect[2] + .9 * X)) : Math.min(W - 30, Dn[0] + .3 * X);
-    var xL = Math.max(MOB ? 24 : 28, nx.ink[0] - (MOB ? 1.1 : 2.4) * X);
+    var rA = 2.65 * X, yb = wd.rect[3] + .8 * X, Qx, Qy, Ax = P[0] - 1.2 * X;
+    if (MOB) { Qx = P[0] - 1.5 * X; Qy = P[1]; } else { Qx = Ax - 3.2 * X; Qy = P[1] - 2.5 * X; }
+    var Ty = Qy - 2 * rA;
     if (MOB) {
       w.push(wp(xr, Dn[1] + 2.2 * X, -.1, 1, .45, .45));
-      w.push(wp(xr - 2.6 * X, yr - .2 * X, -1, .3, .45, .45));
-      w.push(wp((xr + xL) / 2, yr + .7 * X, -1, -.12, .45, .45));
-      w.push(wp(xL + 2.2 * X, yr - .05 * X, -1, .1, .45, .45));
+      w.push(wp(xr - .15 * X, yb, -.08, 1, .45, .45));
+      w.push(wp((xr + Qx) / 2, Ty - .5 * X, -1, .2, .45, .45));
     } else {
       w.push(wp(xr, Dn[1] + 2.6 * X, -.12, 1, .5, .5));
-      w.push(wp(W * .80, yr - .5 * X, -1, .35, .5, .5));
-      w.push(wp(W * .52, yr + .55 * X, -1, -.1, .5, .5));
-      w.push(wp(W * .27, yr - .1 * X, -1, .05, .5, .5));
+      w.push(wp(W * .80, yr - .5 * X, -1, .3, .5, .5));
     }
-    w.push(wp(xL, P[1] - (MOB ? 3 : 3.4) * X, MOB ? 0 : .12, 1, .5, .6));
-    return w.concat(intoWps(nx, true));
+    /* a big, slow reversal well left of and above the word (radius 2.5 x-heights), then a long level lead-in run into the word */
+    w.push(wp(Qx, Ty, -1, 0, .4, .4));
+    w.push(wp(Qx - rA, Qy - rA, 0, 1, .4, .4));
+    w.push(wp(Qx, Qy, 1, 0, .4, .4));
+    if (!MOB) w.push(wp(Ax, P[1], 1, 0, .4, .4));
+    w.push(wp(P[0], P[1], nx.TP[0], nx.TP[1], .33, .33));
+    return w;
   }
   function endWps(i) { /* growth: leave, then run to the CTA loop (or the tail on the home page) */
     var w = exitWps(i), Dn = w[2], wd = words[i];
@@ -227,8 +233,32 @@ function build() {
     w.push(wp(tg[0], tg[1], tg[2], tg[3], .4, .4));
     return w;
   }
+  /* mobile: no reversal. The line leaves the word along its exit stroke, runs off the right edge (a pen lift), and re-enters from the left edge at the next word's baseline straight into its lead-in */
+  function endB(wd) {
+    var off = W + 14, w, tg;
+    if (cta) {
+      var ccx = (cta.x0 + cta.x1) / 2, ccy = (cta.y0 + cta.y1) / 2, ra = (cta.x1 - cta.x0) / 2 + 26, rb = (cta.y1 - cta.y0) / 2 + 17, LP = [];
+      for (var s2 = 0; s2 <= 66; s2++) {
+        var u = s2 / 66 * 1.15, th = Math.PI / 2 + u * 2 * Math.PI, rr2 = 1 + .09 * u;
+        LP.push([ccx + ra * rr2 * Math.cos(th), ccy + rb * rr2 * Math.sin(th) + 2 * Math.sin(th * 2)]);
+      }
+      loop = cr(LP); var ls = loop[0][0], lt = unit(loop[0][0], loop[0][1]);
+      w = [wp(off, ls[1] + .4 * X, -1, -.08, .4, .4), wp(ls[0], ls[1], lt[0], lt[1], .4, .4)];
+    } else {
+      var y1 = Math.max(wd.rect[3] + 1.5 * X, wd.base + 3 * X);
+      w = [wp(off, y1, -1, .1, .4, .4), wp(W * .56 + 1.5 * X, y1 + .55 * (H - 4 - y1), -.45, .89, .4, .4), wp(W * .56, H - 4, 0, 1, .4, .4)];
+    }
+    return chain(w);
+  }
+  function mobConn(i) {
+    var wd = words[i], nx = words[i + 1], E = wd.exit, T = wd.T0, A = straight(E, T, (W + 14 - E[0]) / Math.max(.3, T[0])), Ae = A[0][3], Bc;
+    if (nx) { var Ls = nx.P[0] + 14, B0 = [nx.P[0] - nx.TP[0] * Ls, nx.P[1] - nx.TP[1] * Ls]; Bc = straight(B0, nx.TP, Ls); } else Bc = endB(wd);
+    var Bs = Bc[0][0];
+    conns[i] = { cubs: A.concat([[Ae, Ae, Bs, Bs]], Bc), wps: [], retr: 0, n0: A.length + 1 + Bc.length, J: A.length };
+  }
   words.forEach(function (wd, i) {
     var w, cubs, nx = words[i + 1], retr = 0;
+    if (MOB) { mobConn(i); return; }
     if (i === 5) w = endWps(5); else w = (MOB || !wd.left) ? rtl(i) : ltr(i);
     cubs = chain(w);
     if (nx && nx.leadN) { /* follow the first lead.n cubics of the next word backwards, so the word starts by reversing over this ink */
@@ -243,7 +273,7 @@ function build() {
   var all = [], pieces = [];
   words.forEach(function (wd, i) {
     pieces.push({ kind: 'word', wd: wd, a: all.length }); all = all.concat(wd.cubs); pieces[pieces.length - 1].b = all.length;
-    pieces.push({ kind: 'conn', a: all.length }); all = all.concat(conns[i].cubs); pieces[pieces.length - 1].b = all.length;
+    pieces.push({ kind: 'conn', a: all.length, J: conns[i].J == null ? null : all.length + conns[i].J }); all = all.concat(conns[i].cubs); pieces[pieces.length - 1].b = all.length;
   });
   if (loop) { pieces.push({ kind: 'loop', a: all.length }); all = all.concat(loop); pieces[pieces.length - 1].b = all.length; }
   var g = el('g', {}, svg);
@@ -255,13 +285,14 @@ function build() {
   own.shift(); poly.push(all[NC - 1][3]); own.push(own[own.length - 1] + Math.hypot(all[NC - 1][3][0] - poly[poly.length - 2][0], all[NC - 1][3][1] - poly[poly.length - 2][1]));
   var ancJ = [], ancL = [], cum = 0;
   pieces.forEach(function (p, pi) {
-    tmp.setAttribute('d', dOf(all.slice(p.a, p.b))); var full = tmp.getTotalLength();
+    var full, base0 = 0, lenA = 0;
+    if (p.J != null) { tmp.setAttribute('d', dOf(all.slice(p.a, p.J))); lenA = tmp.getTotalLength(); tmp.setAttribute('d', dOf(all.slice(p.J + 1, p.b))); full = lenA + tmp.getTotalLength(); p.lenA = lenA; }
+    else { tmp.setAttribute('d', dOf(all.slice(p.a, p.b))); full = tmp.getTotalLength(); }
     p.L0 = cum;
-    for (var jj = p.a; jj < p.b; jj += 2) {
-      if (jj === p.a && pi) continue;
-      var l = 0; if (jj > p.a) { tmp.setAttribute('d', dOf(all.slice(p.a, jj))); l = tmp.getTotalLength(); }
-      ancJ.push(jj); ancL.push(cum + l);
-    }
+    function lenTo(jj) { if (p.J != null && jj > p.J) { if (jj === p.J + 1) return lenA; tmp.setAttribute('d', dOf(all.slice(p.J + 1, jj))); return lenA + tmp.getTotalLength(); } if (jj <= p.a) return 0; tmp.setAttribute('d', dOf(all.slice(p.a, jj))); return tmp.getTotalLength(); }
+    var idx = []; for (var jj = p.a; jj < p.b; jj += 2) idx.push(jj);
+    if (p.J != null) { idx = idx.filter(function (q) { return q < p.J; }); idx.push(p.J, p.J + 1); for (var q2 = p.J + 3; q2 < p.b; q2 += 2) idx.push(q2); }
+    idx.forEach(function (jj) { if (jj === p.a && pi) return; ancJ.push(jj); ancL.push(cum + lenTo(jj)); });
     cum += full; p.L1 = cum;
     ancJ.push(p.b); ancL.push(cum);
   });
@@ -292,12 +323,14 @@ function build() {
     dash.push(d); return d;
   }
   pieces.forEach(function (p, pi) {
-    var e = strokeEl('path', { d: dOf(all.slice(p.a, p.b)) }, SW);
-    mkDash(e, p.L0, p.L1);
+    if (p.J != null) { /* pen lift: two separate strokes, one up to the right edge, one from the left edge */
+      mkDash(strokeEl('path', { d: dOf(all.slice(p.a, p.J)) }, SW), p.L0, p.L0 + p.lenA);
+      mkDash(strokeEl('path', { d: dOf(all.slice(p.J + 1, p.b)) }, SW), p.L0 + p.lenA, p.L1);
+    } else { var e = strokeEl('path', { d: dOf(all.slice(p.a, p.b)) }, SW); mkDash(e, p.L0, p.L1); }
     if (p.kind !== 'word') return;
     var wd = p.wd, D = wd.D;
     (D.dots || []).forEach(function (dd) {
-      var cx = wd.x + dd[0] * SC, cy = wd.base + dd[1] * SC, R = Math.max((dd[3] + dd[4] / 2) * SC, 1.15 * SW), L0 = p.L0 + dd[2] * (p.L1 - p.L0);
+      var cx = wd.x + dd[0] * SC * wd.sx, cy = wd.base + dd[1] * SC, R = Math.max((dd[3] + dd[4] / 2) * SC, 1.15 * SW), L0 = p.L0 + dd[2] * (p.L1 - p.L0);
       var c = el('circle', { cx: f1(cx), cy: f1(cy), r: f1(R) }, g); /* solid dot: a disc of radius R, grown by the pen (stroke-less) */
       c.style.fill = 'var(--fg)'; c.style.stroke = 'none'; c.style.visibility = 'hidden';
       dash.push({ el: c, dot: R, own: 1, L0: L0, L1: L0 + .35 * XH });
@@ -305,7 +338,7 @@ function build() {
       lifts.push({ L: L0, pts: pts, w: 0 });
     });
     (D.lifts || []).forEach(function (lf) {
-      var a = [wd.x + lf.p0[0] * SC, wd.base + lf.p0[1] * SC], b = [wd.x + lf.p1[0] * SC, wd.base + lf.p1[1] * SC], L0 = p.L0 + lf.frac * (p.L1 - p.L0);
+      var a = [wd.x + lf.p0[0] * SC * wd.sx, wd.base + lf.p0[1] * SC], b = [wd.x + lf.p1[0] * SC * wd.sx, wd.base + lf.p1[1] * SC], L0 = p.L0 + lf.frac * (p.L1 - p.L0);
       var c = strokeEl('path', { d: 'M' + f1(a[0]) + ' ' + f1(a[1]) + 'L' + f1(b[0]) + ' ' + f1(b[1]) }, SW);
       mkDash(c, L0, L0 + .8 * XH);
       var n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]))), pts = [];
@@ -329,7 +362,8 @@ function build() {
     }
     var p = ptAt(L);
     pen.style.transform = 'translate(' + p[0].toFixed(2) + 'px,' + p[1].toFixed(2) + 'px)';
-    pen.style.opacity = L < .05 ? 0 : 1;
+    var lift = false; for (var q = 0; q < pieces.length; q++) if (pieces[q].J != null && Math.abs(L - pieces[q].L0 - pieces[q].lenA) < 1e-3) lift = true;
+    pen.style.opacity = (L < .05 || lift) ? 0 : 1;
   }
 
   /* ---------- scroll timing: scrollY -> length, piecewise linear and monotone ---------- */
@@ -371,29 +405,29 @@ function build() {
   function segX(a, b, c, d) { function o(p, q, r) { return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); } var d1 = o(a, b, c), d2 = o(a, b, d), d3 = o(c, d, a), d4 = o(c, d, b); return d1 * d2 < 0 && d3 * d4 < 0; }
   function angDeg(a, b) { return Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1]))) * 180 / Math.PI; }
   function check() {
-    var wl = words.map(function (wd) { return dense(wd.cubs, 12); }), out = [], dn = conns.map(function (c) { return dense(c.cubs.slice(0, c.n0), 16); });
+    var wl = words.map(function (wd) { return dense(wd.cubs, 12); }), out = [], dn = conns.map(function (c) { if (c.J == null) return dense(c.cubs.slice(0, c.n0), 16); var a = dense(c.cubs.slice(0, c.J), 16), b = dense(c.cubs.slice(c.J + 1), 16), o = a[a.length - 1][2]; b.forEach(function (p, q) { p[2] += o; if (!q) p[3] = true; }); return a.concat(b); }); /* mobile: the off-screen span is a pen lift, so the two visible strokes are checked separately (b[0][3] marks the break) */
     conns.forEach(function (c, i) {
       var wd = words[i], nx = words[i + 1], pts = dn[i], tot = pts[pts.length - 1][2], r = {}, m, p, q;
-      r.rmin = curvMin(c.cubs.slice(0, c.n0)) / X; r.rat = curvMin.at;
-      var cr0 = c.cubs.slice(0, c.n0), rr = cr0.filter(function () { return true; });
-      r.clear = clearance(cr0, rects.filter(function (rc) { return rc !== ctaRect; })) / X;
+      var chs = c.J == null ? [c.cubs.slice(0, c.n0)] : [c.cubs.slice(0, c.J), c.cubs.slice(c.J + 1)], rcs = rects.filter(function (rc) { return rc !== ctaRect; });
+      r.rmin = Math.min.apply(null, chs.map(function (h) { return curvMin(h); })) / X; r.rat = curvMin.at;
+      r.clear = Math.min.apply(null, chs.map(function (h) { return clearance(h, rcs); })) / X;
       /* edge */
-      r.edge = Math.min.apply(null, pts.map(function (p) { return Math.min(p[0], W - p[0]); }));
+      r.edge = Math.min.apply(null, pts.filter(function (p) { return c.J == null || (p[0] >= 14 && p[0] <= W - 14); }).map(function (p) { return Math.min(p[0], W - p[0]); }));
       /* R3 distance from word centrelines */
       m = 1e9;
       pts.forEach(function (p) { if (p[2] < .9 * X || (nx && tot - p[2] < 1.8 * X)) return; wl.forEach(function (w, wi) { for (var a = 0; a < w.length; a++) { var d = Math.hypot(p[0] - w[a][0], p[1] - w[a][1]); if (d < m) { m = d; r.inkAt = [Math.round(p[0]), Math.round(p[1]), wi, Math.round(p[2] / X * 10) / 10]; } } }); });
       r.ink = (m - SW) / X; /* needs >= .55 */
       /* cross */
       var cx = 0, mine = pts, oth = [];
-      for (var a = 0; a + 3 < mine.length; a++) for (var b = a + 3; b + 1 < mine.length; b++) if (segX(mine[a], mine[a + 1], mine[b], mine[b + 1])) cx++;
-      dn.forEach(function (o, oi) { if (oi <= i) return; for (var a = 0; a + 1 < mine.length; a++) for (var b = 0; b + 1 < o.length; b++) if (segX(mine[a], mine[a + 1], o[b], o[b + 1])) cx++; });
+      for (var a = 0; a + 3 < mine.length; a++) for (var b = a + 3; b + 1 < mine.length; b++) if (!mine[a + 1][3] && !mine[b + 1][3] && segX(mine[a], mine[a + 1], mine[b], mine[b + 1])) cx++;
+      dn.forEach(function (o, oi) { if (oi <= i) return; for (var a = 0; a + 1 < mine.length; a++) for (var b = 0; b + 1 < o.length; b++) if (!mine[a + 1][3] && !o[b + 1][3] && segX(mine[a], mine[a + 1], o[b], o[b + 1])) cx++; });
       r.cross = cx;
       /* R1 */
       m = true; pts.forEach(function (p) { if (p[2] <= 1.0 * X && p[0] < wd.exit[0] - .02 * X) m = false; });
       for (var a = 1; a < pts.length && pts[a][2] <= 1.0 * X; a++) if (pts[a][0] < pts[a - 1][0] - 1e-6) m = false;
       r.exitMono = m;
       /* R2 */
-      if (nx) { var P = nx.P, ok = true, bx = nx.ink; pts.forEach(function (p) { var d = tot - p[2]; if (d <= 1.2 * X) { if (p[0] > P[0] + .05 * X) ok = false; var dP = Math.hypot(p[0] - P[0], p[1] - P[1]); if (dP > .35 * X && p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]) ok = false; } }); r.entryLeft = ok; }
+      if (nx) { var P = nx.P, ok = true, bx = nx.ink; var bi = 0; pts.forEach(function (p, qi) { if (p[3]) bi = qi; }); pts.forEach(function (p, qi) { var d = tot - p[2]; if (qi >= bi && d <= 1.2 * X) { if (p[0] > P[0] + .05 * X) ok = false; var dP = Math.hypot(p[0] - P[0], p[1] - P[1]); if (dP > .35 * X && p[0] > bx[0] && p[0] < bx[2] && p[1] > bx[1] && p[1] < bx[3]) ok = false; } }); r.entryLeft = ok; }
       /* R6 */
       var f = c.cubs[0], tt = unit(f[0], f[1]); r.g1a = angDeg(tt, wd.T0);
       if (nx) { var l = c.cubs[c.n0 - 1], te = unit(l[2], l[3]); r.g1b = angDeg(te, nx.TP); } else r.g1b = 0;
