@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc2:#4b8be8;--r:18px}
+:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc2:#4b8be8;--r:18px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -35,18 +35,13 @@ h2{font-size:clamp(2rem,4vw,3rem)}
 .how .head{margin:0 auto 10px;text-align:center}
 .how .story{position:relative;max-width:1200px;margin:0 auto}
 .how .story svg{display:block;width:100%;height:auto;overflow:visible}
-.how .ln{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.how .ln.wd{stroke-width:3.4}
-.how .pen{fill:var(--acc)}
-.how .halo{fill:rgba(11,138,130,.16)}
-.how .bt{position:absolute;width:40%;transform:translateY(-50%)}
+.how .bt{position:absolute;width:28%}
 .how .bt .n{display:flex;align-items:center;gap:12px;color:var(--acc);font-size:.78rem;letter-spacing:.16em;font-weight:600;text-transform:uppercase}
 .how .bt .n::after{content:"";height:1px;width:46px;background:currentColor;opacity:.5}
 .how .bt h2{font-size:clamp(1.5rem,3vw,2.5rem);letter-spacing:-.035em;line-height:1.08;margin-top:12px}
 .how .bt p{color:var(--mut);margin-top:12px;font-size:clamp(.9rem,1.25vw,1.02rem);line-height:1.6;max-width:400px}
-.how .bt ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.how .bt li{font-size:.74rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:#fff}
-@media(max-width:759px){.how .bt{width:88%;transform:none;background:var(--bg);padding:6px 0}.how .bt .n::after,.how .bt ul{display:none}}
+@media(max-width:759px){.how .bt{width:78%}.how .bt .n::after{display:none}}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
 .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.2s;border:1px solid transparent}
 .btn.p{background:var(--acc);color:#fff}.btn.p:hover{transform:translateY(-2px);background:#0fa59b}
 .btn.g{border-color:var(--line);color:var(--fg)}.btn.g:hover{border-color:var(--fg)}
@@ -217,8 +212,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/DrawSVGPlugin.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
 <script src="js/story.js" defer></script>
 
 </body>
