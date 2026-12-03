@@ -88,8 +88,8 @@ body.noscroll{overflow:hidden}
 .hero .words{position:absolute;inset:-30% -20%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.14em;transform:rotate(-8deg);font-weight:600;font-size:clamp(3rem,9vh,6.5rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}
 .hero .under .words{color:rgba(255,255,255,.3)}
 .hero>.wrap{position:relative;z-index:2}
-.ring{position:fixed;left:0;top:0;width:16px;height:16px;border:1.5px solid #fff;mix-blend-mode:difference;border-radius:50%;pointer-events:none;z-index:20;opacity:0;transition:opacity .25s,width .25s,height .25s,background .25s;will-change:transform}
-.ring.on{opacity:.85}.ring.big{width:30px;height:30px;background:rgba(255,255,255,.12)}
+.ring{position:fixed;left:0;top:0;width:16px;height:16px;border:1.5px solid var(--fg);background:none;border-radius:50%;pointer-events:none;z-index:20;opacity:0;transition:opacity .25s,width .25s,height .25s,background .25s;will-change:transform}
+.ring.on{opacity:1}.ring.big{width:30px;height:30px}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.ring{display:none}}
 .hero>.wrap{width:100%}.hero .grid{display:grid;grid-template-columns:1fr;text-align:center;justify-items:center}
 .hero p.lead{color:var(--mut);font-size:1.15rem;max-width:560px;margin:24px auto 34px}
