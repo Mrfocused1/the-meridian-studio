@@ -47,7 +47,10 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.2s;border:1px solid transparent}
 .btn.p{background:var(--acc);color:#fff}.btn.p:hover{transform:translateY(-2px);background:#0fa59b}
 .btn.g{border-color:var(--line);color:var(--fg)}.btn.g:hover{border-color:var(--fg)}
-header{position:fixed;inset:0 0 auto;z-index:10;background:rgba(250,250,247,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(15,17,21,.04),0 8px 30px rgba(15,17,21,.04)}
+header{position:fixed;inset:0 0 auto;z-index:10}
+/* glass lives on a layer so it can fade: clear over the hero, frosted everywhere else */
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(250,250,247,.62);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.55);box-shadow:0 1px 0 rgba(15,17,21,.04),0 8px 30px rgba(15,17,21,.04);transition:opacity .4s cubic-bezier(.2,.8,.2,1)}
+header.clear::before{opacity:0}
 nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:1.25rem;font-weight:600;display:flex;align-items:center;gap:10px}
 .logo img{height:22px;width:auto}
@@ -187,7 +190,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
  <symbol id="ar-icon" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </defs></svg>
-<header><div class="wrap"><nav>
+<header class="clear"><div class="wrap"><nav>
  <a href="#" class="logo" aria-label="The Meridian Studio"><img src="images/logo.svg" alt="The Meridian Studio" width="198" height="22"></a>
  <div class="navr"><a href="#contact" class="scrib sm cta-sm">Contact <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a>
  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="l l1" pathLength="1" d="M12 17.5 C 18 15.5, 25 19.5, 32 16.5"/><path class="l l2" pathLength="1" d="M12 26.5 C 19 24.5, 25 28.5, 32 25.5"/><path class="x x1" pathLength="1" d="M15 14 C 20 19, 24 25, 29.5 30.5"/><path class="x x2" pathLength="1" d="M29.5 14 C 24 19.5, 20 24.5, 14.5 30"/></svg></button></div>
@@ -329,6 +332,12 @@ new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecti
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var gs=[].slice.call(document.querySelectorAll('.gal')),tick=false;
 function upd(){tick=false;var vh=innerHeight;gs.forEach(function(g){var r=g.getBoundingClientRect(),t=g.firstElementChild;if(r.bottom<-50||r.top>vh+50)return;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height))),max=Math.max(0,t.scrollWidth-g.clientWidth);t.style.transform='translate3d('+(-p*max).toFixed(1)+'px,0,0)'})}
 function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}addEventListener('scroll',req,{passive:true});addEventListener('resize',req);addEventListener('load',req);req()})();
+</script>
+<script>
+/* header: transparent while it sits over the hero, frosted glass for the rest of the page */
+(function(){var h=document.querySelector('header'),hero=document.querySelector('.hero'),t=false;if(!h||!hero)return;
+function u(){t=false;h.classList.toggle('clear',hero.getBoundingClientRect().bottom>h.offsetHeight)}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();
 </script>
 <script src="js/cursor.js" defer></script>
 <script src="js/hero-reveal.js" defer></script>
