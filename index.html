@@ -133,10 +133,10 @@ section{padding:100px 0}
 .cf button,.cf input,.cf textarea{font:inherit;color:inherit}
 .cf .track{position:relative;height:16px;margin-bottom:40px}
 .cf .track svg{position:absolute;inset:0;width:100%;height:16px;overflow:visible}
-.cf .track path{fill:none;stroke-width:1.6;stroke-linecap:round}
+.cf .track path{fill:none;stroke-width:2;stroke-linecap:round}.cf .track .ink{stroke-width:2.6}
 .cf .track .bg{stroke:var(--line)}.cf .track .ink{stroke:var(--fg);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--e)}
 .cf .dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--pen);left:0;transition:left .8s var(--e);box-shadow:0 0 0 6px rgba(22,163,74,.12)}
-.cf .cnt{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums;position:absolute;right:0;top:-26px}
+.cf .cnt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cf .qs{position:relative;flex:1;min-height:270px}
 .cf .q{position:absolute;inset:0;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .5s,transform .6s var(--e)}
 .cf .q.on{opacity:1;transform:none;pointer-events:auto}.cf .q.past{transform:translateY(-30px)}
@@ -244,7 +244,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <p class="eyebrow">Contact</p>
  <h2>Got a website or app in mind?</h2>
  <form class="cf" novalidate data-endpoint="">
-  <div class="track"><span class="cnt" aria-live="polite">01 / 05</span><svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/><path class="ink" pathLength="1" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/></svg><span class="dot"></span></div>
+  <div class="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span class="cnt" aria-live="polite">Question 1 of 5</span><svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/><path class="ink" pathLength="1" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/></svg><span class="dot"></span></div>
   <div class="qs">
    <div class="q on"><label class="ql" id="cf-l1" for="cf-q1">Hello. <em>What's your name?</em></label><div class="fx"><input id="cf-q1" name="name" placeholder="Type your name" required autocomplete="name"><svg class="ul" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 2, 110 9, 198 5"/><path class="ink" pathLength="1" d="M2 6 C 50 2, 110 9, 198 5"/></svg></div></div>
    <div class="q" inert aria-hidden="true"><p class="ql" id="cf-l2">Nice to meet you<span class="nm"></span>. <em>What are we making?</em></p><div class="chips" role="group" aria-labelledby="cf-l2" data-multi><button type="button" class="chip">Website</button><button type="button" class="chip">iOS app</button><button type="button" class="chip">Android app</button><button type="button" class="chip">Web app</button><button type="button" class="chip">Not sure yet</button></div></div>
@@ -283,8 +283,8 @@ function first(){return nameIn.value.trim().split(/\s+/)[0]||''}
 function show(focus){
  qs.forEach(function(q,i){var on=i===n;q.classList.toggle('on',on);q.classList.toggle('past',i<n);
   if(on){q.removeAttribute('inert');q.removeAttribute('aria-hidden')}else{q.setAttribute('inert','');q.setAttribute('aria-hidden','true')}});
- var p=n/(qs.length-1);ink.style.strokeDashoffset=1-p;dot.style.left=(p*100)+'%';
- cnt.textContent='0'+(n+1)+' / 0'+qs.length;back.hidden=!n;nxl.textContent=n===qs.length-1?'Send':'Continue';
+ var p=(n+1)/qs.length;f.querySelector('.track').setAttribute('aria-valuenow',n+1);ink.style.strokeDashoffset=1-p;dot.style.left=(p*100)+'%';
+ cnt.textContent='Question '+(n+1)+' of '+qs.length;back.hidden=!n;nxl.textContent=n===qs.length-1?'Send':'Continue';
  if(focus){var i=qs[n].querySelector('input,textarea,.chip');setTimeout(function(){i&&i.focus({preventScroll:true})},350)}}
 function shake(el,d){el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+d+'px)'},{transform:'translateX('+(d-1)+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-out'})}
 function valid(q){var ok=true;q.querySelectorAll('[required]').forEach(function(i){
