@@ -341,8 +341,13 @@ function build() {
       lifts.push({ L: L0, pts: pts, w: SW });
     });
   });
-  var pen = el('circle', { r: f1(5.5 / k), cx: 0, cy: 0 }, svg);
-  pen.style.fill = 'var(--pen)'; pen.style.willChange = 'transform'; pen.style.opacity = 0;
+  /* the pen: a fountain-pen nib whose tip sits on the ink, held at a fixed writing slant (body up and to the right) */
+  var pen = el('g', {}, svg), nib = el('g', { transform: 'scale(' + (1 / k).toFixed(4) + ') rotate(38)' }, pen);
+  el('path', { d: 'M0 0C1.6 -4.5 7 -11 7 -18.5L6.4 -27H-6.4L-7 -18.5C-7 -11 -1.6 -4.5 0 0Z', fill: 'var(--fg)' }, nib);
+  el('path', { d: 'M-6.4 -27H6.4L6.9 -33.5Q7 -35 5.5 -35H-5.5Q-7 -35 -6.9 -33.5Z', fill: 'var(--fg)', opacity: '.78' }, nib);
+  el('path', { d: 'M0 -1.6V-12.6', stroke: 'var(--bg)', 'stroke-width': '1.1', 'stroke-linecap': 'round', fill: 'none' }, nib);
+  el('circle', { cx: 0, cy: -14.6, r: 1.9, fill: 'var(--bg)' }, nib);
+  pen.style.willChange = 'transform'; pen.style.opacity = 0; pen.style.transition = 'opacity .2s';
 
   var curL = -1;
   function setLen(L) {
