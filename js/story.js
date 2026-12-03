@@ -24,6 +24,7 @@ matchMedia('(max-width: 759px)').addEventListener('change', function () { locati
 var NS = 'http://www.w3.org/2000/svg';
 var W = MOB ? 400 : 1200;
 var CTA = document.querySelector('.outro .scrib');
+var SLOT = document.querySelector('#story .story-form'); /* home page: the contact form sits under the first beat; the line routes round it */
 function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
 function f1(n) { return (Math.round(n * 100) / 100).toString(); }
 
@@ -109,7 +110,7 @@ function build() {
   var maxInk = Math.max.apply(null, BEATS.map(function (b) { return WORDS[b[0]].bbox[2] - WORDS[b[0]].bbox[0]; }));
   var SC = MOB ? .80 * W / maxInk : .40, XH = 100 * SC, X = XH; /* mobile: words leave a lane on the right for the trail to run down */
   var PITCH = MOB ? 500 : 600, TOP = MOB ? 190 : 250, TAIL = MOB ? 340 : 300;
-  var H = TOP + 5 * PITCH + TAIL;
+  var H = TOP + 5 * PITCH + TAIL, shift = 0;
   var SW = Math.max(STEM * SC, 1.8 / k); /* ONE stroke width for words, connectors, crossbars, i-dot rings, CTA loop */
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true' }, story);
   svg.style.pointerEvents = 'none';
@@ -119,23 +120,32 @@ function build() {
   /* copy blocks first (their rects constrain the connectors) */
   var rects = [], words = [];
   BEATS.forEach(function (b, i) {
-    var wd0 = WORDS[b[0]], left = MOB ? true : i % 2 === 0, base = TOP + i * PITCH, bb = wd0.bbox, tx = 1;
+    var wd0 = WORDS[b[0]], left = MOB ? true : i % 2 === 0, base = TOP + i * PITCH + shift, bb = wd0.bbox, tx = 1;
         var w = (bb[2] - bb[0]) * SC * tx;
     var x = MOB ? W * .04 - bb[0] * SC : (left ? W * .27 - bb[0] * SC : W * .82 - bb[2] * SC);
     var bt = document.createElement('div'); bt.className = 'bt';
     bt.innerHTML = '<h2>' + b[2] + '</h2><p>' + b[3] + '</p>';
     var under = MOB || left;
-    if (MOB) { bt.style.top = ((base + Math.max(bb[3], 0) * SC + 56) / H * 100) + '%'; bt.style.left = '5%'; bt.style.width = '72%'; }
-    else { bt.style.top = ((base + (under ? Math.max(bb[3], 0) * SC + 40 : 0) + 34) / H * 100) + '%'; bt.style.left = '6%'; bt.style.width = '26%'; }
+    if (MOB) { bt.style.top = ((base + Math.max(bb[3], 0) * SC + 56) * k) + 'px'; bt.style.left = '5%'; bt.style.width = '72%'; }
+    else { bt.style.top = ((base + (under ? Math.max(bb[3], 0) * SC + 40 : 0) + 34) * k) + 'px'; bt.style.left = '6%'; bt.style.width = '26%'; }
     story.appendChild(bt);
     var sx = bt.offsetLeft / k, sy = bt.offsetTop / k;
     var rc = [sx, sy, sx + bt.offsetWidth / k, sy + bt.offsetHeight / k];
+    if (i === 0 && SLOT) { /* the form joins the first beat's copy block: everything below moves down by its height */
+      var sTop = rc[3] + (MOB ? 34 : 48);
+      SLOT.style.cssText = 'position:absolute;margin:0;max-width:none;left:' + (MOB ? '5%' : '6%') + ';width:' + (MOB ? '84%' : '50%') + ';top:' + (sTop * k) + 'px';
+      story.appendChild(SLOT);
+      var sB = sTop + SLOT.offsetHeight / k, sR = (SLOT.offsetLeft + SLOT.offsetWidth) / k;
+      shift = sB - rc[3]; rc = [rc[0], rc[1], Math.max(rc[2], sR), sB];
+    }
     rects.push(rc);
     var pad = .25 * XH;
     words.push({ i: i, key: b[0], D: wd0, sx: tx, base: base, x: x, w: w, left: left, under: under, bt: bt, rect: rc,
       ink: [x + bb[0] * SC * tx, base + bb[1] * SC, x + bb[2] * SC * tx, base + bb[3] * SC],
       bbox: [x + bb[0] * SC * tx - pad, base + bb[1] * SC - pad, x + bb[2] * SC * tx + pad, base + Math.max(bb[3], 8) * SC + pad] });
   });
+
+  if (shift) { H += shift; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); }
 
   /* outro: CTA rect and text rects in svg coordinates */
   var cta = null, ctaRect = null;
@@ -187,7 +197,8 @@ function build() {
     return [wp(B[0], B[1], 1, 0, .6, .6), wp(P[0], P[1], TP[0], TP[1], .55, .55)];
   }
   function ltr(i) { /* left word -> right word: one long S down the middle, wide scoop in from the left */
-    var w = exitWps(i), nx = words[i + 1], P = nx.P;
+    var w = exitWps(i), nx = words[i + 1], P = nx.P, wd = words[i];
+    if (SLOT && i === 0) w.push(wp(Math.max(w[2][0], wd.rect[2] + 1.2 * X), wd.rect[3] - .5 * X, -.12, 1, .5, .5)); /* a tall block (the contact form): keep descending clear of its right side */
     w.push(wp(P[0] - 4.4 * X, P[1] - 2.8 * X, .5, .87, .55, .6));
     return w.concat(intoWps(nx));
   }
@@ -474,7 +485,7 @@ function build() {
 /* ---------- boot ---------- */
 gsap.registerPlugin(ScrollTrigger, SplitText);
 if (!REDUCED && window.Lenis) {
-  lenis = new Lenis({ lerp: 0.1, anchors: true });
+  lenis = new Lenis({ lerp: 0.1, anchors: { offset: -96 } });
   window.__lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(function (tm) { lenis.raf(tm * 1000); });
@@ -488,7 +499,10 @@ if (!REDUCED) {
   if (document.querySelector('.intro')) gsap.from('.intro > *', { y: 30, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: .08 });
 }
 var started = false, rz, lastW = innerWidth;
-function go() { build(); ScrollTrigger.refresh(); setTimeout(function () { if (!REDUCED || true) { snapStory(); } }, 700); }
+var hashDone = false;
+function go() { build(); ScrollTrigger.refresh();
+  if (!hashDone && SLOT && location.hash === '#contact') { hashDone = document.readyState === 'complete'; /* arriving from another page: the form only gets its place once the story is built */
+    requestAnimationFrame(function () { var ty = SLOT.getBoundingClientRect().top + scrollY - 96; if (lenis) { lenis.resize(); lenis.scrollTo(ty, { immediate: true, force: true }); } else scrollTo(0, ty); }); } setTimeout(function () { if (!REDUCED || true) { snapStory(); } }, 700); }
 document.fonts.ready.then(function () { started = true; go(); });
 addEventListener('load', function () { if (started) go(); });
 addEventListener('resize', function () { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(go, 250); });

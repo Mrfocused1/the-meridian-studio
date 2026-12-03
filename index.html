@@ -108,8 +108,7 @@ section{padding:100px 0}
 .w div{position:absolute;inset:auto 0 0;padding:70px 24px 22px;background:linear-gradient(transparent,rgba(5,6,9,.92))}
 .w{color:#fff}.w small{color:#6fe0d6;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
 .w h3{font-size:1.4rem;margin-top:4px}
-.contact{background:radial-gradient(700px 350px at 50% 100%,rgba(11,138,130,.12),transparent 70%)}
-.contact h2{margin-bottom:34px}
+.story-form{position:relative;z-index:1;max-width:640px;margin:40px 5%}
 .cf-note{color:var(--mut);font-size:.9rem;margin-top:18px}
 .cf-note a{text-decoration:underline;text-underline-offset:3px}.cf-note a:hover{color:var(--fg)}
 /* one-question-at-a-time contact form */
@@ -193,12 +192,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></div>
 
 <section id="how" class="how"><div class="wrap"><div class="head"><p class="eyebrow">How we work</p><h2>From hello to growth.</h2><p>Every website and app we make follows one continuous line, from the first conversation to launch and beyond.</p></div></div>
- <div class="story" id="story" aria-label="Our process: hello, design, websites, apps, launch, growth"></div>
-</section>
-
-<section id="contact" class="contact"><div class="wrap">
- <p class="eyebrow">Contact</p>
- <h2>Got a website or app in mind?</h2>
+ <div class="story" id="story" aria-label="Our process: hello, design, websites, apps, launch, growth">
+ <div id="contact" class="story-form">
  <form class="cf" novalidate data-endpoint="">
   <div class="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span class="cnt" aria-live="polite">Question 1 of 5</span><svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/><path class="ink" pathLength="1" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/></svg><span class="dot"></span></div>
   <div class="qs">
@@ -214,7 +209,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="done" role="status"><svg viewBox="0 0 84 84" aria-hidden="true"><path pathLength="1" d="M42 6 C 20 6, 6 22, 6 42 C 6 62, 22 78, 42 78 C 62 78, 78 62, 78 42 C 78 26, 68 12, 52 7"/><path pathLength="1" d="M26 43 L 37 54 L 59 30"/></svg><h3>Thanks, it's with us.</h3><p>We'll reply within a day.</p><button type="button" class="again">Start again</button></div>
  </form>
  <p class="cf-note">Prefer email? <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></p>
-</div></section>
+ </div>
+</div>
+</section>
+
 </main>
 
 <footer><div class="wrap">
