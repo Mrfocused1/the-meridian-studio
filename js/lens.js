@@ -65,7 +65,8 @@
   function cover() { c.globalCompositeOperation = 'source-over'; c.fillStyle = BG; c.fillRect(0, 0, w, h); }
   /* sized to the tallest the screen gets, so the phone's toolbar showing/hiding never clears the veil */
   function size() {
-    var nw = innerWidth, nh = Math.max(innerHeight, document.documentElement.clientHeight, h && nw === w ? h : 0);
+    /* taller than the visible area: iOS Safari shows the page behind its see-through toolbars, and they slide away while scrolling */
+    var nw = innerWidth, nh = Math.ceil(Math.max(innerHeight, document.documentElement.clientHeight, screen.height || 0, h && nw === w ? h : 0)) + 80;
     if (nw === w && nh === h) return;
     w = nw; h = nh; cv.style.height = h + 'px';
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
@@ -85,7 +86,7 @@
   /* the title nearest the middle of the screen, if one is comfortably in view: the autopilot sweeps across it */
   function titleY() {
     var best = null, bd = 1e9;
-    ghosts.forEach(function (g) { var b = g.getBoundingClientRect(), cy = (b.top + b.bottom) / 2; if (cy > h * .12 && cy < h * .88) { var dd = Math.abs(cy - h * .5); if (dd < bd) { bd = dd; best = cy; } } });
+    ghosts.forEach(function (g) { var b = g.getBoundingClientRect(), cy = (b.top + b.bottom) / 2; if (cy > innerHeight * .12 && cy < innerHeight * .88) { var dd = Math.abs(cy - innerHeight * .5); if (dd < bd) { bd = dd; best = cy; } } });
     return best;
   }
 
@@ -94,9 +95,9 @@
     var idle = now - lastInput;
     if (idle > AUTO_AFTER) {
       var ax = w * (0.5 + 0.36 * Math.sin(now * 0.00045) + 0.06 * Math.sin(now * 0.0017));
-      var ay = h * (0.5 + 0.3 * Math.sin(now * 0.0007 + 1) + 0.05 * Math.cos(now * 0.0021));
+      var ay = innerHeight * (0.5 + 0.3 * Math.sin(now * 0.0007 + 1) + 0.05 * Math.cos(now * 0.0021));
       var tt = titleY();
-      if (tt != null) { ty0 = ty0 == null ? tt : ty0 + (tt - ty0) * .08; ay = ty0 + h * .07 * Math.sin(now * 0.0011); } else ty0 = null;
+      if (tt != null) { ty0 = ty0 == null ? tt : ty0 + (tt - ty0) * .08; ay = ty0 + innerHeight * .07 * Math.sin(now * 0.0011); } else ty0 = null;
       if (!has) { x = lx = ax; y = ly = ay; has = true; }
       else { var kk = Math.min(1, (idle - AUTO_AFTER) / 1500) * 0.08 + 0.02; x += (ax - x) * kk; y += (ay - y) * kk; }
       idle = 0;
