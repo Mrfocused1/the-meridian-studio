@@ -5,7 +5,7 @@
   var hero = document.querySelector('.hero');
   if (!hero) return;
   var under = hero.querySelector('.under');
-  var cv = hero.querySelector('canvas.fx'), ring = document.querySelector('.ring');
+  var cv = hero.querySelector('canvas.fx');
 
   /* ---- word rows in the hidden vivid layer ---- */
   var WORDS = ['Websites', 'Apps', 'Design', 'Build', 'Launch'];
@@ -16,27 +16,6 @@
     html += '<span>' + row + '</span>';
   }
   if (under) under.querySelector('.words').innerHTML = html;
-
-  /* ---- cursor ring (desktop) ---- */
-  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
-  if (ring && fine) {
-    var rx = -100, ry = -100, tx = -100, ty = -100, rraf = 0;
-    var ringTick = function () {
-      rx += (tx - rx) * 0.18; ry += (ty - ry) * 0.18;
-      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0) translate(-50%,-50%)';
-      rraf = Math.abs(tx - rx) + Math.abs(ty - ry) > 0.3 ? requestAnimationFrame(ringTick) : 0;
-    };
-    window.addEventListener('pointermove', function (e) {
-      tx = e.clientX; ty = e.clientY;
-      var b = hero.getBoundingClientRect();
-      ring.classList.toggle('on', e.clientY >= b.top && e.clientY <= b.bottom);
-      if (!rraf) rraf = requestAnimationFrame(ringTick);
-    }, { passive: true });
-    document.addEventListener('pointerover', function (e) {
-      ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,input,textarea')));
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', function () { ring.classList.remove('on'); });
-  }
 
   /* ---- reveal veil ---- */
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
