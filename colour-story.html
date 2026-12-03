@@ -33,7 +33,7 @@ h2{font-size:clamp(2rem,4vw,3rem)}
 .scrib.sm{padding:8px 16px;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){.scrib svg.loop path,.scrib .ar{transition:none}}
 /* site-wide reveal lens (js/lens.js): colour field + white titles under a light veil the cursor / autopilot wipes away */
-.lens-colour{position:fixed;inset:0;z-index:0;opacity:0;pointer-events:none;background:radial-gradient(45% 60% at 15% 30%,#0b8a82,transparent 70%),radial-gradient(40% 55% at 50% 50%,#8b6be8,transparent 70%),radial-gradient(40% 60% at 85% 25%,#4b8be8,transparent 70%),radial-gradient(45% 60% at 75% 85%,#e8734b,transparent 70%),radial-gradient(40% 55% at 25% 85%,#4b8be8,transparent 70%),#0b8a82}
+.lens-colour{position:absolute;left:0;top:0;width:100%;z-index:0;opacity:0;pointer-events:none;background:#0b8a82}
 html.lens-on .lens-colour{opacity:1}
 .lens-words{position:absolute;left:0;top:0;width:100%;z-index:1;pointer-events:none;overflow:hidden}
 .lens-words .twin{position:absolute;color:#fff;font-weight:600;white-space:nowrap}
