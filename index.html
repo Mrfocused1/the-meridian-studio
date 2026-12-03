@@ -100,12 +100,6 @@ body.noscroll{overflow:hidden}
 section{padding:100px 0}
 .head{max-width:620px;margin-bottom:54px}
 .head p{color:var(--mut);margin-top:16px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:30px;transition:.25s}
-.card:hover{transform:translateY(-4px);border-color:#b9b6aa}
-.card .ic{width:44px;height:44px;border-radius:12px;background:rgba(11,138,130,.1);color:var(--acc);display:grid;place-items:center;font-size:1.3rem;margin-bottom:20px}
-.card h3{font-size:1.35rem;margin-bottom:10px}
-.card p{color:var(--mut);font-size:.95rem}
 .work{background:var(--bg2);border-block:1px solid var(--line)}
 .wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .w{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--line)}
@@ -172,7 +166,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){
  .hero{min-height:100vh;min-height:100dvh;padding:100px 0 60px}
  .hero .grid{grid-template-columns:1fr;gap:36px}
- .cards,.wgrid{grid-template-columns:1fr}
+ .wgrid{grid-template-columns:1fr}
  .w{aspect-ratio:4/3}
  .stats,.steps{grid-template-columns:1fr 1fr}
  section{padding:70px 0}
@@ -189,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="l l1" pathLength="1" d="M12 17.5 C 18 15.5, 25 19.5, 32 16.5"/><path class="l l2" pathLength="1" d="M12 26.5 C 19 24.5, 25 28.5, 32 25.5"/><path class="x x1" pathLength="1" d="M15 14 C 20 19, 24 25, 29.5 30.5"/><path class="x x2" pathLength="1" d="M29.5 14 C 24 19.5, 20 24.5, 14.5 30"/></svg></button></div>
 </nav></div></header>
 <div class="menu" id="menu" aria-hidden="true"><div class="wrap">
- <ul><li><a href="#services">Services<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#process">Process<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#contact">Contact<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="support.html">Support<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li></ul>
+ <ul><li><a href="#process">Process<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#contact">Contact<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="support.html">Support<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li></ul>
 </div></div>
 
 <main>
@@ -206,18 +200,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="how" class="how"><div class="wrap"><div class="head"><p class="eyebrow">How we work</p><h2>From hello to growth.</h2><p>Every website and app we make follows one continuous line, from the first conversation to launch and beyond.</p></div></div>
  <div class="story" id="story" aria-label="Our process: hello, design, websites, apps, launch, growth"></div>
 </section>
-
-<section id="services"><div class="wrap">
- <div class="head"><p class="eyebrow">What we do</p><h2>Everything from first sketch to launch.</h2><p>One senior team across product, design and engineering — no hand-offs, no surprises.</p></div>
- <div class="cards">
-  <div class="card"><div class="ic">◇</div><h3>Websites</h3><p>Fast, beautifully crafted marketing sites and online stores, built to convert and easy to update.</p></div>
-  <div class="card"><div class="ic">▢</div><h3>Mobile apps</h3><p>Native and cross-platform iOS and Android apps with smooth, accessible interfaces.</p></div>
-  <div class="card"><div class="ic">◐</div><h3>Web apps</h3><p>Fast, secure progressive web apps and SaaS platforms that scale with your users.</p></div>
-  <div class="card"><div class="ic">✎</div><h3>Product design</h3><p>Research, prototyping and UI systems that turn ideas into products people love.</p></div>
-  <div class="card"><div class="ic">⚙</div><h3>APIs &amp; backend</h3><p>Reliable cloud infrastructure, integrations and data pipelines behind every site and app.</p></div>
-  <div class="card"><div class="ic">✓</div><h3>Support &amp; maintenance</h3><p>Ongoing updates, analytics, monitoring and QA so your site or app stays fast and secure.</p></div>
- </div>
-</div></section>
 
 <section id="process"><div class="wrap">
  <div class="steps">
