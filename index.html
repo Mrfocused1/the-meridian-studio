@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc2:#4b8be8;--r:18px}
+:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc2:#4b8be8;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -122,12 +122,54 @@ section{padding:100px 0}
 .steps b{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--acc);font-size:1.1rem}
 .steps h3{font-size:1.2rem;margin:6px 0}
 .steps p{color:var(--mut);font-size:.9rem;margin:0}
-.contact{text-align:center;background:radial-gradient(700px 350px at 50% 100%,rgba(11,138,130,.12),transparent 70%)}
-.contact p{color:var(--mut);margin:18px auto 34px;max-width:480px}
-form{display:grid;gap:12px;max-width:520px;margin:0 auto;text-align:left}
-input,textarea{width:100%;padding:14px 16px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--fg);font:inherit}
-input:focus,textarea:focus{outline:none;border-color:var(--acc)}
-form .btn{cursor:pointer;font-family:inherit}
+.contact{background:radial-gradient(700px 350px at 50% 100%,rgba(11,138,130,.12),transparent 70%)}
+.contact h2{margin-bottom:34px}
+.cf-note{color:var(--mut);font-size:.9rem;margin-top:18px}
+.cf-note a{text-decoration:underline;text-underline-offset:3px}.cf-note a:hover{color:var(--fg)}
+/* one-question-at-a-time contact form */
+.cf{position:relative;display:flex;flex-direction:column;border-radius:28px;background:#fff;border:1px solid var(--line);padding:clamp(28px,5vw,64px);overflow:hidden;min-height:480px}
+.cf input:focus,.cf textarea:focus,.cf button:focus{outline:none}
+.cf :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.cf button,.cf input,.cf textarea{font:inherit;color:inherit}
+.cf .track{position:relative;height:16px;margin-bottom:40px}
+.cf .track svg{position:absolute;inset:0;width:100%;height:16px;overflow:visible}
+.cf .track path{fill:none;stroke-width:1.6;stroke-linecap:round}
+.cf .track .bg{stroke:var(--line)}.cf .track .ink{stroke:var(--fg);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .8s var(--e)}
+.cf .dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--pen);left:0;transition:left .8s var(--e);box-shadow:0 0 0 6px rgba(22,163,74,.12)}
+.cf .cnt{font-size:.8rem;color:var(--mut);font-variant-numeric:tabular-nums;position:absolute;right:0;top:-26px}
+.cf .qs{position:relative;flex:1;min-height:270px}
+.cf .q{position:absolute;inset:0;opacity:0;transform:translateY(30px);pointer-events:none;transition:opacity .5s,transform .6s var(--e)}
+.cf .q.on{opacity:1;transform:none;pointer-events:auto}.cf .q.past{transform:translateY(-30px)}
+.cf .ql{display:block;font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:600;letter-spacing:-.035em;line-height:1.1;margin-bottom:28px;text-wrap:balance}
+.cf .ql em{font-style:normal;color:var(--acc)}
+.cf .fx{position:relative;max-width:640px}
+.cf input,.cf textarea{width:100%;border:0;background:none;font-size:clamp(1.2rem,2.2vw,1.6rem);padding:6px 2px;resize:none;border-radius:0}
+.cf input::placeholder,.cf textarea::placeholder{color:#b8b6ad}
+.cf .ul{position:absolute;left:-2px;right:-2px;bottom:-6px;height:10px;width:calc(100% + 4px);overflow:visible;pointer-events:none}
+.cf .ul path{fill:none;stroke:var(--line);stroke-width:1.6;stroke-linecap:round}
+.cf .ul path.ink{opacity:0;stroke:var(--fg);stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .7s var(--e)}
+.cf .fx:focus-within .ul path.ink,.cf .fx.has .ul path.ink{stroke-dashoffset:0;opacity:1}
+.cf .fx.bad .ul path.ink{stroke:#c2410c;stroke-dashoffset:0;opacity:1}
+.cf .nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:30px}
+.cf .nx{margin-left:-26px;border:0;background:none;font:inherit;font-weight:600;font-size:.95rem;color:var(--fg);cursor:pointer}
+.cf .nx:disabled{cursor:default;opacity:.6}
+.cf .enter{font-size:.8rem;color:var(--mut)}.cf .enter kbd{font-family:inherit;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin:0 2px}
+.cf .back{border:0;background:none;color:var(--mut);cursor:pointer;font-size:.9rem}
+.cf .err{color:#c2410c;font-size:.9rem;margin-top:14px}
+.cf .chips{display:flex;flex-wrap:wrap;gap:10px}
+.cf .chip{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:11px 20px;font-weight:500;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.cf .chip:hover{border-color:#b9b6aa;transform:translateY(-1px)}
+.cf .chip[aria-pressed=true]{border-color:var(--fg);background:var(--fg);color:#fff}
+.cf .done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:#fff;opacity:0;pointer-events:none;transition:opacity .5s;z-index:5;padding:30px}
+.cf .done svg{width:84px;height:84px}
+.cf .done svg path{fill:none;stroke:var(--pen);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.cf .done h3{font-size:1.6rem;letter-spacing:-.03em}.cf .done p{color:var(--mut)}
+.cf.ok .done{opacity:1;pointer-events:auto}.cf.ok .done svg path{transition:stroke-dashoffset 1s .15s var(--e);stroke-dashoffset:0}
+.cf.ok .done svg path+path{transition-delay:.6s}
+.cf .again{margin-top:8px;font-size:.85rem;color:var(--mut);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px),(hover:none){.cf .enter{display:none}}
+@media(max-width:600px){.cf .qs{min-height:330px}.cf .chip{padding:10px 16px}}
+@media(prefers-reduced-motion:reduce){.cf *,.cf *::before{transition-duration:.01ms!important;animation-duration:.01ms!important}.cf .q,.cf .q.past{transform:none}}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:.85rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:860px){
@@ -201,8 +243,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="contact" class="contact"><div class="wrap">
  <p class="eyebrow">Contact</p>
  <h2>Got a website or app in mind?</h2>
- <p>Tell us what you're building and we'll get back to you by email.</p>
- <a href="mailto:hello@themeridianstudio.co.uk" class="scrib">hello@themeridianstudio.co.uk <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a>
+ <form class="cf" novalidate data-endpoint="">
+  <div class="track"><span class="cnt" aria-live="polite">01 / 05</span><svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/><path class="ink" pathLength="1" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/></svg><span class="dot"></span></div>
+  <div class="qs">
+   <div class="q on"><label class="ql" id="cf-l1" for="cf-q1">Hello. <em>What's your name?</em></label><div class="fx"><input id="cf-q1" name="name" placeholder="Type your name" required autocomplete="name"><svg class="ul" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 2, 110 9, 198 5"/><path class="ink" pathLength="1" d="M2 6 C 50 2, 110 9, 198 5"/></svg></div></div>
+   <div class="q" inert aria-hidden="true"><p class="ql" id="cf-l2">Nice to meet you<span class="nm"></span>. <em>What are we making?</em></p><div class="chips" role="group" aria-labelledby="cf-l2" data-multi><button type="button" class="chip">Website</button><button type="button" class="chip">iOS app</button><button type="button" class="chip">Android app</button><button type="button" class="chip">Web app</button><button type="button" class="chip">Not sure yet</button></div></div>
+   <div class="q" inert aria-hidden="true"><p class="ql" id="cf-l3"><em>Roughly what budget</em> do you have in mind?</p><div class="chips" role="group" aria-labelledby="cf-l3"><button type="button" class="chip">Under £10k</button><button type="button" class="chip">£10–25k</button><button type="button" class="chip">£25–50k</button><button type="button" class="chip">£50k+</button></div></div>
+   <div class="q" inert aria-hidden="true"><label class="ql" id="cf-l4" for="cf-q4">Tell us a little <em>about the idea.</em></label><div class="fx"><textarea id="cf-q4" name="message" rows="2" placeholder="A few lines is plenty"></textarea><svg class="ul" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 2, 110 9, 198 5"/><path class="ink" pathLength="1" d="M2 6 C 50 2, 110 9, 198 5"/></svg></div></div>
+   <div class="q" inert aria-hidden="true"><label class="ql" id="cf-l5" for="cf-q5">Last one. <em>Where should we reply?</em></label><div class="fx"><input id="cf-q5" name="email" type="email" placeholder="you@email.com" required autocomplete="email"><svg class="ul" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 2, 110 9, 198 5"/><path class="ink" pathLength="1" d="M2 6 C 50 2, 110 9, 198 5"/></svg></div></div>
+  </div>
+  <input name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+  <div class="nav"><button type="submit" class="scrib nx"><span class="bt-l">Continue</span> <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></button><span class="enter">or press <kbd>Enter ↵</kbd></span><button type="button" class="back" hidden>← Back</button></div>
+  <p class="err" role="alert" hidden>Something went wrong. Please email hello@themeridianstudio.co.uk</p>
+  <div class="done" role="status"><svg viewBox="0 0 84 84" aria-hidden="true"><path pathLength="1" d="M42 6 C 20 6, 6 22, 6 42 C 6 62, 22 78, 42 78 C 62 78, 78 62, 78 42 C 78 26, 68 12, 52 7"/><path pathLength="1" d="M26 43 L 37 54 L 59 30"/></svg><h3>Thanks, it's with us.</h3><p>We'll reply within a day.</p><button type="button" class="again">Start again</button></div>
+ </form>
+ <p class="cf-note">Prefer email? <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></p>
 </div></section>
 </main>
 
@@ -216,6 +271,63 @@ function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b
 b.addEventListener('click',function(){set(!m.classList.contains('open'))});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+<script>
+(function(){
+var f=document.querySelector('.cf');if(!f)return;
+var qs=[].slice.call(f.querySelectorAll('.q')),n=0,
+ ink=f.querySelector('.track .ink'),dot=f.querySelector('.dot'),cnt=f.querySelector('.cnt'),
+ back=f.querySelector('.back'),nx=f.querySelector('.nx'),nxl=nx.querySelector('.bt-l'),
+ err=f.querySelector('.err'),nameIn=f.querySelector('[name=name]'),nm=f.querySelector('.nm'),busy=false;
+function first(){return nameIn.value.trim().split(/\s+/)[0]||''}
+function show(focus){
+ qs.forEach(function(q,i){var on=i===n;q.classList.toggle('on',on);q.classList.toggle('past',i<n);
+  if(on){q.removeAttribute('inert');q.removeAttribute('aria-hidden')}else{q.setAttribute('inert','');q.setAttribute('aria-hidden','true')}});
+ var p=n/(qs.length-1);ink.style.strokeDashoffset=1-p;dot.style.left=(p*100)+'%';
+ cnt.textContent='0'+(n+1)+' / 0'+qs.length;back.hidden=!n;nxl.textContent=n===qs.length-1?'Send':'Continue';
+ if(focus){var i=qs[n].querySelector('input,textarea,.chip');setTimeout(function(){i&&i.focus({preventScroll:true})},350)}}
+function shake(el,d){el.animate([{transform:'translateX(0)'},{transform:'translateX(-'+d+'px)'},{transform:'translateX('+(d-1)+'px)'},{transform:'translateX(0)'}],{duration:300,easing:'ease-out'})}
+function valid(q){var ok=true;q.querySelectorAll('[required]').forEach(function(i){
+ var good=i.value.trim()&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(i.value.trim()));
+ if(!good){ok=false;var fx=i.closest('.fx');if(fx){fx.classList.add('bad');shake(fx,6)}}});
+ if(!ok){var b=q.querySelector('.bad input,.bad textarea');b&&b.focus()}return ok}
+function ok(){var q=qs[n];if(!valid(q))return false;
+ var g=q.querySelector('.chips');if(g&&!g.querySelector('[aria-pressed=true]')){shake(g,6);return false}return true}
+document.addEventListener('input',function(e){var fx=e.target.closest&&e.target.closest('.cf .fx');if(fx){fx.classList.toggle('has',!!e.target.value);fx.classList.remove('bad')}});
+f.querySelectorAll('.chips').forEach(function(g){var multi=g.hasAttribute('data-multi');
+ g.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false');
+  c.addEventListener('click',function(){
+   if(!multi)g.querySelectorAll('.chip').forEach(function(o){if(o!==c)o.setAttribute('aria-pressed','false')});
+   c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');
+   if(!multi&&c.getAttribute('aria-pressed')==='true')setTimeout(function(){if(qs[n].contains(c))f.requestSubmit()},350)})})});
+function pressed(q){return [].map.call(q.querySelectorAll('[aria-pressed=true]'),function(c){return c.textContent})}
+function succeed(heading,para){f.querySelector('.done h3').textContent=heading;f.querySelector('.done p').textContent=para;f.classList.add('ok');
+ var a=f.querySelector('.again');a&&a.focus({preventScroll:true})}
+function submit(){
+ var d={name:nameIn.value.trim(),services:pressed(qs[1]).join(', '),budget:pressed(qs[2]).join(', '),message:f.querySelector('[name=message]').value.trim(),email:f.querySelector('[name=email]').value.trim()};
+ var fn=first(),ep=f.getAttribute('data-endpoint');
+ if(f.querySelector('[name=_gotcha]').value){succeed('Thanks'+(fn?' '+fn:'')+', it\'s with us.','We\'ll reply within a day.');return}
+ if(ep){
+  busy=true;nx.disabled=true;nxl.textContent='Sending…';err.hidden=true;
+  fetch(ep,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){if(!r.ok)throw 0;busy=false;nx.disabled=false;nxl.textContent='Send';succeed('Thanks'+(fn?' '+fn:'')+', it\'s with us.','We\'ll reply within a day.')})
+   .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';err.hidden=false});
+  return}
+ var body='Name: '+d.name+'\nWhat we\'re making: '+d.services+'\nBudget: '+d.budget+'\nAbout the idea: '+d.message+'\nReply to: '+d.email;
+ location.href='mailto:hello@themeridianstudio.co.uk?subject='+encodeURIComponent('New project enquiry from '+d.name)+'&body='+encodeURIComponent(body);
+ succeed('Thanks'+(fn?' '+fn:'')+', nearly there.','Your email app has the brief ready. Just press send.')}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy||!ok())return;
+ if(n===0){var w=first();nm.textContent=w?', '+w:''}
+ if(n<qs.length-1){n++;show(true)}else submit()});
+f.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();f.requestSubmit()}});
+back.addEventListener('click',function(){n=Math.max(0,n-1);err.hidden=true;show(true)});
+f.querySelector('.again').addEventListener('click',function(){
+ f.classList.remove('ok');f.reset();err.hidden=true;nm.textContent='';
+ f.querySelectorAll('.has,.bad').forEach(function(x){x.classList.remove('has','bad')});
+ f.querySelectorAll('[aria-pressed=true]').forEach(function(x){x.setAttribute('aria-pressed','false')});
+ n=0;show(false);setTimeout(function(){nameIn.focus({preventScroll:true})},350)});
+show(false);
+})();
 </script>
 <div class="ring" aria-hidden="true"></div>
 <script src="js/hero-reveal.js" defer></script>
