@@ -24,7 +24,9 @@ matchMedia('(max-width: 759px)').addEventListener('change', function () { locati
 var NS = 'http://www.w3.org/2000/svg';
 var W = MOB ? 400 : 1200;
 var CTA = document.querySelector('.outro .scrib');
-var SLOT = document.querySelector('#story .story-form'); /* home page: the contact form sits under the first beat; the line routes round it */
+var SLOTS = {}; /* home page: blocks that sit under a beat's copy (the contact form, the work galleries); the line routes round them */
+document.querySelectorAll('#story .story-slot').forEach(function (e) { SLOTS[+e.dataset.beat] = e; });
+var SLOT = document.getElementById('contact');
 function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (parent) parent.appendChild(e); return e; }
 function f1(n) { return (Math.round(n * 100) / 100).toString(); }
 
@@ -131,12 +133,14 @@ function build() {
     story.appendChild(bt);
     var sx = bt.offsetLeft / k, sy = bt.offsetTop / k;
     var rc = [sx, sy, sx + bt.offsetWidth / k, sy + bt.offsetHeight / k];
-    if (i === 0 && SLOT) { /* the form joins the first beat's copy block: everything below moves down by its height */
+    var SL = SLOTS[i];
+    if (SL) { /* the block joins this beat's copy: everything below moves down by its height */
       var sTop = rc[3] + (MOB ? 34 : 48);
-      SLOT.style.cssText = 'position:absolute;margin:0;max-width:none;left:' + (MOB ? '5%' : '6%') + ';width:' + (MOB ? '84%' : '50%') + ';top:' + (sTop * k) + 'px';
-      story.appendChild(SLOT);
-      var sB = sTop + SLOT.offsetHeight / k, sR = (SLOT.offsetLeft + SLOT.offsetWidth) / k;
-      shift = sB - rc[3]; rc = [rc[0], rc[1], Math.max(rc[2], sR), sB];
+      var dl = (MOB ? SL.dataset.ml : SL.dataset.dl) || (MOB ? 5 : 6), dw = (MOB ? SL.dataset.mw : SL.dataset.dw) || (MOB ? 84 : 50);
+      SL.style.cssText = 'position:absolute;margin:0;max-width:none;left:' + dl + '%;width:' + dw + '%;top:' + (sTop * k) + 'px';
+      story.appendChild(SL);
+      var sB = sTop + SL.offsetHeight / k, sR = (SL.offsetLeft + SL.offsetWidth) / k;
+      shift += sB - rc[3]; rc = [rc[0], rc[1], Math.max(rc[2], sR), sB];
     }
     rects.push(rc);
     var pad = .25 * XH;
@@ -198,7 +202,7 @@ function build() {
   }
   function ltr(i) { /* left word -> right word: one long S down the middle, wide scoop in from the left */
     var w = exitWps(i), nx = words[i + 1], P = nx.P, wd = words[i];
-    if (SLOT && i === 0) w.push(wp(Math.max(w[2][0], wd.rect[2] + 1.2 * X), wd.rect[3] - .5 * X, -.12, 1, .5, .5)); /* a tall block (the contact form): keep descending clear of its right side */
+    if (SLOTS[i]) w.push(wp(Math.max(w[2][0], wd.rect[2] + 1.2 * X), wd.rect[3] - .5 * X, -.12, 1, .5, .5)); /* a tall block (the contact form): keep descending clear of its right side */
     w.push(wp(P[0] - 4.4 * X, P[1] - 2.8 * X, .5, .87, .55, .6));
     return w.concat(intoWps(nx));
   }
@@ -354,6 +358,7 @@ function build() {
   });
   /* the pen: a fountain-pen nib whose tip sits on the ink, held at a fixed writing slant (body up and to the right) */
   var pen = el('g', {}, svg), nib = el('g', { transform: 'scale(' + (1 / k).toFixed(4) + ') rotate(38)' }, pen);
+  var nibA = 38;
   el('path', { d: 'M0 0C1.6 -4.5 7 -11 7 -18.5L6.4 -27H-6.4L-7 -18.5C-7 -11 -1.6 -4.5 0 0Z', fill: 'var(--fg)' }, nib);
   el('path', { d: 'M-6.4 -27H6.4L6.9 -33.5Q7 -35 5.5 -35H-5.5Q-7 -35 -6.9 -33.5Z', fill: 'var(--fg)', opacity: '.78' }, nib);
   el('path', { d: 'M0 -1.6V-12.6', stroke: 'var(--bg)', 'stroke-width': '1.1', 'stroke-linecap': 'round', fill: 'none' }, nib);
@@ -373,6 +378,9 @@ function build() {
     }
     var p = ptAt(L);
     pen.style.transform = 'translate(' + p[0].toFixed(2) + 'px,' + p[1].toFixed(2) + 'px)';
+    /* keep the whole nib on the page: near the right edge it leans back towards upright (then up-left) instead of poking off-screen */
+    var room = (W - p[0]) * k - 9, ang = Math.max(-38, Math.min(38, Math.asin(Math.max(-1, Math.min(1, room / 36))) * 180 / Math.PI));
+    if (ang !== nibA) { nibA = ang; nib.setAttribute('transform', 'scale(' + (1 / k).toFixed(4) + ') rotate(' + ang.toFixed(1) + ')'); }
     var lift = false; for (var q = 0; q < pieces.length; q++) if (pieces[q].J != null && Math.abs(L - pieces[q].L0 - pieces[q].lenA) < 1e-3) lift = true;
     pen.style.opacity = (L < .05 || lift) ? 0 : 1;
   }
