@@ -206,6 +206,10 @@ body.noscroll{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.menu,.menu li a,.burger path,.menu-mark{transition:none;animation:none}}
 main{padding-top:68px}
 header a,.menu a{text-decoration:none}
+footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
+footer .faddr{flex-basis:100%}
+footer .flinks a,footer .faddr a{display:inline-block;padding:14px 6px;margin:-14px -6px}
+footer a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 </style>
 <script src="../js/reveal.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
@@ -251,7 +255,11 @@ header a,.menu a{text-decoration:none}
 </div>
 <section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
 </main>
-<footer><picture class="ft-dots"><img src="../images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap"><span>&copy; 2026 The Meridian Studio</span><nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></div></footer>
+<footer><picture class="ft-dots"><img src="/images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap">
+ <span>&copy; 2026 The Meridian Studio</span>
+ <span class="flinks"><a href="/#work">Work</a> · <a href="/#services">Services</a> · <a href="/website-redesign.html">Website redesign</a> · <a href="/app-development.html">App development</a> · <a href="/about.html">About</a> · <a href="/guides/website-redesign-cost-uk.html">Redesign cost guide</a> · <a href="/guides/rebuild-or-refresh-website.html">Rebuild or refresh</a> · <a href="/guides/app-development-cost-uk.html">App cost guide</a> · <a href="/#faq">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="https://www.instagram.com/wearemeridianstudio/" target="_blank" rel="noopener">Instagram</a> · <a href="/support.html">Support</a></span>
+ <span class="faddr">Meridian Studio Group Ltd, registered in England and Wales, company number 17240291. Registered office: 124 City Road, London EC1V 2NX · <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></span>
+</div></footer>
 <script>
 /* keep the clips playing: looped by hand (Safari can stall on the loop attribute), restarted if the browser pauses them */
 (function(){var vs=[].slice.call(document.querySelectorAll('video[autoplay]'));if(!vs.length)return;
