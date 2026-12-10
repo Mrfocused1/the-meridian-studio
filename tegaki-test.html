@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>Tegaki test</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--ink:#0f1115;--mut:#6b7078;--g:#16a34a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 'Inter',system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 24px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #e6e6e0;border-radius:14px;padding:16px 20px}
+.card .top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+button{font:600 12px 'Inter',sans-serif;background:var(--ink);color:#fff;border:0;border-radius:99px;padding:6px 14px;cursor:pointer}
+.stage{position:relative;display:inline-block;margin:10px 0;font-size:110px;line-height:1.5;color:var(--ink)}
+.word{display:block}
+.dot{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--g);pointer-events:none;opacity:0;box-shadow:0 0 0 4px rgba(22,163,74,.2)}
+.scrub{margin-top:60px}
+.scrubwrap{height:420vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pin .stage{font-size:min(22vw,200px)}
+.bar{position:fixed;left:0;top:0;height:3px;background:var(--g);width:0}
+.info{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<div class="wrap">
+<h1>Tegaki, Sacramento</h1>
+<p class="sub">Stroke data generated from Sacramento-Regular.ttf with the Tegaki geometry pipeline; rendered in-browser by TegakiEngine (ESM, no build). Green dot = <code>frameAt().active[].head</code>.</p>
+<div class="grid" id="grid"></div>
+<div class="scrub"><h1>Scroll-scrub</h1><p class="sub">Engine in controlled-time mode; time = ScrollTrigger progress x duration. Words cycle as you scroll.</p></div>
+</div>
+<div class="scrubwrap" id="sw"><div class="pin"><div class="stage" id="sst"><div class="dot"></div></div><div class="info" id="info"></div></div></div>
+<div style="height:30vh"></div>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script type="module">
+import { TegakiEngine } from './tegaki-data/lib/core/index.mjs';
+const base = new URL('./tegaki-data/sacramento/', location.href).href;
+const [gd, gid] = await Promise.all(['glyphData.json','glyphDataById.json'].map(f=>fetch(base+f).then(r=>r.json())));
+const fontUrl = base+'sacramento-c15f6f63.ttf';
+const bundle = { version:1, family:'Sacramento Tegaki c15f6f63', lineCap:'butt', fontUrl,
+  fontFaceCSS:`@font-face{font-family:'Sacramento Tegaki c15f6f63';src:url(${fontUrl});}`,
+  unitsPerEm:2048, ascender:1905, descender:-1084, glyphData:gd, glyphDataById:gid, features:['liga'] };
+const words = ['hello','design','websites','apps','launch','growth'];
+const grid = document.getElementById('grid');
+const cards = words.map(w=>{
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="top"><span>${w}</span><button>Replay</button></div><div class="stage"><div class="word"></div><div class="dot"></div></div>`;
+  grid.append(c);
+  const word=c.querySelector('.word'), dot=c.querySelector('.dot');
+  const mk=()=>new TegakiEngine(word,{text:w,font:bundle,time:{mode:'uncontrolled',speed:1,loop:false}});
+  let eng=mk();
+  c.querySelector('button').onclick=()=>{eng.destroy();eng=mk();};
+  const pen=()=>{const a=eng.frameAt().active[0]; if(a){dot.style.opacity=1;dot.style.transform=`translate(${a.head.x}px,${a.head.y}px)`;}else dot.style.opacity=0; requestAnimationFrame(pen)};
+  pen();
+  return {c,get eng(){return eng}};
+});
+window.__cards=cards;
+// scroll scrub
+const st=document.getElementById('sst'), sdot=st.querySelector('.dot'), info=document.getElementById('info');
+const holder=document.createElement('div');holder.className='word';holder.style.cssText='position:relative;width:4.6em;height:2.2em';st.prepend(holder);
+const engs=words.map(w=>{const d=document.createElement('div');d.className='word';d.style.cssText='position:absolute;left:0;top:0;white-space:nowrap;visibility:hidden';holder.append(d);return new TegakiEngine(d,{text:w,font:bundle,time:0});});
+const els=[...holder.children];
+window.__scrub=(p)=>{
+  const n=words.length, x=Math.min(p*n,n-1e-6), i=Math.floor(x), lp=Math.min(1,(x-i)/0.85);
+  els.forEach((e,j)=>e.style.visibility=j===i?'visible':'hidden');
+  const e=engs[i], t=lp*e.duration; e.update({time:t});
+  const fr=e.frameAt(t); const strokes=fr.strokes.filter(s=>s.state!=='pending');
+  const a=fr.active[0]||(lp<1?strokes[strokes.length-1]:null);
+  if(a&&a.head&&lp<1){const o=els[i].offsetLeft,ot=els[i].offsetTop;sdot.style.opacity=1;sdot.style.transform=`translate(${a.head.x+o}px,${a.head.y+ot}px)`;}else sdot.style.opacity=0;
+  info.textContent=`${words[i]}  progress ${p.toFixed(3)}  t=${t.toFixed(2)}s / ${e.duration.toFixed(2)}s  strokes ${strokes.length}/${fr.strokes.length}`;
+  document.getElementById('bar').style.width=(p*100)+'%';
+};
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.create({trigger:'#sw',start:'top top',end:'bottom bottom',scrub:true,onUpdate:s=>window.__scrub(s.progress)});
+window.__scrub(0);
+window.__ready=true;
+</script></body></html>
