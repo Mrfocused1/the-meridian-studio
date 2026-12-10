@@ -2,7 +2,7 @@
    and stay still for reduced-motion and data-saver visitors. */
 (function () {
   'use strict';
-  var vs = [].slice.call(document.querySelectorAll('video[autoplay]'));
+  var vs = [].slice.call(document.querySelectorAll('video[data-loop],video[autoplay]'));
   if (!vs.length) return;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
   var paused = !!still, visible = new Set();
@@ -25,7 +25,7 @@
   vs.forEach(function (v) { io.observe(v); });
   new MutationObserver(function () {
     [].forEach.call(document.querySelectorAll('video'), function (v) {
-      if (vs.indexOf(v) > -1) return;
+      if (vs.indexOf(v) > -1 || !(v.hasAttribute('data-loop') || v.hasAttribute('autoplay'))) return;
       vs.push(v); v.muted = true; v.loop = false; v.removeAttribute('autoplay'); v.preload = 'none';
       v.addEventListener('ended', function () { try { v.currentTime = 0; } catch (e) {} go(v); });
       v.addEventListener('timeupdate', function () { if (v.duration && v.currentTime > v.duration - .08) { try { v.currentTime = 0; } catch (e) {} go(v); } });
