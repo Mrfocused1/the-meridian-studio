@@ -10,11 +10,9 @@
 <meta name="description" content="Book a free 20-minute discovery call with a small senior team that rebuilds websites and apps for established UK businesses.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://themeridianstudio.co.uk/call.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
-:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acct:#07766f;--err:#b42318;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
+:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#4f5565;--line:#dedcd3;--acc:#0b8a82;--acct:#07766f;--err:#b42318;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -420,7 +418,7 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 <h1 id="h1">Is your website quietly costing you business?</h1>
 <p class="lead">If your site is slow, dated or hard to update, your customers notice before you do. We rebuild websites and apps for established UK businesses.</p>
 </div>
-<form class="cf" id="book" novalidate data-endpoint="" aria-labelledby="ft">
+<form class="cf" id="book" novalidate data-endpoint="/api/enquiry" aria-labelledby="ft">
 <h2 id="ft">Book your call</h2>
     <div class="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1"><span class="cnt" aria-live="polite">Question 1 of 4</span><svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/><path class="ink" pathLength="1" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/></svg><span class="dot"></span></div>
     <div class="qs">
@@ -524,11 +522,12 @@ function submit(){
   busy=true;nx.disabled=true;nxl.textContent='Sending…';err.hidden=true;
   fetch(ep,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
    .then(function(r){if(!r.ok)throw 0;done()})
-   .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';err.hidden=false});
+   .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';mail()});
   return}
- var body='Name: '+d.name+'\nWhat they need: '+d.services+'\nBudget: '+d.budget+'\nReply to: '+d.email+(d.phone?'\nPhone: '+d.phone:'')+'\nSource: '+d.source;
+ mail();
+ function mail(){var body='Name: '+d.name+'\nWhat they need: '+d.services+'\nBudget: '+d.budget+'\nReply to: '+d.email+(d.phone?'\nPhone: '+d.phone:'')+'\nSource: '+d.source;
  location.href='mailto:hello@themeridianstudio.co.uk?subject='+encodeURIComponent('New project enquiry from '+d.name)+'&body='+encodeURIComponent(body);
- succeed('Thanks'+(fn?' '+fn:'')+', nearly there.','Your email app has the details ready. Just press send.');setTimeout(done,4000)}
+ succeed('Thanks'+(fn?' '+fn:'')+', nearly there.','Your email app has the details ready. Just press send.');setTimeout(done,4000)}}
 f.addEventListener('submit',function(e){e.preventDefault();if(busy||!ok())return;
  if(n===0){var w=first();nm.textContent=w?', '+w:''}
  if(n<qs.length-1){n++;show(true)}else submit()});
@@ -570,19 +569,7 @@ new MutationObserver(upd).observe(step,{attributes:true,attributeFilter:['data-o
 <script src="js/tracking.js" defer></script>
 <script src="js/hero-reveal.js?v=2" defer></script>
 <script src="js/swirl.js" defer></script>
-<script>
-/* keep the clips playing: looped by hand (Safari can stall on the loop attribute), restarted if the browser pauses them */
-(function(){var vs=[].slice.call(document.querySelectorAll('video[autoplay]'));if(!vs.length)return;
-function go(v){if(document.hidden)return;var p=v.play();p&&p.catch(function(){})}
-vs.forEach(function(v){v.muted=true;v.defaultMuted=true;v.loop=false;v.setAttribute('playsinline','');
- v.addEventListener('ended',function(){try{v.currentTime=0}catch(e){}go(v)});
- ['pause','stalled','suspend','canplay'].forEach(function(e){v.addEventListener(e,function(){if(v.paused&&!v.ended)go(v)})});
- v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-.08){try{v.currentTime=0}catch(e){}go(v)}});
- go(v)});
-setInterval(function(){vs.forEach(function(v){if(v.paused||v.ended){if(v.ended){try{v.currentTime=0}catch(e){}}go(v)}})},800);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)vs.forEach(go)});
-})();
-</script>
+<script src="js/videos.js" defer></script>
 <script>
 (function(){var a=document.querySelector('section[aria-labelledby="h-work"]'),b=document.querySelector('section[aria-labelledby="h-next"]');if(!a||!b)return;
 var t=false;function u(){t=false;var m=innerHeight*.55;document.body.classList.toggle('dk',a.getBoundingClientRect().top<m&&b.getBoundingClientRect().top>m)}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#fafaf7">
 <title>Website Redesign and App Development Studio, UK | The Meridian Studio</title>
 <meta name="description" content="The Meridian Studio is a small senior team that redesigns and rebuilds websites and iOS, Android and web apps for established UK businesses. Book a free discovery call.">
 <link rel="canonical" href="https://themeridianstudio.co.uk/">
@@ -14,20 +14,19 @@
 <meta property="og:description" content="The Meridian Studio is a small senior team that redesigns and rebuilds websites and iOS, Android and web apps for established UK businesses. Book a free discovery call.">
 <meta property="og:url" content="https://themeridianstudio.co.uk/">
 <!-- TODO: a 1200x630 social share image is needed; apple-touch-icon is a stand-in until then -->
-<meta property="og:image" content="https://themeridianstudio.co.uk/apple-touch-icon.png">
+<meta property="og:image" content="https://themeridianstudio.co.uk/images/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Meridian Studio: websites and apps for businesses that have outgrown theirs">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Website Redesign and App Development Studio, UK | The Meridian Studio">
 <meta name="twitter:description" content="The Meridian Studio is a small senior team that redesigns and rebuilds websites and iOS, Android and web apps for established UK businesses. Book a free discovery call.">
-<meta name="twitter:image" content="https://themeridianstudio.co.uk/apple-touch-icon.png">
+<meta name="twitter:image" content="https://themeridianstudio.co.uk/images/og.png">
 <!-- TODO: add address (PostalAddress) and sameAs (social profile URLs) to this JSON-LD once the owner confirms them -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"The Meridian Studio","url":"https://themeridianstudio.co.uk/","email":"hello@themeridianstudio.co.uk","description":"The Meridian Studio is a small senior team that redesigns and rebuilds websites and iOS, Android and web apps for established UK businesses. Book a free discovery call.","areaServed":"GB","serviceType":["Website redesign and rebuild","Web apps and customer portals","iOS and Android apps","Care and growth"]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <style>
-:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acc2:#4b8be8;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
+:root{--pen:#16a34a;--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#4f5565;--line:#dedcd3;--acc:#0b8a82;--acc2:#4b8be8;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -211,7 +210,7 @@ section{padding:100px 0}
 .wc-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:8px 14px;border-radius:99px;background:#0f1115;color:#fff;font-size:.78rem;font-weight:600}
 .wc-btn svg{transition:transform .4s var(--e)}
 .wc-ov:hover .wc-btn svg{transform:translateX(3px)}
-.wcard:hover .wc-ov,.wc-ov:focus-visible{opacity:1}
+.wcard:hover .wc-ov,.wcard:focus-within .wc-ov,.wc-ov:focus-visible{opacity:1}
 .sec a.wc-ov:focus-visible,.wc-ov:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:9px}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.wc-ov{background:#fffffff0}}
 @media(max-width:759px){.wc-ov{padding:12px}.wc-d{font-size:.76rem}.wc-btn{margin-top:6px;padding:6px 12px}}
@@ -267,7 +266,7 @@ section{padding:100px 0}
 .cf .done h3{font-size:1.35rem;letter-spacing:-.03em}.cf .done p{color:var(--mut)}
 .cf.ok .done{opacity:1;pointer-events:auto}.cf.ok .done svg path{transition:stroke-dashoffset 1s .15s var(--e);stroke-dashoffset:0}
 .cf.ok .done svg path+path{transition-delay:.6s}
-.cf .again{margin-top:8px;font-size:.85rem;color:var(--mut);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cf .again{margin-top:8px;min-height:44px;padding:0 12px;font-size:.85rem;color:var(--mut);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:600px),(hover:none){.cf .enter{display:none}}
 @media(max-width:600px){.cf .chip{padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){.cf *,.cf *::before{transition-duration:.01ms!important;animation-duration:.01ms!important}.cf .q,.cf .q.past{transform:none}}
@@ -471,6 +470,10 @@ footer a{color:inherit}
 footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 .ft-dots{display:block;width:min(1120px,100% - 48px);margin:0 auto clamp(36px,5vw,64px)}
 .ft-dots img{display:block;width:100%;height:auto}
+/* touch-sized targets without changing the look */
+.logo{display:inline-flex;align-items:center;min-height:44px}
+footer .flinks a,footer .faddr a,a.tlink.u{display:inline-block;padding:14px 6px;margin:-14px -6px}
+@media print{header,.menu,.fx,.vpause,.ring,.gal,video,footer .ft-dots{display:none!important}body{background:#fff}.reveal-bg .under{display:none}a{color:#000}[data-mrv]{opacity:1!important;transform:none!important}}
 </style>
 <script src="js/reveal.js"></script>
 </head>
@@ -508,7 +511,7 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
   <div class="proc-pair">
   <div class="proc-step" role="listitem" data-side="right" style="--x:77.7778%"><span class="proc-ic" aria-hidden="true"></span><div class="proc-txt"><h3 class="proc-title">Hello</h3><p class="proc-tag">It starts with a free 20-minute call.</p><p class="proc-desc">Tell us what is not working and where you want to be. We listen, ask the right questions and tell you honestly whether we are the right fit.</p></div></div>
   <div id="contact" class="proc-slot story-form">
-  <form class="cf" novalidate data-endpoint="">
+  <form class="cf" novalidate data-endpoint="/api/enquiry">
     <div class="track" role="progressbar" aria-label="Progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span class="cnt" aria-live="polite">Question 1 of 5</span><svg viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/><path class="ink" pathLength="1" d="M2 8 C 200 3, 400 13, 600 7 S 900 4, 998 8"/></svg><span class="dot"></span></div>
     <div class="qs">
      <div class="q on"><label class="ql" id="cf-l1" for="cf-q1">Hello. <em>What's your name?</em></label><div class="fx"><input id="cf-q1" name="name" placeholder="Type your name" required autocomplete="name"><svg class="ul" viewBox="0 0 200 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 C 50 2, 110 9, 198 5"/><path class="ink" pathLength="1" d="M2 6 C 50 2, 110 9, 198 5"/></svg></div></div>
@@ -529,12 +532,12 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
   <div class="proc-step" role="listitem" data-side="right" style="--x:72.2222%"><span class="proc-ic" aria-hidden="true"></span><div class="proc-txt"><h3 class="proc-title">Websites</h3><p class="proc-tag">Sites that load fast and turn visitors into enquiries.</p><p class="proc-desc">Redesigns, rebuilds, online stores and landing pages, built to perform and easy for your team to update.</p></div></div>
   <div id="work" style="scroll-margin-top:140px" class="proc-slot gal" data-in=".62" role="region" aria-label="Selected websites">
    <div class="gal-track">
-    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>byjh.co.uk</span></div><video autoplay muted loop playsinline preload="metadata" poster="images/work/byjh-loop.jpg" width="960" height="600" aria-label="BYJH website: the road you drive by scrolling"><source src="images/work/byjh-loop.mp4" type="video/mp4"><source src="images/work/byjh-loop.webm" type="video/webm"></video><a class="wc-ov" href="work/byjh.html" aria-label="BYJH: explore the case study"><strong>BYJH</strong><span class="wc-d">A luxury fleet website where the van drives the story.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
-    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mywaycatering.com</span></div><video autoplay muted loop playsinline preload="metadata" poster="images/work/myway-loop.jpg" width="960" height="600" aria-label="MYWAY Catering website: the hero receipt and menu tickets"><source src="images/work/myway-loop.mp4" type="video/mp4"><source src="images/work/myway-loop.webm" type="video/webm"></video><a class="wc-ov" href="work/myway.html" aria-label="MYWAY Catering: explore the case study"><strong>MYWAY Catering</strong><span class="wc-d">A catering website built like a kitchen pass.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
-    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cccdemo.online</span></div><video autoplay muted loop playsinline preload="metadata" poster="images/work/ccc-loop.jpg" width="960" height="600" aria-label="CCC Group website in motion"><source src="images/work/ccc-loop.mp4" type="video/mp4"><source src="images/work/ccc-loop.webm" type="video/webm"></video><a class="wc-ov" href="work/ccc.html" aria-label="CCC Group: explore the case study"><strong>CCC Group</strong><span class="wc-d">An awards website with a winners directory and ticket checkout.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
-    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>byjh.co.uk</span></div><video autoplay muted loop playsinline preload="metadata" poster="images/work/byjh-intro-desktop.jpg" width="960" height="600" aria-label="BYJH website: the logo film that opens the visit"><source src="images/work/byjh-intro-desktop.mp4" type="video/mp4"><source src="images/work/byjh-intro-desktop.webm" type="video/webm"></video><a class="wc-ov" href="work/byjh.html" aria-label="BYJH: explore the case study"><strong>BYJH</strong><span class="wc-d">A luxury fleet website where the van drives the story.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
-    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mywaycatering.com</span></div><video autoplay muted loop playsinline preload="metadata" poster="images/work/myway-desktop-2.jpg" width="960" height="600" aria-label="MYWAY Catering website: the cloche and the packages"><source src="images/work/myway-desktop-2.mp4" type="video/mp4"><source src="images/work/myway-desktop-2.webm" type="video/webm"></video><a class="wc-ov" href="work/myway.html" aria-label="MYWAY Catering: explore the case study"><strong>MYWAY Catering</strong><span class="wc-d">A catering website built like a kitchen pass.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
-    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cccdemo.online</span></div><video autoplay muted loop playsinline preload="metadata" poster="images/work/ccc-desktop-2.jpg" width="960" height="600" aria-label="CCC Group website: further down the page"><source src="images/work/ccc-desktop-2.mp4" type="video/mp4"><source src="images/work/ccc-desktop-2.webm" type="video/webm"></video><a class="wc-ov" href="work/ccc.html" aria-label="CCC Group: explore the case study"><strong>CCC Group</strong><span class="wc-d">An awards website with a winners directory and ticket checkout.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
+    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>byjh.co.uk</span></div><video autoplay muted loop playsinline preload="none" poster="images/work/byjh-loop.jpg" width="960" height="600" aria-label="BYJH website: the road you drive by scrolling"><source src="images/work/byjh-loop.mp4" type="video/mp4"><source src="images/work/byjh-loop.webm" type="video/webm"></video><a class="wc-ov" href="work/byjh.html" aria-label="BYJH: explore the case study"><strong>BYJH</strong><span class="wc-d">A luxury fleet website where the van drives the story.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
+    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mywaycatering.com</span></div><video autoplay muted loop playsinline preload="none" poster="images/work/myway-loop.jpg" width="960" height="600" aria-label="MYWAY Catering website: the hero receipt and menu tickets"><source src="images/work/myway-loop.mp4" type="video/mp4"><source src="images/work/myway-loop.webm" type="video/webm"></video><a class="wc-ov" href="work/myway.html" aria-label="MYWAY Catering: explore the case study"><strong>MYWAY Catering</strong><span class="wc-d">A catering website built like a kitchen pass.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
+    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cccdemo.online</span></div><video autoplay muted loop playsinline preload="none" poster="images/work/ccc-loop.jpg" width="960" height="600" aria-label="CCC Group website in motion"><source src="images/work/ccc-loop.mp4" type="video/mp4"><source src="images/work/ccc-loop.webm" type="video/webm"></video><a class="wc-ov" href="work/ccc.html" aria-label="CCC Group: explore the case study"><strong>CCC Group</strong><span class="wc-d">An awards website with a winners directory and ticket checkout.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
+    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>byjh.co.uk</span></div><video autoplay muted loop playsinline preload="none" poster="images/work/byjh-intro-desktop.jpg" width="960" height="600" aria-label="BYJH website: the logo film that opens the visit"><source src="images/work/byjh-intro-desktop.mp4" type="video/mp4"><source src="images/work/byjh-intro-desktop.webm" type="video/webm"></video><a class="wc-ov" href="work/byjh.html" aria-label="BYJH: explore the case study"><strong>BYJH</strong><span class="wc-d">A luxury fleet website where the van drives the story.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
+    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>mywaycatering.com</span></div><video autoplay muted loop playsinline preload="none" poster="images/work/myway-desktop-2.jpg" width="960" height="600" aria-label="MYWAY Catering website: the cloche and the packages"><source src="images/work/myway-desktop-2.mp4" type="video/mp4"><source src="images/work/myway-desktop-2.webm" type="video/webm"></video><a class="wc-ov" href="work/myway.html" aria-label="MYWAY Catering: explore the case study"><strong>MYWAY Catering</strong><span class="wc-d">A catering website built like a kitchen pass.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
+    <figure class="wcard"><div class="win"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>cccdemo.online</span></div><video autoplay muted loop playsinline preload="none" poster="images/work/ccc-desktop-2.jpg" width="960" height="600" aria-label="CCC Group website: further down the page"><source src="images/work/ccc-desktop-2.mp4" type="video/mp4"><source src="images/work/ccc-desktop-2.webm" type="video/webm"></video><a class="wc-ov" href="work/ccc.html" aria-label="CCC Group: explore the case study"><strong>CCC Group</strong><span class="wc-d">An awards website with a winners directory and ticket checkout.</span><span class="wc-btn">Explore the case study <svg width="12" height="12" aria-hidden="true"><use href="#ar-icon"/></svg></span></a></div></figure>
    </div>
   </div>
   </div>
@@ -542,12 +545,12 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
   <div class="proc-step" role="listitem" data-side="left" style="--x:29.1667%"><span class="proc-ic" aria-hidden="true"></span><div class="proc-txt"><h3 class="proc-title">Apps</h3><p class="proc-tag">Apps people actually keep using.</p><p class="proc-desc">Native iOS and Android apps and web apps, designed and built by one senior team.</p></div></div>
   <div class="proc-slot gal" data-in=".45" role="region" aria-label="Selected apps">
    <div class="gal-track">
-    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="metadata" poster="images/work/byjh-mobile.jpg" width="540" height="1174" aria-label="BYJH website on a phone"><source src="images/work/byjh-mobile.mp4" type="video/mp4"><source src="images/work/byjh-mobile.webm" type="video/webm"></video></div></figure>
-    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="metadata" poster="images/work/myway-mobile.jpg" width="540" height="1174" aria-label="MYWAY Catering website on a phone: the order pad"><source src="images/work/myway-mobile.mp4" type="video/mp4"><source src="images/work/myway-mobile.webm" type="video/webm"></video></div></figure>
-    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="metadata" poster="images/work/ccc-mobile.jpg" width="540" height="1174" aria-label="CCC Group website on a phone"><source src="images/work/ccc-mobile.mp4" type="video/mp4"><source src="images/work/ccc-mobile.webm" type="video/webm"></video></div></figure>
-    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="metadata" poster="images/work/byjh-mobile-fleet.jpg" width="540" height="1174" aria-label="BYJH website on a phone: the fleet"><source src="images/work/byjh-mobile-fleet.mp4" type="video/mp4"><source src="images/work/byjh-mobile-fleet.webm" type="video/webm"></video></div></figure>
-    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="metadata" poster="images/work/myway-mobile-2.jpg" width="540" height="1174" aria-label="MYWAY Catering website on a phone: the cloche and packages"><source src="images/work/myway-mobile-2.mp4" type="video/mp4"><source src="images/work/myway-mobile-2.webm" type="video/webm"></video></div></figure>
-    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="metadata" poster="images/work/ccc-mobile-2.jpg" width="540" height="1174" aria-label="CCC Group website on a phone: further down the page"><source src="images/work/ccc-mobile-2.mp4" type="video/mp4"><source src="images/work/ccc-mobile-2.webm" type="video/webm"></video></div></figure>
+    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="none" poster="images/work/byjh-mobile.jpg" width="540" height="1174" aria-label="BYJH website on a phone"><source src="images/work/byjh-mobile.mp4" type="video/mp4"><source src="images/work/byjh-mobile.webm" type="video/webm"></video></div></figure>
+    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="none" poster="images/work/myway-mobile.jpg" width="540" height="1174" aria-label="MYWAY Catering website on a phone: the order pad"><source src="images/work/myway-mobile.mp4" type="video/mp4"><source src="images/work/myway-mobile.webm" type="video/webm"></video></div></figure>
+    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="none" poster="images/work/ccc-mobile.jpg" width="540" height="1174" aria-label="CCC Group website on a phone"><source src="images/work/ccc-mobile.mp4" type="video/mp4"><source src="images/work/ccc-mobile.webm" type="video/webm"></video></div></figure>
+    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="none" poster="images/work/byjh-mobile-fleet.jpg" width="540" height="1174" aria-label="BYJH website on a phone: the fleet"><source src="images/work/byjh-mobile-fleet.mp4" type="video/mp4"><source src="images/work/byjh-mobile-fleet.webm" type="video/webm"></video></div></figure>
+    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="none" poster="images/work/myway-mobile-2.jpg" width="540" height="1174" aria-label="MYWAY Catering website on a phone: the cloche and packages"><source src="images/work/myway-mobile-2.mp4" type="video/mp4"><source src="images/work/myway-mobile-2.webm" type="video/webm"></video></div></figure>
+    <figure class="pcard"><div class="ph"><video autoplay muted loop playsinline preload="none" poster="images/work/ccc-mobile-2.jpg" width="540" height="1174" aria-label="CCC Group website on a phone: further down the page"><source src="images/work/ccc-mobile-2.mp4" type="video/mp4"><source src="images/work/ccc-mobile-2.webm" type="video/webm"></video></div></figure>
    </div>
   </div>
   </div>
@@ -656,11 +659,12 @@ function submit(){
   busy=true;nx.disabled=true;nxl.textContent='Sending…';err.hidden=true;
   fetch(ep,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
    .then(function(r){if(!r.ok)throw 0;busy=false;nx.disabled=false;nxl.textContent='Send';succeed('Thanks, it\'s with us.','We\'ll reply within one working day with times for a call.')})
-   .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';err.hidden=false});
+   .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';mail()});
   return}
- var body='Name: '+d.name+'\nWhat they need: '+d.services+'\nBudget: '+d.budget+'\nWhat is not working: '+d.message+'\nReply to: '+d.email;
+ mail();
+ function mail(){var body='Name: '+d.name+'\nWhat they need: '+d.services+'\nBudget: '+d.budget+'\nWhat is not working: '+d.message+'\nReply to: '+d.email;
  location.href='mailto:hello@themeridianstudio.co.uk?subject='+encodeURIComponent('New project enquiry from '+d.name)+'&body='+encodeURIComponent(body);
- succeed('Thanks'+(fn?' '+fn:'')+', nearly there.','Your email app has the brief ready. Just press send.')}
+ succeed('Thanks'+(fn?' '+fn:'')+', nearly there.','Your email app has the brief ready. Just press send.')}}
 f.addEventListener('submit',function(e){e.preventDefault();if(busy||!ok())return;
  if(n===0){var w=first();nm.textContent=w?', '+w:''}
  if(n<qs.length-1){n++;show(true)}else submit()});
@@ -714,23 +718,11 @@ addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{p
 </script>
 <script src="js/cursor.js?v=2" defer></script>
 <script src="js/hero-reveal.js?v=3" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
 <script src="js/swirl.js" defer></script>
 <script src="js/tracking.js" defer></script>
 
-<script>
-/* keep the clips playing: looped by hand (Safari can stall on the loop attribute), restarted if the browser pauses them */
-(function(){var vs=[].slice.call(document.querySelectorAll('video[autoplay]'));if(!vs.length)return;
-function go(v){if(document.hidden)return;var p=v.play();p&&p.catch(function(){})}
-vs.forEach(function(v){v.muted=true;v.defaultMuted=true;v.loop=false;v.setAttribute('playsinline','');
- v.addEventListener('ended',function(){try{v.currentTime=0}catch(e){}go(v)});
- ['pause','stalled','suspend','canplay'].forEach(function(e){v.addEventListener(e,function(){if(v.paused&&!v.ended)go(v)})});
- v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-.08){try{v.currentTime=0}catch(e){}go(v)}});
- go(v)});
-setInterval(function(){vs.forEach(function(v){if(v.paused||v.ended){if(v.ended){try{v.currentTime=0}catch(e){}}go(v)}})},800);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)vs.forEach(go)});
-})();
-</script>
+<script src="js/videos.js" defer></script>
 <script src="js/footer-dots.js?v=2" defer></script>
 <script>
 (function(){var s=document.querySelector('.nx2');if(!s)return;
