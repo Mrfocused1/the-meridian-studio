@@ -1,0 +1,30 @@
+# Checks the live site every 15 minutes. If a check fails the run turns red and
+# GitHub emails the repository owner (Settings > Notifications > Actions).
+name: Uptime check
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Homepage responds and has content
+        run: |
+          code=$(curl -s -o page.html -w '%{http_code}' --max-time 20 --retry 2 https://themeridianstudio.co.uk/)
+          echo "homepage: $code"
+          [ "$code" = "200" ]
+          grep -q "The Meridian Studio" page.html
+      - name: Landing page responds
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 https://themeridianstudio.co.uk/call.html)
+          echo "call page: $code"
+          [ "$code" = "200" ]
+      - name: Contact form function is alive (GET returns 405, sends nothing)
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 https://themeridianstudio.co.uk/api/enquiry)
+          echo "enquiry api: $code"
+          [ "$code" = "405" ]
