@@ -22,8 +22,14 @@
   if (reduce.matches || !cv || !cv.getContext) { if (cv) cv.remove(); return; }
   var c = cv.getContext('2d');
   var BG = (getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#fafaf7');
-  var hex = BG.replace('#', ''); if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
-  var HEAL = 'rgba(' + parseInt(hex.slice(0, 2), 16) + ',' + parseInt(hex.slice(2, 4), 16) + ',' + parseInt(hex.slice(4, 6), 16) + ',';
+  // --bg may come back as #hex or as rgb(...) (it is a registered colour property on some pages)
+  var rgb = [250, 250, 247], m = BG.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+  if (m) rgb = [+m[1], +m[2], +m[3]];
+  else if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(BG)) {
+    var hex = BG.slice(1); if (hex.length === 3) hex = hex.replace(/./g, '$&$&');
+    rgb = [parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16), parseInt(hex.slice(4, 6), 16)];
+  } else BG = '#fafaf7';
+  var HEAL = 'rgba(' + rgb.map(Math.round).join(',') + ',';
   var dpr = Math.min(window.devicePixelRatio || 1, 2), w = 0, h = 0;
 
   function cover() { c.globalCompositeOperation = 'source-over'; c.fillStyle = BG; c.fillRect(0, 0, w, h); }

@@ -1,0 +1,173 @@
+<!-- BYJH case study. Still noindex: fill the remaining [[TODO]] slots, get the client's OK, then remove the robots tag and add this URL to sitemap.xml. -->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>BYJH: a fleet website where the van drives the story | The Meridian Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acct:#07766f;--err:#b42318;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Geist",system-ui,sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(32px,3.6vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,4vw,2.5rem);text-wrap:balance}
+h3{font-size:1.15rem}
+.eyebrow{color:var(--acct);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.lead{color:var(--mut);font-size:1.0625rem;max-width:56ch}
+:focus-visible{outline:2px solid var(--acct);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+.hd{padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{height:18px;width:auto}
+.scrib{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;font-weight:600;font-size:.95rem;color:var(--fg);text-decoration:none;border:0;background:none;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent}
+.scrib svg.loop{position:absolute;inset:-6px -12px;width:calc(100% + 24px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.scrib svg.loop path{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.scrib:hover svg.loop path,.scrib:focus-visible svg.loop path{stroke-dashoffset:0;opacity:1}
+.scrib .ar{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.scrib:hover .ar,.scrib:focus-visible .ar{transform:translateX(4px)}
+.scrib:focus-visible{outline:none}
+.scrib.t svg.loop path{stroke:var(--acc)}
+.scrib.solid{background:var(--fg);color:var(--bg);border-radius:999px;padding:14px 30px}
+.scrib.solid svg.loop path{stroke:var(--acc)}
+.scrib[disabled]{opacity:.6;cursor:default}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scrib svg.loop path,.scrib .ar{transition:none}}
+mark.todo{background:#fff7d6;color:#5c3300;outline:1.5px dashed #b45309;outline-offset:1px;padding:0 4px;border-radius:3px;font-size:.92em}
+section{padding:56px 0}
+.slot{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--mut);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px}
+footer a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+
+.cs-mark{margin-bottom:18px}.cs{display:block;width:clamp(150px,16vw,210px);height:auto}
+.cs stop{stop-color:#0b8a82;animation:cs-hue 7s ease-in-out infinite alternate}
+.cs stop:nth-child(2){stop-color:#8b6be8;animation-delay:-4.5s}.cs stop:nth-child(3){stop-color:#e8734b;animation-delay:-9s}
+#cs-g2 stop{animation-name:cs-hue2;animation-duration:9.5s;animation-delay:-2s}
+#cs-g2 stop:nth-child(2){animation-delay:-7s}#cs-g2 stop:nth-child(3){animation-delay:-12s}
+@keyframes cs-hue{0%{stop-color:#0b8a82}33%{stop-color:#4b8be8}66%{stop-color:#8b6be8}100%{stop-color:#e8734b}}
+@keyframes cs-hue2{0%{stop-color:#e8734b}33%{stop-color:#8b6be8}66%{stop-color:#0b8a82}100%{stop-color:#4b8be8}}
+@media(prefers-reduced-motion:reduce){.cs stop{animation:none}}
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--bg)}
+.hero canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .under{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.hero .under{z-index:0;opacity:0;background:radial-gradient(45% 60% at 15% 30%,#0b8a82,transparent 70%),radial-gradient(40% 55% at 50% 50%,#8b6be8,transparent 70%),radial-gradient(40% 60% at 85% 25%,#4b8be8,transparent 70%),radial-gradient(45% 60% at 75% 85%,#e8734b,transparent 70%),radial-gradient(40% 55% at 25% 85%,#4b8be8,transparent 70%),#0b8a82}
+.hero.reveal-on .under{opacity:1}
+.hero .words{position:absolute;inset:-30% -20%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.14em;transform:rotate(-8deg);font-weight:600;font-size:clamp(3rem,9vh,6.5rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.hero .under .words{color:rgba(255,255,255,.3)}
+.cl-n{font-weight:600}
+.cl-logo{display:block;height:64px;width:auto;margin:6px 0 20px}
+.top{padding:40px 0 28px}
+.top.hero>:not(.under):not(canvas){position:relative;z-index:2}
+.top.hero{margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}
+.top h1{max-width:20ch;margin-bottom:24px}
+.facts{list-style:none;display:grid;gap:10px}
+.top-lead{font-size:17px;line-height:1.7;max-width:560px;color:var(--fg)}
+.live{margin:30px 0 0 -26px;display:flex;gap:14px;flex-wrap:wrap}
+.facts li{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff}
+.body section{padding:36px 0;border-top:1px solid var(--line)}
+.body h2{font-size:1.5rem;margin-bottom:12px}
+.body p,.body dd{max-width:62ch}
+dl.what{display:grid;gap:12px}
+dl.what dt{font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acct)}
+blockquote{font-family:"Geist",system-ui,sans-serif;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.35;font-weight:300;letter-spacing:-.02em;max-width:34ch}
+figcaption{color:var(--mut);margin-top:12px;font-size:.95rem}
+/* type matched to the home hero: Geist 300 headings, Inter 17px/1.7 body in full ink */
+h2,h3{font-weight:300;letter-spacing:-.025em;line-height:1.1}
+.body h2{font-size:clamp(26px,2.6vw,36px);margin-bottom:16px}
+.body h3{font-size:clamp(20px,1.7vw,24px);margin:28px 0 8px}
+.body p,.body dd,.facts li{font-size:17px;line-height:1.7;color:var(--fg)}
+.body p+p{margin-top:14px}
+.cta h2{font-size:clamp(28px,3vw,44px)}
+.imgs{display:grid;gap:18px;padding:36px 0}
+.cta{text-align:center;padding:56px 0 72px;border-top:1px solid var(--line)}
+.cta h2{margin-bottom:22px}
+@media(min-width:880px){.top{padding:72px 0 40px}.facts{grid-template-columns:repeat(3,1fr);gap:16px}.imgs{grid-template-columns:1fr 1fr;gap:24px}.body section{padding:48px 0}}
+.imgs img,.imgs video{aspect-ratio:16/10;object-fit:cover;}.imgs img{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+
+.imgs video{display:block;width:100%;height:auto;border-radius:var(--r);border:1px solid var(--line)}
+.mob{container-type:size;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.mob-ph{position:relative;height:88cqh;aspect-ratio:71.5/149.6;background:#0f1115;border-radius:7.44cqh;padding:1.43cqh;box-shadow:0 5cqh 7cqh -5cqh rgba(15,17,21,.4),inset 0 0 0 1.5px #3a3d45}
+.mob-ph::after{content:"";position:absolute;left:50%;translate:-50% 0;top:2.78cqh;width:12.3cqh;height:3.6cqh;border-radius:99px;background:#000}
+.imgs .mob-ph video{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border:0;border-radius:6cqh}
+.desk{container-type:size;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.lap{width:76cqw}
+.lap-scr{position:relative;background:#0f1115;border-radius:2cqw 2cqw 0 0;padding:1.5cqw 1.5cqw 1.9cqw;box-shadow:inset 0 0 0 1.5px #3a3d45}
+.lap-scr::before{content:"";position:absolute;top:.55cqw;left:50%;translate:-50% 0;width:.5cqw;height:.5cqw;border-radius:50%;background:#2c2f36}
+.imgs .lap-scr video{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border:0;border-radius:.4cqw}
+.lap-base{position:relative;height:2cqw;margin:0 -7cqw;background:linear-gradient(#e3e4e7,#b4b6bb 70%,#8e9096);border-radius:.3cqw .3cqw 1.8cqw 1.8cqw;box-shadow:0 2.4cqw 3cqw -1.8cqw rgba(15,17,21,.4)}
+.lap-base::before{content:"";position:absolute;top:0;left:50%;translate:-50% 0;width:13cqw;height:.75cqw;border-radius:0 0 .8cqw .8cqw;background:#a2a4aa}
+@media(max-width:879px){.imgs:has(.mob){grid-template-columns:.3fr 1fr;gap:10px;align-items:center}.imgs:has(.mob) .mob{aspect-ratio:.48;overflow:visible}.imgs:has(.mob) .mob-ph{height:94cqh}.imgs:has(.mob) .lap{width:80cqw}}
+
+/* footer: dot-matrix wordmark on dark */
+footer{background:#0d0f13;color:#a4aab8;border-top:0;padding:clamp(48px,7vw,96px) 0 30px}
+footer a{color:inherit}
+footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
+.ft-dots{display:block;width:min(1120px,100% - 48px);margin:0 auto clamp(36px,5vw,64px)}
+.ft-dots img{display:block;width:100%;height:auto}
+</style>
+<script src="../js/reveal.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ar-icon" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg><header class="hd"><div class="wrap"><a class="logo" href="/" aria-label="The Meridian Studio, home"><img src="../images/logo.svg?v=3" alt="The Meridian Studio" width="169" height="18"></a></div></header>
+<main>
+<div class="wrap">
+<div class="top hero"><div class="under" aria-hidden="true"><div class="words"></div></div><canvas class="fx" aria-hidden="true"></canvas>
+<p class="cs-mark" role="img" aria-label="Case study"><svg class="cs" viewBox="0 0 2952 660" aria-hidden="true" focusable="false"><defs><linearGradient id="cs-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="5200" y2="6600"><stop offset="0"/><stop offset=".5"/><stop offset="1"/></linearGradient></defs><g transform="translate(0.000000,660.000000) scale(0.100000,-0.100000)" fill="#0f1115"><path d="M25072 6100 c-62 -38 -63 -39 -59 -562 6 -831 -2 -1031 -40 -1070 -37 -37 -117 -46 -150 -16 -40 35 -156 82 -303 122 -333 91 -623 79 -919 -37 -319 -125 -544 -302 -715 -562 -22 -33 -47 -71 -56 -85 -10 -14 -21 -37 -25 -50 -4 -14 -11 -29 -15 -35 -9 -11 -49 -114 -74 -190 -116 -344 -74 -865 93 -1160 166 -294 353 -486 576 -593 28 -14 67 -33 89 -44 382 -190 964 -178 1334 28 102 57 151 54 208 -11 51 -60 73 -63 422 -64 232 -1 253 3 287 55 29 45 27 4161 -3 4219 -37 73 -45 75 -349 75 -251 0 -270 -1 -301 -20z m-831 -2149 c41 -10 91 -21 111 -25 155 -28 380 -227 464 -410 283 -619 -241 -1256 -897 -1090 -164 41 -240 85 -344 196 -306 327 -252 899 112 1191 160 128 378 183 554 138z M18000 5623 c-277 -25 -264 -4 -262 -446 2 -502 5 -497 -295 -497 -214 0 -203 17 -203 -313 0 -139 4 -257 8 -263 21 -32 60 -39 234 -44 273 -8 252 44 255 -623 4 -758 8 -884 31 -992 121 -561 486 -792 1145 -726 256 27 352 83 327 194 -5 26 -13 96 -16 155 -6 118 -30 274 -47 310 -19 40 -41 45 -122 27 -122 -27 -333 -18 -406 18 -75 37 -143 110 -163 176 -35 120 -37 160 -34 773 4 760 -40 681 381 688 414 7 377 -26 377 328 0 330 31 303 -347 301 -340 -3 -351 -1 -390 76 -18 33 -19 54 -21 507 -2 389 7 369 -175 367 -67 -1 -192 -8 -277 -16z M8760 4745 c-8 -1 -60 -9 -115 -15 -129 -16 -302 -66 -389 -113 -136 -74 -311 -233 -356 -322 -14 -28 -30 -57 -36 -65 -42 -57 -87 -260 -87 -390 1 -302 147 -551 407 -691 137 -73 207 -104 311 -134 50 -15 101 -31 115 -36 14 -5 81 -25 150 -44 69 -20 148 -42 176 -50 195 -56 311 -163 321 -297 31 -391 -590 -467 -1005 -123 -166 137 -148 128 -195 104 -85 -43 -367 -362 -367 -416 0 -92 306 -328 530 -408 500 -180 1067 -120 1406 149 228 180 336 405 335 701 -1 363 -137 566 -501 745 -36 17 -73 36 -84 42 -31 17 -123 44 -316 93 -217 55 -370 126 -456 210 -219 216 5 503 354 455 156 -22 287 -80 397 -180 118 -106 155 -95 343 98 133 137 182 201 182 239 0 81 -118 185 -320 283 -36 17 -74 36 -84 42 -22 12 -109 42 -181 64 -108 32 -477 73 -535 59z M11555 4725 c-292 -53 -486 -142 -710 -327 -214 -177 -405 -558 -454 -908 -7 -47 -17 -107 -22 -133 -44 -228 37 -722 156 -941 181 -335 428 -561 745 -680 41 -16 91 -34 110 -42 239 -90 872 -65 1085 43 11 5 56 28 100 49 189 92 445 304 445 369 0 28 -206 291 -284 363 -64 59 -90 57 -184 -15 -84 -65 -208 -143 -226 -143 -6 0 -27 -8 -46 -19 -19 -10 -51 -22 -70 -26 -19 -3 -64 -16 -100 -27 -176 -53 -453 -25 -606 63 -156 90 -344 307 -344 396 0 5 -7 24 -16 42 -32 65 -15 127 48 174 43 32 231 38 1105 35 902 -3 834 -11 884 102 58 130 -8 650 -106 840 -7 14 -28 54 -45 90 -258 521 -856 805 -1465 695z m387 -590 c250 -52 449 -237 503 -468 18 -77 8 -121 -36 -163 -30 -29 -30 -29 -590 -32 -600 -3 -616 -2 -664 48 -45 47 -40 93 29 233 59 120 170 246 258 292 97 51 134 67 181 76 29 6 68 15 87 19 58 13 153 11 232 -5z M15640 4745 c-8 -1 -60 -9 -115 -15 -129 -16 -302 -66 -389 -113 -136 -74 -311 -233 -356 -322 -14 -28 -30 -57 -36 -65 -42 -57 -87 -260 -87 -390 1 -302 147 -551 407 -691 137 -73 207 -104 311 -134 50 -15 101 -31 115 -36 14 -5 81 -25 150 -44 69 -20 148 -42 176 -50 195 -56 311 -163 321 -297 31 -391 -590 -467 -1005 -123 -166 137 -148 128 -195 104 -85 -43 -367 -362 -367 -416 0 -92 306 -328 530 -408 500 -180 1067 -120 1406 149 228 180 336 405 335 701 -1 363 -137 566 -501 745 -36 17 -73 36 -84 42 -31 17 -123 44 -316 93 -217 55 -370 126 -456 210 -219 216 5 503 354 455 156 -22 287 -80 397 -180 118 -106 155 -95 343 98 133 137 182 201 182 239 0 81 -118 185 -320 283 -36 17 -74 36 -84 42 -22 12 -109 42 -181 64 -108 32 -477 73 -535 59z M19768 4673 c-57 -3 -71 -8 -97 -32 -31 -29 -31 -29 -30 -938 0 -499 4 -942 9 -983 20 -192 95 -430 174 -555 122 -193 215 -281 401 -378 221 -116 586 -144 802 -62 124 47 257 129 340 208 89 86 190 48 200 -74 9 -104 -9 -99 324 -99 287 0 287 0 313 31 26 31 26 31 26 1415 0 1504 3 1420 -54 1458 -22 14 -63 16 -315 16 -289 0 -289 0 -315 -31 -26 -31 -26 -31 -26 -849 0 -476 -4 -839 -9 -867 -6 -26 -15 -74 -21 -106 -79 -402 -663 -572 -968 -282 -75 70 -102 125 -138 270 -24 100 -24 100 -24 957 0 1025 38 909 -300 906 -124 -1 -255 -3 -292 -5z M5860 4630 c-273 -32 -557 -134 -775 -278 -165 -110 -200 -176 -138 -260 71 -95 296 -332 316 -332 5 0 30 17 55 37 265 217 712 295 973 169 152 -74 258 -204 280 -346 26 -169 -37 -245 -173 -207 -29 8 -80 18 -113 22 -33 3 -95 13 -139 21 -226 41 -639 -2 -867 -91 -155 -61 -331 -200 -407 -320 -152 -244 -163 -663 -21 -885 5 -8 16 -30 25 -49 25 -55 190 -212 269 -256 242 -135 374 -170 630 -169 294 3 509 68 666 202 89 76 212 51 234 -49 15 -65 31 -69 302 -69 245 0 245 0 273 28 28 29 28 29 29 848 0 990 -12 1118 -123 1360 -205 442 -721 691 -1296 624z m365 -1655 c77 -14 169 -30 205 -35 68 -11 100 -28 134 -74 25 -33 28 -224 6 -316 -22 -90 -192 -243 -311 -278 -19 -6 -54 -19 -79 -28 -58 -23 -346 -26 -428 -5 -310 79 -423 383 -219 586 164 163 372 208 692 150z M26200 4499 c-65 -40 -81 -80 -55 -137 21 -45 48 -106 76 -169 11 -27 27 -61 34 -78 14 -30 49 -110 87 -195 10 -25 28 -63 38 -85 10 -22 28 -62 40 -90 12 -27 31 -70 42 -95 12 -25 27 -58 34 -75 7 -16 24 -56 38 -87 14 -31 26 -62 26 -68 0 -7 6 -24 14 -38 8 -15 24 -49 36 -77 37 -84 57 -126 104 -228 25 -54 46 -101 46 -105 0 -4 10 -27 21 -52 12 -25 28 -58 34 -75 36 -85 70 -159 213 -465 22 -47 53 -116 70 -155 38 -87 99 -202 123 -234 53 -68 44 -145 -41 -336 -10 -22 -39 -89 -65 -150 -91 -213 -125 -273 -186 -328 -117 -106 -264 -129 -475 -73 -56 14 -109 24 -117 20 -18 -6 -52 -82 -61 -138 -4 -21 -14 -52 -21 -70 -8 -17 -23 -65 -35 -106 -12 -41 -31 -105 -42 -141 -26 -83 -23 -91 49 -127 335 -169 768 -145 1026 59 60 47 227 240 227 262 0 3 17 32 39 64 56 85 153 259 185 333 15 36 43 97 61 135 18 39 43 93 55 120 12 28 51 109 85 180 35 72 73 153 85 180 12 28 28 62 36 77 8 14 14 32 14 39 0 7 9 32 20 56 11 24 29 64 41 91 11 26 47 101 79 167 69 143 90 189 125 275 26 64 45 106 85 193 11 24 20 47 20 51 0 5 24 58 54 120 29 61 66 138 80 171 15 33 31 68 36 77 5 9 25 58 45 108 20 50 40 99 45 108 6 9 43 100 84 202 71 179 118 292 156 375 18 41 27 62 75 195 15 41 40 106 56 144 43 102 39 126 -28 174 -32 22 -37 22 -333 22 -300 0 -300 0 -330 -42 -16 -22 -30 -47 -30 -55 0 -17 -34 -104 -61 -155 -10 -20 -19 -43 -19 -50 0 -7 -7 -26 -15 -41 -8 -15 -19 -42 -24 -60 -6 -18 -22 -63 -36 -102 -15 -38 -33 -90 -41 -114 -8 -24 -18 -49 -23 -55 -4 -6 -14 -28 -21 -49 -7 -22 -18 -51 -26 -65 -8 -15 -14 -33 -14 -39 0 -7 -10 -34 -21 -60 -12 -27 -29 -66 -39 -88 -10 -22 -27 -66 -39 -97 -12 -32 -30 -84 -42 -115 -12 -32 -30 -77 -40 -101 -10 -23 -19 -48 -19 -55 -1 -6 -9 -30 -20 -52 -11 -22 -19 -46 -20 -53 0 -8 -6 -26 -14 -40 -8 -15 -27 -55 -41 -89 -66 -152 -184 -158 -247 -13 -11 25 -28 63 -38 85 -10 22 -28 61 -39 86 -12 25 -21 50 -21 55 0 5 -18 52 -41 104 -23 52 -50 118 -61 145 -22 52 -38 90 -83 190 -39 87 -43 96 -59 140 -8 22 -24 65 -36 95 -12 30 -29 73 -36 95 -8 22 -21 54 -29 72 -8 17 -15 35 -15 41 0 5 -16 45 -36 88 -38 85 -43 96 -98 249 -56 155 -30 145 -379 145 -280 0 -293 -1 -327 -21z"/></g><g transform="translate(0.000000,660.000000) scale(0.100000,-0.100000)" fill="url(#cs-g1)"><path d="M2895 5524 c-117 -12 -428 -100 -520 -148 -16 -9 -36 -16 -43 -16 -8 0 -40 -15 -71 -34 -32 -19 -69 -37 -82 -41 -30 -9 -157 -82 -184 -105 -11 -10 -42 -30 -70 -46 -52 -29 -67 -40 -225 -166 -98 -78 -332 -305 -423 -411 -29 -33 -63 -72 -76 -86 -37 -40 -190 -248 -203 -276 -6 -14 -15 -25 -19 -25 -4 0 -28 -37 -54 -82 -26 -46 -62 -105 -79 -133 -18 -27 -45 -77 -60 -110 -15 -33 -34 -71 -41 -85 -66 -126 -133 -272 -141 -307 -3 -16 -14 -46 -24 -68 -10 -22 -28 -74 -40 -115 -12 -41 -28 -93 -36 -115 -8 -22 -19 -67 -25 -100 -6 -33 -17 -80 -24 -105 -42 -137 -65 -501 -40 -636 9 -49 20 -109 25 -134 8 -45 43 -157 59 -188 5 -9 23 -46 41 -82 107 -215 367 -431 630 -524 259 -91 733 -112 1016 -45 45 10 92 19 105 19 13 0 53 9 89 20 36 10 99 29 140 41 73 20 103 31 245 85 75 29 201 84 250 110 163 87 216 116 255 138 25 14 59 33 75 42 73 41 274 174 395 263 35 26 285 226 306 246 150 137 217 199 253 231 24 21 136 131 248 243 181 183 205 210 218 255 31 103 10 190 -63 258 -70 65 -87 72 -178 73 -98 0 -123 -14 -253 -142 -187 -186 -359 -351 -420 -403 -36 -30 -74 -64 -85 -76 -99 -97 -511 -399 -661 -483 -33 -19 -67 -40 -75 -47 -26 -21 -210 -117 -340 -177 -198 -91 -523 -185 -690 -201 -30 -2 -100 -10 -155 -16 -249 -29 -558 45 -712 170 -219 177 -258 435 -145 955 14 66 32 131 39 145 7 14 13 33 13 42 0 10 7 32 15 50 8 18 26 65 40 103 28 77 39 99 115 255 42 86 123 230 170 300 5 8 30 45 54 82 48 72 93 135 113 156 7 7 48 57 90 110 117 146 290 311 448 427 11 8 34 25 50 38 17 13 48 34 70 47 22 13 53 34 69 47 36 30 270 145 351 174 374 130 663 127 747 -9 42 -68 27 -181 -41 -302 -28 -51 -111 -160 -121 -160 -3 0 -15 -8 -26 -17 -40 -37 -91 -70 -157 -102 -117 -56 -180 -144 -180 -251 0 -152 137 -274 287 -256 58 6 210 80 289 138 28 21 53 38 56 38 10 0 143 133 192 190 76 92 128 181 194 335 52 121 68 320 36 445 -44 175 -175 363 -302 432 -198 109 -244 121 -474 123 -104 2 -208 1 -230 -1z"/></g></svg></p>
+<img class="cl-logo" src="../images/work/byjh-logo.webp" alt="BYJH logo" width="146" height="160">
+<h1><strong class="cl-n">BYJH</strong> a luxury fleet website where the van drives the story</h1>
+<p class="top-lead">A scroll-driven road on three pages, a film logo intro rendered in 3D, and private areas for members, partners and the BYJH team.</p>
+<p class="live"><a href="https://byjh.vercel.app" target="_blank" rel="noopener" class="scrib">View the live site <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a><a href="/call.html" class="scrib t">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></p>
+</div>
+<div class="imgs"><div class="mob"><div class="mob-ph"><video autoplay muted loop playsinline preload="metadata" poster="../images/work/byjh-mobile-fleet.jpg" width="540" height="1174" aria-label="The BYJH website on a phone: the fleet section sliding through each vehicle as it scrolls"><source src="../images/work/byjh-mobile-fleet.mp4" type="video/mp4"><source src="../images/work/byjh-mobile-fleet.webm" type="video/webm"></video></div></div><div class="desk"><div class="lap"><div class="lap-scr"><video class="" autoplay muted loop playsinline preload="metadata" poster="../images/work/byjh-loop.jpg" width="960" height="600" aria-label="The BYJH website in motion: a Sprinter follows a road down the page as it scrolls"><source src="../images/work/byjh-loop.mp4" type="video/mp4"><source src="../images/work/byjh-loop.webm" type="video/webm"></video></div><div class="lap-base"></div></div></div></div>
+<div class="imgs"><div class="mob"><div class="mob-ph"><video autoplay muted loop playsinline preload="metadata" poster="../images/work/byjh-intro-mobile.jpg" width="540" height="960" aria-label="The BYJH logo intro film"><source src="../images/work/byjh-intro-mobile.mp4" type="video/mp4"><source src="../images/work/byjh-intro-mobile.webm" type="video/webm"></video></div></div><div class="desk"><div class="lap"><div class="lap-scr"><video class="" autoplay muted loop playsinline preload="metadata" poster="../images/work/byjh-intro-desktop.jpg" width="960" height="540" aria-label="The BYJH logo intro film"><source src="../images/work/byjh-intro-desktop.mp4" type="video/mp4"><source src="../images/work/byjh-intro-desktop.webm" type="video/webm"></video></div><div class="lap-base"></div></div></div></div>
+<div class="body">
+<section><h2>The client</h2><p>BYJH is a bespoke lifestyle management company with a fleet of custom-built vehicles, including 8-seater Mercedes Sprinters and 4-seater Mercedes V-Classes. It looks after private clients who want every journey arranged for them, and who expect comfort and privacy on the way.</p></section>
+<section><h2>The problem</h2><p>Vehicles like these are chosen on feeling as much as on specification, and a standard brochure site with a photo gallery would have undersold them. BYJH needed a website that felt as considered as the vehicles themselves and made people want to step inside.</p><p>It also had to do real work behind the scenes: somewhere for members and partners to apply and sign in, and a way for the team to manage enquiries and update the site without calling a developer.</p></section>
+<section><h2>What we did</h2><dl class="what"><div><dt>Role</dt><dd>Concept, design, motion and build</dd></div><div><dt>Platform</dt><dd>Hand-built HTML, CSS and JavaScript with no framework, hosted on Vercel</dd></div><div><dt>Timeline</dt><dd>Built in 1 week</dd></div></dl></section>
+<section><h2>The details</h2>
+<h3>A logo film that opens the visit</h3><p>The first page of a visit opens with a four-second animated BYJH logo, rendered in 3D and cut twice: widescreen for desktop and full-screen portrait for phones. A 0.9-second logo stamp plays between pages. Visitors can skip it with a click, a tap or a key, and it steps aside by itself for reduced-motion settings, data saver, low power mode or a slow connection.</p>
+<h3>A road you drive by scrolling</h3><p>On the home page a Sprinter, seen from above, follows a road down the page as you scroll. It turns into each corner, its wheels rotate, and it reverses when you scroll back up. The road leads through the fleet, which is told as a horizontal story with a full specification sheet for every vehicle.</p>
+<h3>Members and partners, on the same road</h3><p>On the Members page the road winds from side to side and the Sprinter uncovers each member as it drives past. On the Partners page two rows of partner logos become the lane lines of the road. They speed up as you scroll and run backwards when you scroll up.</p>
+<h3>Gallery and enquiries</h3><p>A gallery of photographs and eight films with its own viewer, and an enquiry form that validates as you go, remembers which vehicle you were looking at and lets you review everything before sending.</p>
+<h3>A private office behind it</h3><p>Members and partners apply and sign in to their own accounts. The BYJH team has an admin area to review applications, manage member and partner records, reply to requests, edit every page with drafts and previews, swap images and films, and see privacy-friendly visitor figures.</p>
+<h3>Built to behave</h3><p>Every layout is responsive, dialogs work from the keyboard, and all of the motion respects the visitor's reduced-motion setting.</p>
+</section>
+<section><h2>See it live</h2><p><a href="https://byjh.vercel.app" rel="noopener">See the site at byjh.vercel.app</a>.</p></section>
+<section aria-label="Client quote"><figure><blockquote><p>The van driving down the page is the first thing every client mentions. It finally looks as premium as the fleet.</p></blockquote><figcaption>JH, BYJH</figcaption></figure></section>
+</div>
+<div class="imgs"><img src="../images/work/byjh-inside.jpg" alt="The fleet section of the BYJH home page" width="1440" height="900" loading="lazy"><img src="../images/work/byjh-intro-desktop.jpg" alt="The film logo intro that opens the BYJH website" width="960" height="540" loading="lazy"></div>
+</div>
+<section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib solid">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
+</main>
+<footer><picture class="ft-dots"><img src="../images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap"><span>&copy; 2026 The Meridian Studio</span><nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></div></footer>
+<script>
+/* keep the clips playing: looped by hand (Safari can stall on the loop attribute), restarted if the browser pauses them */
+(function(){var vs=[].slice.call(document.querySelectorAll('video[autoplay]'));if(!vs.length)return;
+function go(v){if(document.hidden)return;var p=v.play();p&&p.catch(function(){})}
+vs.forEach(function(v){v.muted=true;v.defaultMuted=true;v.loop=false;v.setAttribute('playsinline','');
+ v.addEventListener('ended',function(){try{v.currentTime=0}catch(e){}go(v)});
+ ['pause','stalled','suspend','canplay'].forEach(function(e){v.addEventListener(e,function(){if(v.paused&&!v.ended)go(v)})});
+ v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime>v.duration-.08){try{v.currentTime=0}catch(e){}go(v)}});
+ go(v)});
+setInterval(function(){vs.forEach(function(v){if(v.paused||v.ended){if(v.ended){try{v.currentTime=0}catch(e){}}go(v)}})},800);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)vs.forEach(go)});
+})();
+</script>
+<script src="../js/hero-reveal.js?v=2" defer></script>
+<script src="../js/footer-dots.js?v=2" defer></script>
+</body>
+</html>

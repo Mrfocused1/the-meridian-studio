@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /buttons.html
+Disallow: /buttons-shapes.html
+Disallow: /buttons-shapes-2.html
+Disallow: /colour-story.html
+Disallow: /contact-ideas.html
+Disallow: /cursor-fx.html
+Disallow: /font-ideas.html
+Disallow: /menu-ideas.html
+Disallow: /scroll-story.html
+Disallow: /tegaki-test.html
+Disallow: /work/case-study-template.html
+
+Sitemap: https://themeridianstudio.co.uk/sitemap.xml

@@ -1,0 +1,112 @@
+<!--
+CASE STUDY TEMPLATE
+1. Duplicate this file and rename it to the client slug, e.g. work/acme-rebuild.html.
+2. Fill in every [[TODO: ...]] (remove the <mark class="todo"> wrapper once real copy is in). Do not invent facts.
+3. Remove the <meta name="robots" content="noindex"> tag from the head.
+4. Add the new URL to sitemap.xml, and link it from the Work cards on the home page (index.html).
+Asset paths here are relative to the work/ folder (../images/...).
+-->
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<title>Case study | The Meridian Studio</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafaf7;--bg2:#f1f0ea;--fg:#0f1115;--mut:#5b6170;--line:#dedcd3;--acc:#0b8a82;--acct:#07766f;--err:#b42318;--r:18px;--e:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:inherit}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Geist",system-ui,sans-serif;font-weight:500;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(32px,3.6vw,60px);font-weight:300;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:clamp(1.75rem,4vw,2.5rem);text-wrap:balance}
+h3{font-size:1.15rem}
+.eyebrow{color:var(--acct);font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:12px}
+.lead{color:var(--mut);font-size:1.0625rem;max-width:56ch}
+:focus-visible{outline:2px solid var(--acct);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--fg);color:var(--bg);padding:10px 14px;border-radius:8px;z-index:20}
+.skip:focus{left:8px}
+.hd{padding:18px 0;border-bottom:1px solid var(--line)}
+.logo{display:inline-flex;align-items:center;min-height:44px}
+.logo img{height:18px;width:auto}
+.scrib{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;font-weight:600;font-size:.95rem;color:var(--fg);text-decoration:none;border:0;background:none;cursor:pointer;min-height:48px;-webkit-tap-highlight-color:transparent}
+.scrib svg.loop{position:absolute;inset:-6px -12px;width:calc(100% + 24px);height:calc(100% + 12px);overflow:visible;pointer-events:none}
+.scrib svg.loop path{fill:none;stroke:var(--fg);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1),opacity .15s}
+.scrib:hover svg.loop path,.scrib:focus-visible svg.loop path{stroke-dashoffset:0;opacity:1}
+.scrib .ar{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.scrib:hover .ar,.scrib:focus-visible .ar{transform:translateX(4px)}
+.scrib:focus-visible{outline:none}
+.scrib.t svg.loop path{stroke:var(--acc)}
+.scrib.solid{background:var(--fg);color:var(--bg);border-radius:999px;padding:14px 30px}
+.scrib.solid svg.loop path{stroke:var(--acc)}
+.scrib[disabled]{opacity:.6;cursor:default}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scrib svg.loop path,.scrib .ar{transition:none}}
+mark.todo{background:#fff7d6;color:#5c3300;outline:1.5px dashed #b45309;outline-offset:1px;padding:0 4px;border-radius:3px;font-size:.92em}
+section{padding:56px 0}
+.slot{aspect-ratio:4/3;border:1.5px dashed var(--line);border-radius:var(--r);background:var(--bg2);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;color:var(--mut);font-size:.85rem}
+footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px}
+footer a{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+
+.top{padding:40px 0 28px}
+.top h1{max-width:20ch;margin-bottom:26px}
+.facts{list-style:none;display:grid;gap:10px}
+.facts li{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:#fff}
+.body section{padding:36px 0;border-top:1px solid var(--line)}
+.body h2{font-size:1.5rem;margin-bottom:12px}
+.body p,.body dd{max-width:62ch}
+dl.what{display:grid;gap:12px}
+dl.what dt{font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acct)}
+blockquote{font-family:"Geist",system-ui,sans-serif;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.35;font-weight:300;letter-spacing:-.02em;max-width:34ch}
+figcaption{color:var(--mut);margin-top:12px;font-size:.95rem}
+.imgs{display:grid;gap:18px;padding:36px 0}
+.cta{text-align:center;padding:56px 0 72px;border-top:1px solid var(--line)}
+.cta h2{margin-bottom:22px}
+@media(min-width:880px){.top{padding:72px 0 40px}.facts{grid-template-columns:repeat(3,1fr);gap:16px}.imgs{grid-template-columns:1fr 1fr;gap:24px}.body section{padding:48px 0}}
+
+/* footer: dot-matrix wordmark on dark */
+footer{background:#0d0f13;color:#a4aab8;border-top:0;padding:clamp(48px,7vw,96px) 0 30px}
+footer a{color:inherit}
+footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
+.ft-dots{display:block;width:min(1120px,100% - 48px);margin:0 auto clamp(36px,5vw,64px)}
+.ft-dots img{display:block;width:100%;height:auto}
+</style>
+<script src="../js/reveal.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ar-icon" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg><header class="hd"><div class="wrap"><a class="logo" href="/" aria-label="The Meridian Studio, home"><img src="../images/logo.svg?v=3" alt="The Meridian Studio" width="169" height="18"></a></div></header>
+<main>
+<div class="wrap">
+<div class="top">
+<p class="eyebrow">Case study</p>
+<h1><mark class="todo">[[TODO: outcome headline]]</mark></h1>
+<ul class="facts" aria-label="Project facts"><li><mark class="todo">[[TODO: result]]</mark></li><li><mark class="todo">[[TODO: timeline]]</mark></li><li><mark class="todo">[[TODO: scope]]</mark></li></ul>
+</div>
+<div class="imgs"><div class="slot"><mark class="todo">[[TODO: hero image]]</mark></div><div class="slot"><mark class="todo">[[TODO: second image]]</mark></div></div>
+<div class="body">
+<section><h2>The client</h2><p><mark class="todo">[[TODO: who the client is, what they do and their size]]</mark></p></section>
+<section><h2>The problem</h2><p><mark class="todo">[[TODO: what was not working before we started]]</mark></p></section>
+<section><h2>What we did</h2><dl class="what"><div><dt>Role</dt><dd><mark class="todo">[[TODO: our role]]</mark></dd></div><div><dt>Platform</dt><dd><mark class="todo">[[TODO: platform]]</mark></dd></div><div><dt>Timeline</dt><dd><mark class="todo">[[TODO: timeline]]</mark></dd></div></dl></section>
+<section><h2>The result</h2><p><mark class="todo">[[TODO: the numbers: what changed for the business afterwards]]</mark></p></section>
+<section aria-label="Client quote"><figure><blockquote><p><mark class="todo">[[TODO: client quote, 1 to 3 sentences]]</mark></p></blockquote><figcaption><mark class="todo">[[TODO: Name, role, company]]</mark></figcaption></figure></section>
+</div>
+<div class="imgs"><div class="slot"><mark class="todo">[[TODO: image]]</mark></div><div class="slot"><mark class="todo">[[TODO: image]]</mark></div></div>
+</div>
+<section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib solid">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
+</main>
+<footer><picture class="ft-dots"><img src="../images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap"><span>&copy; 2026 The Meridian Studio</span><nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></div></footer>
+<script src="../js/footer-dots.js?v=2" defer></script>
+</body>
+</html>
