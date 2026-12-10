@@ -1,6 +1,6 @@
 # The Meridian Studio
 
-> The Meridian Studio is a London web and app studio (Meridian Studio Group Ltd, company number 17240291) building websites and apps for UK businesses. Fixed scope and price, a small senior team, websites typically from £2,500 and apps from £4,000.
+> The Meridian Studio is a London web and app studio building websites and apps for UK businesses. Fixed scope and price, a small senior team, websites typically from £2,500 and apps from £4,000.
 
 ## Services
 - [Website redesign](https://themeridianstudio.co.uk/website-redesign.html): rebuilding or refreshing a business website, with SEO-safe migration.
@@ -22,4 +22,4 @@
 - [About](https://themeridianstudio.co.uk/about.html)
 - [Book a free 20-minute discovery call](https://themeridianstudio.co.uk/call.html)
 - Email: hello@themeridianstudio.co.uk
-- Registered office: 124 City Road, London EC1V 2NX
+- 124 City Road, London EC1V 2NX
