@@ -149,6 +149,25 @@ nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .menu li a .u{position:absolute;left:-4px;bottom:0;width:calc(100% + 8px);height:12px;overflow:visible;pointer-events:none}
 .menu li a .u path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
 .menu li a:hover .u path,.menu li a:focus-visible .u path{stroke-dashoffset:0}
+/* Portfolio dropdown inside the menu */
+.menu{overflow-y:auto;align-items:flex-start}.menu>.wrap{margin-top:auto;margin-bottom:auto;padding-top:92px;padding-bottom:36px}.menu.open li a,.menu.open li button.sub-toggle{will-change:auto}
+.menu li button.sub-toggle{display:inline-flex;align-items:center;gap:.3em;position:relative;font:inherit;font-size:clamp(2.4rem,7vw,4.5rem);font-weight:600;letter-spacing:-.03em;line-height:1.2;padding:4px 0;background:none;border:0;color:inherit;cursor:pointer;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.7,.2,1),color .2s}
+.menu.open li button.sub-toggle{transform:none;transition-delay:0s}
+.menu li button.sub-toggle .u{position:absolute;left:-4px;bottom:0;width:calc(100% + 8px);height:12px;overflow:visible;pointer-events:none}
+.menu li button.sub-toggle .u path{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+.menu li button.sub-toggle:hover .u path,.menu li button.sub-toggle:focus-visible .u path,.has-sub.open .sub-toggle .u path{stroke-dashoffset:0}
+.menu li button.sub-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:6px}
+.sub-toggle .chev{width:.42em;height:.42em;flex:none;margin-top:.12em;transition:transform .35s var(--e)}
+.has-sub.open .sub-toggle .chev{transform:rotate(180deg)}
+.sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--e)}
+.has-sub.open .sub{grid-template-rows:1fr}
+.sub>ul{min-height:0;overflow:hidden;visibility:hidden;margin:0;padding:0 0 0 4px;transition:visibility .4s}
+.has-sub.open .sub>ul{visibility:visible}
+.menu .sub li{padding-bottom:0}
+.menu .sub li a{display:flex;flex-direction:column;align-items:flex-start;gap:0;font-size:clamp(1.35rem,3.2vw,2rem);font-weight:500;letter-spacing:-.025em;line-height:1.15;padding:9px 0 9px 18px;color:var(--fg);border-left:2px solid var(--line);transition:transform .5s cubic-bezier(.2,.7,.2,1),color .2s,border-color .2s}
+.menu .sub li a small{font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--mut);margin-top:2px}
+.menu .sub li a:hover,.menu .sub li a:focus-visible{border-color:var(--acc);color:var(--acct)}
+@media(prefers-reduced-motion:reduce){.sub,.sub-toggle .chev{transition:none}}
 .menu-foot{margin-top:36px;color:var(--mut);font-size:.9rem}
 body.noscroll{overflow:hidden}
 @media(max-width:520px){.cta-sm{display:none}}
@@ -487,7 +506,7 @@ footer .flinks a,footer .faddr a,a.tlink.u{display:inline-block;padding:14px 6px
  <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="l l1" pathLength="1" d="M12 17.5 C 18 15.5, 25 19.5, 32 16.5"/><path class="l l2" pathLength="1" d="M12 26.5 C 19 24.5, 25 28.5, 32 25.5"/><path class="x x1" pathLength="1" d="M15 14 C 20 19, 24 25, 29.5 30.5"/><path class="x x2" pathLength="1" d="M29.5 14 C 24 19.5, 20 24.5, 14.5 30"/></svg></button></div>
 </nav></div></header>
 <div class="menu" id="menu" aria-hidden="true"><img class="menu-mark" src="images/m-mark.svg" alt="" aria-hidden="true" width="1085" height="734"><div class="wrap">
- <ul><li><a href="#work">Work<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#services">Services<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#how">How we work<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#faq">FAQ<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="support.html">Support<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li></ul>
+ <ul><li class="has-sub"><button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-portfolio">Portfolio<svg class="chev" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></button><div class="sub" id="sub-portfolio"><ul><li><a href="work/byjh.html">BYJH<small>Fleet website</small></a></li><li><a href="work/myway.html">MYWAY Catering<small>Catering website and kitchen office</small></a></li><li><a href="work/ccc.html">CCC Group<small>Awards website</small></a></li><li><a href="#work">All projects<small>Websites and apps</small></a></li></ul></div></li><li><a href="#services">Services<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#how">How we work<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="#faq">FAQ<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li><li><a href="support.html">Support<svg class="u" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 8 C 40 3, 80 11, 120 6 S 180 4, 198 7"/></svg></a></li></ul>
 </div></div>
 
 <main>
@@ -611,9 +630,11 @@ footer .flinks a,footer .faddr a,a.tlink.u{display:inline-block;padding:14px 6px
  <span class="faddr">United Kingdom · <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></span>
 </div></footer>
 <script>
-(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu');
-function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.setAttribute('aria-hidden',!o);document.body.classList.toggle('noscroll',o);}
+(function(){var b=document.querySelector('.burger'),m=document.getElementById('menu'),hs,st;
+function set(o){if(!o&&hs){hs.classList.remove('open');st.setAttribute('aria-expanded',false)}m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');m.setAttribute('aria-hidden',!o);document.body.classList.toggle('noscroll',o);}
 b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+hs=m.querySelector('.has-sub');st=hs&&hs.querySelector('.sub-toggle');
+if(st)st.addEventListener('click',function(){var o=!hs.classList.contains('open');hs.classList.toggle('open',o);st.setAttribute('aria-expanded',o)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
 </script>
