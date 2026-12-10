@@ -82,6 +82,30 @@ footer a{color:inherit}
 footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 .ft-dots{display:block;width:min(1120px,100% - 48px);margin:0 auto clamp(36px,5vw,64px)}
 .ft-dots img{display:block;width:100%;height:auto}
+/* body as a dial: step numbers ride an arc and turn as the sections scroll past (same component as call.html) */
+.nx2{padding:24px 0 10vh}
+.nx2-grid{display:grid;grid-template-columns:86px 1fr;gap:8px}
+.nx2-dial{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin-left:-50vw;padding-left:50vw;pointer-events:none}
+.nx2-wheel{--R:max(360px,62vh);position:absolute;left:calc(50vw + 22px - var(--R));top:var(--cy,50%);width:0;height:0}
+.nx2-ring{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);border:1px solid var(--line);border-radius:50%}
+.nx2-num{position:absolute;left:0;top:0;font:300 clamp(22px,2.4vw,34px)/1 "Geist",sans-serif;letter-spacing:-.03em;color:var(--mut);opacity:.55;white-space:nowrap;transform-origin:0 50%;transform:translateY(-50%) rotate(var(--a,0deg)) translateX(calc(var(--R) + 20px));transition:color .4s var(--e),opacity .4s var(--e)}
+.nx2-num.on{color:var(--fg);opacity:1}
+.nx2-num.far{opacity:0}
+.nx2-dot{position:absolute;left:calc(var(--R) - 6px);top:-6px;width:12px;height:12px;border-radius:50%;color:#0b8a82;background:currentColor;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 18%,transparent);animation:dot-hue 7s ease-in-out infinite alternate}
+@keyframes dot-hue{0%{color:#0b8a82}33%{color:#4b8be8}66%{color:#8b6be8}100%{color:#e8734b}}
+.nx2-steps{list-style:none;padding:0;margin:0}
+.nx2-steps li{min-height:62vh;display:flex;align-items:center}
+.nx2-steps li:first-child{min-height:54vh}
+.nx2-step{will-change:filter,opacity}
+.nx2-step h2{font-family:"Geist",sans-serif;font-weight:300;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.035em;line-height:1.05;margin:0 0 18px;max-width:14em}
+.nx2-step p,.nx2-step dd{font-size:17px;line-height:1.7;color:var(--fg);max-width:46ch}
+.nx2-step p+p{margin-top:14px}
+.nx2-step dl.what{gap:22px}
+.nx2-step dl.what dt{font:300 clamp(20px,1.7vw,24px)/1.15 "Geist",sans-serif;letter-spacing:-.025em;text-transform:none;color:var(--fg);margin-bottom:4px}
+@media(min-width:880px){.nx2-grid{grid-template-columns:minmax(300px,40%) 1fr;gap:24px}
+.nx2-wheel{--R:max(460px,78vh);left:calc(50vw + clamp(110px,15vw,230px) - var(--R))}
+.nx2-steps li{min-height:74vh}.nx2-steps li:first-child{min-height:64vh}}
+@media(prefers-reduced-motion:reduce){.nx2-dot{animation:none}}
 </style>
 <script src="../js/reveal.js"></script>
 </head>
@@ -95,18 +119,36 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 <ul class="facts" aria-label="Project facts"><li><mark class="todo">[[TODO: result]]</mark></li><li><mark class="todo">[[TODO: timeline]]</mark></li><li><mark class="todo">[[TODO: scope]]</mark></li></ul>
 </div>
 <div class="imgs"><div class="slot"><mark class="todo">[[TODO: hero image]]</mark></div><div class="slot"><mark class="todo">[[TODO: second image]]</mark></div></div>
+<section class="nx2" data-no-reveal><div class="nx2-grid">
+<div class="nx2-dial" aria-hidden="true"><div class="nx2-wheel"><i class="nx2-ring"></i><b class="nx2-num">1</b><b class="nx2-num">2</b><b class="nx2-num">3</b><b class="nx2-num">4</b><i class="nx2-dot"></i></div></div>
+<ol class="nx2-steps">
+<li><div class="nx2-step"><h2>The client</h2><p><mark class="todo">[[TODO: who the client is, what they do and their size]]</mark></p></div></li>
+<li><div class="nx2-step"><h2>The problem</h2><p><mark class="todo">[[TODO: what was not working before we started]]</mark></p></div></li>
+<li><div class="nx2-step"><h2>What we did</h2><dl class="what"><div><dt>Role</dt><dd><mark class="todo">[[TODO: our role]]</mark></dd></div><div><dt>Platform</dt><dd><mark class="todo">[[TODO: platform]]</mark></dd></div><div><dt>Timeline</dt><dd><mark class="todo">[[TODO: timeline]]</mark></dd></div></dl></div></li>
+<li><div class="nx2-step"><h2>The result</h2><p><mark class="todo">[[TODO: the numbers: what changed for the business afterwards]]</mark></p></div></li>
+</ol>
+</div></section>
 <div class="body">
-<section><h2>The client</h2><p><mark class="todo">[[TODO: who the client is, what they do and their size]]</mark></p></section>
-<section><h2>The problem</h2><p><mark class="todo">[[TODO: what was not working before we started]]</mark></p></section>
-<section><h2>What we did</h2><dl class="what"><div><dt>Role</dt><dd><mark class="todo">[[TODO: our role]]</mark></dd></div><div><dt>Platform</dt><dd><mark class="todo">[[TODO: platform]]</mark></dd></div><div><dt>Timeline</dt><dd><mark class="todo">[[TODO: timeline]]</mark></dd></div></dl></section>
-<section><h2>The result</h2><p><mark class="todo">[[TODO: the numbers: what changed for the business afterwards]]</mark></p></section>
 <section aria-label="Client quote"><figure><blockquote><p><mark class="todo">[[TODO: client quote, 1 to 3 sentences]]</mark></p></blockquote><figcaption><mark class="todo">[[TODO: Name, role, company]]</mark></figcaption></figure></section>
 </div>
 <div class="imgs"><div class="slot"><mark class="todo">[[TODO: image]]</mark></div><div class="slot"><mark class="todo">[[TODO: image]]</mark></div></div>
 </div>
-<section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib solid">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
+<section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
 </main>
 <footer><picture class="ft-dots"><img src="../images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap"><span>&copy; 2026 The Meridian Studio</span><nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></div></footer>
+<script>
+/* body dial: turn the wheel and focus the step nearest the middle of the screen */
+(function(){var s=document.querySelector('.nx2');if(!s)return;
+var dial=s.querySelector('.nx2-dial'),wheel=s.querySelector('.nx2-wheel'),lis=[].slice.call(s.querySelectorAll('.nx2-steps li')),nums=[].slice.call(s.querySelectorAll('.nx2-num')),n=lis.length,STEP=21,t=false,
+ red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function u(){t=false;var vh=innerHeight,r0=lis[0].getBoundingClientRect(),r1=lis[n-1].getBoundingClientRect();
+ var c0=r0.top+r0.height/2,c1=r1.top+r1.height/2,sp=(c1-c0)/(n-1)||1,p=Math.max(0,Math.min(n-1,(vh/2-c0)/sp)),act=Math.round(p);
+ wheel.style.setProperty('--cy',((c0>vh/2?c0:c1<vh/2?c1:vh/2)-dial.getBoundingClientRect().top).toFixed(1)+'px');
+ for(var i=0;i<n;i++){var d=i-p,ad=Math.min(1,Math.abs(d));
+  nums[i].style.setProperty('--a',(d*STEP).toFixed(2)+'deg');nums[i].classList.toggle('on',i===act);nums[i].classList.toggle('far',Math.abs(d)>3.5);
+  var st=lis[i].firstElementChild;st.style.opacity=(1-.8*ad).toFixed(3);st.style.filter=red||ad<.02?'none':'blur('+(ad*9).toFixed(1)+'px)'}}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();
+</script>
 <script src="../js/footer-dots.js?v=2" defer></script>
 </body>
 </html>

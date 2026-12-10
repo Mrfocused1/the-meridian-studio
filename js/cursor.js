@@ -5,8 +5,8 @@
   if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var st = document.createElement('style');
   st.textContent = 'html.cur,html.cur *{cursor:none!important}html.cur input,html.cur textarea,html.cur select,html.cur [contenteditable]{cursor:text!important}' +
-    '.ring{position:fixed;left:0;top:0;width:16px;height:16px;border:1.5px solid #0f1115;border-radius:50%;background:none;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .25s,width .25s,height .25s;will-change:transform}' +
-    '.ring.on{opacity:1}.ring.big{width:34px;height:34px}';
+    '.ring{position:fixed;left:0;top:0;width:16px;height:16px;border:1.5px solid #0f1115;border-radius:50%;background:none;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity .25s,width .25s,height .25s,border-color .2s;will-change:transform}' +
+    '.ring.on{opacity:1}.ring.big{width:34px;height:34px}.ring.inv{border-color:#f4f3ee}';
   document.head.appendChild(st);
   var ring = document.querySelector('.ring') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'ring' }));
   ring.setAttribute('aria-hidden', 'true');
@@ -25,6 +25,8 @@
     if (!raf) raf = requestAnimationFrame(tick);
   }, { passive: true });
   document.addEventListener('pointerover', function (e) {
+    /* dark areas (the footer, or anything marked data-dark) get a light ring so it stays visible */
+    ring.classList.toggle('inv', !!(e.target.closest && e.target.closest('footer,[data-dark]')));
     ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,label,summary,select,[role=button],.chip')));
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', function () { ring.classList.remove('on'); first = true; });

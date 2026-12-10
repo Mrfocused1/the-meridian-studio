@@ -118,6 +118,30 @@ footer a{color:inherit}
 footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 .ft-dots{display:block;width:min(1120px,100% - 48px);margin:0 auto clamp(36px,5vw,64px)}
 .ft-dots img{display:block;width:100%;height:auto}
+/* body as a dial: step numbers ride an arc and turn as the sections scroll past (same component as call.html) */
+.nx2{padding:24px 0 10vh}
+.nx2-grid{display:grid;grid-template-columns:86px 1fr;gap:8px}
+.nx2-dial{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin-left:-50vw;padding-left:50vw;pointer-events:none}
+.nx2-wheel{--R:max(360px,62vh);position:absolute;left:calc(50vw + 22px - var(--R));top:var(--cy,50%);width:0;height:0}
+.nx2-ring{position:absolute;left:calc(var(--R)*-1);top:calc(var(--R)*-1);width:calc(var(--R)*2);height:calc(var(--R)*2);border:1px solid var(--line);border-radius:50%}
+.nx2-num{position:absolute;left:0;top:0;font:300 clamp(22px,2.4vw,34px)/1 "Geist",sans-serif;letter-spacing:-.03em;color:var(--mut);opacity:.55;white-space:nowrap;transform-origin:0 50%;transform:translateY(-50%) rotate(var(--a,0deg)) translateX(calc(var(--R) + 20px));transition:color .4s var(--e),opacity .4s var(--e)}
+.nx2-num.on{color:var(--fg);opacity:1}
+.nx2-num.far{opacity:0}
+.nx2-dot{position:absolute;left:calc(var(--R) - 6px);top:-6px;width:12px;height:12px;border-radius:50%;color:#0b8a82;background:currentColor;box-shadow:0 0 0 6px color-mix(in srgb,currentColor 18%,transparent);animation:dot-hue 7s ease-in-out infinite alternate}
+@keyframes dot-hue{0%{color:#0b8a82}33%{color:#4b8be8}66%{color:#8b6be8}100%{color:#e8734b}}
+.nx2-steps{list-style:none;padding:0;margin:0}
+.nx2-steps li{min-height:62vh;display:flex;align-items:center}
+.nx2-steps li:first-child{min-height:54vh}
+.nx2-step{will-change:filter,opacity}
+.nx2-step h2{font-family:"Geist",sans-serif;font-weight:300;font-size:clamp(28px,3.6vw,52px);letter-spacing:-.035em;line-height:1.05;margin:0 0 18px;max-width:14em}
+.nx2-step p,.nx2-step dd{font-size:17px;line-height:1.7;color:var(--fg);max-width:46ch}
+.nx2-step p+p{margin-top:14px}
+.nx2-step dl.what{gap:22px}
+.nx2-step dl.what dt{font:300 clamp(20px,1.7vw,24px)/1.15 "Geist",sans-serif;letter-spacing:-.025em;text-transform:none;color:var(--fg);margin-bottom:4px}
+@media(min-width:880px){.nx2-grid{grid-template-columns:minmax(300px,40%) 1fr;gap:24px}
+.nx2-wheel{--R:max(460px,78vh);left:calc(50vw + clamp(110px,15vw,230px) - var(--R))}
+.nx2-steps li{min-height:74vh}.nx2-steps li:first-child{min-height:64vh}}
+@media(prefers-reduced-motion:reduce){.nx2-dot{animation:none}}
 </style>
 <script src="../js/reveal.js"></script>
 </head>
@@ -134,25 +158,28 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 </div>
 <div class="imgs"><div class="mob"><div class="mob-ph"><video autoplay muted loop playsinline preload="metadata" poster="../images/work/ccc-mobile.jpg" width="540" height="1174" aria-label="The CCC Awards website on a phone: the impact figures, the three pillars and the countdown to the ceremony as it scrolls"><source src="../images/work/ccc-mobile.mp4" type="video/mp4"><source src="../images/work/ccc-mobile.webm" type="video/webm"></video></div></div><div class="desk"><div class="lap"><div class="lap-scr"><video autoplay muted loop playsinline preload="metadata" poster="../images/work/ccc-loop.jpg" width="960" height="600" aria-label="The CCC Awards website in motion: the film hero, the sponsors strip, the impact figures and the three pillars"><source src="../images/work/ccc-loop.mp4" type="video/mp4"><source src="../images/work/ccc-loop.webm" type="video/webm"></video></div><div class="lap-base"></div></div></div></div>
 <div class="imgs"><div class="mob"><div class="mob-ph"><video autoplay muted loop playsinline preload="metadata" poster="../images/work/ccc-mobile-2.jpg" width="540" height="1174" aria-label="The CCC Awards tickets page on a phone: the date and venue, then the ticket tiers"><source src="../images/work/ccc-mobile-2.mp4" type="video/mp4"><source src="../images/work/ccc-mobile-2.webm" type="video/webm"></video></div></div><div class="desk"><div class="lap"><div class="lap-scr"><video autoplay muted loop playsinline preload="metadata" poster="../images/work/ccc-desktop-2.jpg" width="960" height="600" aria-label="The CCC Awards winners directory in motion: category tabs, search and the grid of winners"><source src="../images/work/ccc-desktop-2.mp4" type="video/mp4"><source src="../images/work/ccc-desktop-2.webm" type="video/webm"></video></div><div class="lap-base"></div></div></div></div>
+<section class="nx2" data-no-reveal><div class="nx2-grid">
+<div class="nx2-dial" aria-hidden="true"><div class="nx2-wheel"><i class="nx2-ring"></i><b class="nx2-num">1</b><b class="nx2-num">2</b><b class="nx2-num">3</b><b class="nx2-num">4</b><b class="nx2-num">5</b><b class="nx2-num">6</b><b class="nx2-num">7</b><b class="nx2-num">8</b><b class="nx2-num">9</b><b class="nx2-num">10</b><b class="nx2-num">11</b><i class="nx2-dot"></i></div></div>
+<ol class="nx2-steps">
+<li><div class="nx2-step"><h2>The client</h2><p>CCC Group connects community, corporate and culture. It runs the CCC Awards, sixteen awards across those three pillars, with a ceremony in London, and builds mentoring and partnership programmes around them.</p></div></li>
+<li><div class="nx2-step"><h2>The problem</h2><p>The awards needed one home for the winners, the categories, the tickets and the story of the group, and a site that felt like the night itself.</p></div></li>
+<li><div class="nx2-step"><h2>What we did</h2><dl class="what"><div><dt>Role</dt><dd>Design, motion and build</dd></div><div><dt>Platform</dt><dd>Next.js, TypeScript and Tailwind CSS, hosted on Vercel, with Stripe for ticket payments</dd></div><div><dt>Status</dt><dd>In development, shown with the client's permission</dd><dt>Timeline</dt><dd>In development, 4 days so far</dd></div></dl></div></li>
+<li><div class="nx2-step"><h2>A hero cut from the night</h2><p>The home page opens on a film loop of the ceremony, with its own portrait cut for phones so the picture is framed properly on a small screen. A bar stays pinned to the bottom of every page with the ticket button, the winners link and a mailing-list sign-up.</p></div></li>
+<li><div class="nx2-step"><h2>The emblem as the page transition</h2><p>The CCC emblem is split into its three rings. Between pages they spin in and lock together, then the next page opens underneath.</p></div></li>
+<li><div class="nx2-step"><h2>A winners directory</h2><p>The winners sit in one grid that filters by pillar and searches by name or award. Below it, mini films of earlier winners and the judging panel play in a pop-up player and only load when someone presses play.</p></div></li>
+<li><div class="nx2-step"><h2>Categories and criteria</h2><p>All sixteen award categories are listed with their criteria and their pillar, so a nominator can see what the judges look for.</p></div></li>
+<li><div class="nx2-step"><h2>Tickets and checkout</h2><p>Each ticket tier lists what it includes, and its button opens the checkout with that ticket selected. Payment runs through Stripe's hosted checkout, and guest names and dietary notes travel with the order to the team. If online payment is switched off, the same form sends a booking request instead.</p></div></li>
+<li><div class="nx2-step"><h2>A countdown and a calendar file</h2><p>A countdown runs to the ceremony, and an add-to-calendar button offers the main calendar apps or a file to download.</p></div></li>
+<li><div class="nx2-step"><h2>Enquiries that reach the right person</h2><p>The contact form asks what the enquiry is about and sends it with the right team inbox attached. A hidden field quietly drops simple spam.</p></div></li>
+<li><div class="nx2-step"><h2>Built to behave</h2><p>Every photograph has its own crop for phone, tablet and desktop, so faces stay in frame. The sponsor strip pauses on hover and on keyboard focus, and visitors who prefer reduced motion get a still version.</p></div></li>
+</ol>
+</div></section>
 <div class="body">
-<section><h2>The client</h2><p>CCC Group connects community, corporate and culture. It runs the CCC Awards, sixteen awards across those three pillars, with a ceremony in London, and builds mentoring and partnership programmes around them.</p></section>
-<section><h2>The problem</h2><p>The awards needed one home for the winners, the categories, the tickets and the story of the group, and a site that felt like the night itself.</p></section>
-<section><h2>What we did</h2><dl class="what"><div><dt>Role</dt><dd>Design, motion and build</dd></div><div><dt>Platform</dt><dd>Next.js, TypeScript and Tailwind CSS, hosted on Vercel, with Stripe for ticket payments</dd></div><div><dt>Status</dt><dd>In development, shown with the client's permission</dd><dt>Timeline</dt><dd>In development, 4 days so far</dd></div></dl></section>
-<section><h2>The details</h2>
-<h3>A hero cut from the night</h3><p>The home page opens on a film loop of the ceremony, with its own portrait cut for phones so the picture is framed properly on a small screen. A bar stays pinned to the bottom of every page with the ticket button, the winners link and a mailing-list sign-up.</p>
-<h3>The emblem as the page transition</h3><p>The CCC emblem is split into its three rings. Between pages they spin in and lock together, then the next page opens underneath.</p>
-<h3>A winners directory</h3><p>The winners sit in one grid that filters by pillar and searches by name or award. Below it, mini films of earlier winners and the judging panel play in a pop-up player and only load when someone presses play.</p>
-<h3>Categories and criteria</h3><p>All sixteen award categories are listed with their criteria and their pillar, so a nominator can see what the judges look for.</p>
-<h3>Tickets and checkout</h3><p>Each ticket tier lists what it includes, and its button opens the checkout with that ticket selected. Payment runs through Stripe's hosted checkout, and guest names and dietary notes travel with the order to the team. If online payment is switched off, the same form sends a booking request instead.</p>
-<h3>A countdown and a calendar file</h3><p>A countdown runs to the ceremony, and an add-to-calendar button offers the main calendar apps or a file to download.</p>
-<h3>Enquiries that reach the right person</h3><p>The contact form asks what the enquiry is about and sends it with the right team inbox attached. A hidden field quietly drops simple spam.</p>
-<h3>Built to behave</h3><p>Every photograph has its own crop for phone, tablet and desktop, so faces stay in frame. The sponsor strip pauses on hover and on keyboard focus, and visitors who prefer reduced motion get a still version.</p>
-</section>
 <section><h2>Where it stands</h2><p>The site is still in development, so there are no results to report yet. <a href="https://cccdemo.online" rel="noopener">See the preview at cccdemo.online</a>.</p></section>
 <section aria-label="Client quote"><figure><blockquote><p>The awards needed a site that felt like the night itself. Winners, tickets and the film are all in one place, and they were straight with us at every step.</p></blockquote><figcaption>Mahari, CCC Group</figcaption></figure></section>
 </div>
 </div>
-<section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib solid">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
+<section class="cta"><div class="wrap"><h2>Have a similar problem?</h2><a href="/call.html" class="scrib">Book a discovery call <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></div></section>
 </main>
 <footer><picture class="ft-dots"><img src="../images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap"><span>&copy; 2026 The Meridian Studio</span><nav aria-label="Legal"><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></nav></div></footer>
 <script>
@@ -167,6 +194,19 @@ vs.forEach(function(v){v.muted=true;v.defaultMuted=true;v.loop=false;v.setAttrib
 setInterval(function(){vs.forEach(function(v){if(v.paused||v.ended){if(v.ended){try{v.currentTime=0}catch(e){}}go(v)}})},800);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)vs.forEach(go)});
 })();
+</script>
+<script>
+/* body dial: turn the wheel and focus the step nearest the middle of the screen */
+(function(){var s=document.querySelector('.nx2');if(!s)return;
+var dial=s.querySelector('.nx2-dial'),wheel=s.querySelector('.nx2-wheel'),lis=[].slice.call(s.querySelectorAll('.nx2-steps li')),nums=[].slice.call(s.querySelectorAll('.nx2-num')),n=lis.length,STEP=21,t=false,
+ red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function u(){t=false;var vh=innerHeight,r0=lis[0].getBoundingClientRect(),r1=lis[n-1].getBoundingClientRect();
+ var c0=r0.top+r0.height/2,c1=r1.top+r1.height/2,sp=(c1-c0)/(n-1)||1,p=Math.max(0,Math.min(n-1,(vh/2-c0)/sp)),act=Math.round(p);
+ wheel.style.setProperty('--cy',((c0>vh/2?c0:c1<vh/2?c1:vh/2)-dial.getBoundingClientRect().top).toFixed(1)+'px');
+ for(var i=0;i<n;i++){var d=i-p,ad=Math.min(1,Math.abs(d));
+  nums[i].style.setProperty('--a',(d*STEP).toFixed(2)+'deg');nums[i].classList.toggle('on',i===act);nums[i].classList.toggle('far',Math.abs(d)>3.5);
+  var st=lis[i].firstElementChild;st.style.opacity=(1-.8*ad).toFixed(3);st.style.filter=red||ad<.02?'none':'blur('+(ad*9).toFixed(1)+'px)'}}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();
 </script>
 <script src="../js/hero-reveal.js?v=2" defer></script>
 <script src="../js/footer-dots.js?v=2" defer></script>

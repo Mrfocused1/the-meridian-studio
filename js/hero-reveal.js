@@ -1,9 +1,8 @@
 /* Hero "reveal lens": the light page is a veil painted on a canvas. The cursor wipes it away
    to show a vivid layer of words underneath, and the veil slowly heals over. */
-(function () {
+/* runs on the hero and on any other section marked .reveal-bg */
+[].forEach.call(document.querySelectorAll('.hero,.reveal-bg'), function (hero) {
   'use strict';
-  var hero = document.querySelector('.hero');
-  if (!hero) return;
   var under = hero.querySelector('.under');
   var cv = hero.querySelector('canvas.fx');
 
@@ -110,4 +109,4 @@
     if (reduce.matches) { running = false; autopilot = false; cover(); hero.classList.remove('reveal-on'); }
   });
   if (autopilot) start();
-})();
+});

@@ -60,6 +60,26 @@ main .lead a{text-decoration:underline;text-underline-offset:3px;color:var(--acc
 .wait h2{font-size:1.15rem;margin-bottom:10px;font-weight:500}
 @media(min-width:880px){main{padding:120px 0 140px}}
 
+.hero{position:relative;overflow:hidden;isolation:isolate;background:var(--bg)}
+.hero canvas.fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero .under{position:absolute;inset:0;overflow:hidden;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+.hero .under{z-index:0;opacity:0;background:radial-gradient(45% 60% at 15% 30%,#0b8a82,transparent 70%),radial-gradient(40% 55% at 50% 50%,#8b6be8,transparent 70%),radial-gradient(40% 60% at 85% 25%,#4b8be8,transparent 70%),radial-gradient(45% 60% at 75% 85%,#e8734b,transparent 70%),radial-gradient(40% 55% at 25% 85%,#4b8be8,transparent 70%),#0b8a82}
+.hero.reveal-on .under{opacity:1}
+.hero .words{position:absolute;inset:-30% -20%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.14em;transform:rotate(-8deg);font-weight:600;font-size:clamp(3rem,9vh,6.5rem);line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.hero .under .words{color:rgba(255,255,255,.3)}
+.hero>.wrap{position:relative;z-index:2}
+@keyframes ql-hue{0%{color:#0b8a82}33%{color:#3f7fe0}66%{color:#7f5fe0}100%{color:#d9623a}}
+main.hero{padding:0;min-height:calc(100svh - 81px);display:flex;align-items:center}
+main.hero>.wrap{width:100%;padding-top:72px;padding-bottom:96px}
+.tq{font-family:"Geist",system-ui,sans-serif;font-weight:600;font-size:clamp(26px,3.4vw,46px);line-height:1.12;letter-spacing:-.03em;max-width:22ch;margin:0 0 22px;text-wrap:balance}
+.tq em{font-style:normal;color:#0b8a82;animation:ql-hue 9s ease-in-out infinite alternate}
+p.tq em{animation-delay:-4s}
+.tq.sm{font-weight:300;font-size:clamp(17px,1.6vw,21px);letter-spacing:-.02em;color:var(--mut);max-width:none}
+.tq.sm a{color:var(--fg);text-underline-offset:3px}
+.tgo{margin-top:26px}
+.talk{text-align:center}.talk .tq{margin-inline:auto}
+@media(prefers-reduced-motion:reduce){.tq em{animation:none}}
+
 /* footer: dot-matrix wordmark on dark */
 footer{background:#0d0f13;color:#a4aab8;border-top:0;padding:clamp(48px,7vw,96px) 0 30px}
 footer a{color:inherit}
@@ -71,18 +91,17 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ar-icon" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg><header class="hd"><div class="wrap"><a class="logo" href="/" aria-label="The Meridian Studio, home"><img src="images/logo.svg?v=3" alt="The Meridian Studio" width="169" height="18"></a></div></header>
-<main id="main"><div class="wrap">
-<h1>Thanks, it&rsquo;s with us.</h1>
-<p class="lead">We will reply within one working day with times for your call. If it is urgent, email <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a>.</p>
-<!-- Future: a Cal.com or Calendly inline embed would go here, so people can pick a time straight away. -->
-<div class="wait">
-<h2>While you wait</h2>
-<a href="/#work" class="scrib t">See recent work <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a>
-</div>
+<main id="main" class="hero"><div class="under" aria-hidden="true"><div class="words"></div></div><canvas class="fx" aria-hidden="true"></canvas>
+<div class="wrap talk">
+<h1 class="tq">Thanks. <em>It&rsquo;s with us.</em></h1>
+<p class="tq">We will reply <em>within one working day</em> with times for your call.</p>
+<p class="tq sm">Urgent? Email <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></p>
+<p class="tgo"><a href="/#work" class="scrib t">See recent work while you wait <svg class="ar" width="14" height="14" aria-hidden="true"><use href="#ar-icon"/></svg><svg class="loop" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M150 6 C 90 0, 14 6, 6 28 C -2 52, 90 58, 150 54 C 200 50, 204 18, 170 8 C 130 -2, 60 4, 40 10"/></svg></a></p>
 </div></main>
 <footer><picture class="ft-dots"><img src="images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap"><span>&copy; 2026 The Meridian Studio</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></footer>
 <script>window.addEventListener('load',function(){window.msTrack&&window.msTrack('Lead')});</script>
 <script src="js/tracking.js" defer></script>
 <script src="js/footer-dots.js?v=2" defer></script>
+<script src="js/hero-reveal.js?v=2" defer></script>
 </body>
 </html>
