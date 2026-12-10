@@ -38,7 +38,8 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0); cover();
   }
   size();
-  hero.classList.add('reveal-on');
+  /* wait for fonts so the words layer never reflows (it would count as a layout shift) */
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve()).then(function () { requestAnimationFrame(function () { if (!reduce.matches) hero.classList.add('reveal-on'); }); });
   var rt; new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(size, 150); }).observe(hero);
 
   var x = 0, y = 0, lx = 0, ly = 0, has = false, lastInput = -1e9, running = false, visible = true, lastFrame = 0;
