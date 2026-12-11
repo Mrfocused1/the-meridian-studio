@@ -466,6 +466,7 @@ a.tlink.u{display:inline;border-bottom:0}a.tlink.u:hover{border-bottom:0}
 .faqs details p{font-size:17px;line-height:1.7;color:var(--fg);padding:6px 0 24px 22px;max-width:62ch}
 @keyframes ql-hue{0%{color:#0b8a82}33%{color:#3f7fe0}66%{color:#7f5fe0}100%{color:#d9623a}}
 h2.wmk-h{--xh:clamp(13px,1.5vw,21px);font-size:0;line-height:0;max-width:none;margin:0}
+.faqs details.closing[open] .lp path{stroke-dashoffset:1;opacity:0}
 @media(prefers-reduced-motion:reduce){.faqs .lp{animation:none}.faqs .lp path{transition:none}}
 .cta-end{text-align:center}
 .cta-end h2.wmk-c{--xh:clamp(12px,2.1vw,30px);max-width:none;margin:0 auto}.cta-end h2.wmk-c .wmk{margin-inline:auto}
@@ -779,5 +780,38 @@ function u(){t=false;var vh=innerHeight,r0=lis[0].getBoundingClientRect(),r1=lis
 addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});addEventListener('resize',u);u()})();
 </script>
 <script src="/js/footer-work.js?v=2" defer></script>
+<script>
+/* FAQ: smooth open/close (falls back to native <details> without JS) */
+(function(){
+var list=[].slice.call(document.querySelectorAll('.faqs details'));if(!list.length||!list[0].animate)return;
+var rm=window.matchMedia('(prefers-reduced-motion:reduce)'),D=460,E='cubic-bezier(.2,.8,.2,1)';
+list.forEach(function(d){d.removeAttribute('name')});
+function run(d,from,to,end){
+  if(d._a){d._a.onfinish=null;d._a.cancel()}
+  d.style.overflow='hidden';
+  var a=d._a=d.animate({height:[from+'px',to+'px']},{duration:D,easing:E});
+  a.onfinish=function(){d._a=null;d.style.overflow='';end&&end()};
+}
+function openIt(d){
+  var from=d.offsetHeight;d.classList.remove('closing');d._closing=false;d.open=true;
+  if(rm.matches){if(d._a){d._a.cancel();d._a=null}d.style.overflow='';return}
+  run(d,from,d.offsetHeight);
+}
+function closeIt(d){
+  if(!d.open)return;
+  if(rm.matches){d.open=false;return}
+  var from=d.offsetHeight,to=d.querySelector('summary').offsetHeight;
+  d._closing=true;d.classList.add('closing');
+  run(d,from,to,function(){d.open=false;d._closing=false;d.classList.remove('closing')});
+}
+list.forEach(function(d){
+  d.querySelector('summary').addEventListener('click',function(e){
+    e.preventDefault();
+    if(d.open&&!d._closing){closeIt(d)}
+    else{list.forEach(function(o){if(o!==d)closeIt(o)});openIt(d)}
+  });
+});
+})();
+</script>
 </body>
 </html>
