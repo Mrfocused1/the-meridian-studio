@@ -80,7 +80,7 @@ footer a{display:inline-block;padding:10px 0;text-decoration:underline;text-unde
 .copy h1{margin-bottom:14px}
 .points{grid-area:points;list-style:none;display:grid;gap:10px;color:var(--fg)}
 .points li{display:flex;gap:10px;align-items:flex-start}
-@media(max-width:879px){.copy{text-align:center}.wmark{width:min(78%,300px);margin-inline:auto}.copy h1{font-size:28px}.copy .lead{font-size:15px;line-height:1.6;margin-inline:auto;max-width:38ch}.points{justify-items:center;text-align:center;font-size:15px;gap:6px}}
+@media(max-width:879px){.copy{text-align:center}.wmark{width:min(78%,300px);margin-inline:auto}.copy h1{font-size:clamp(32px,3.6vw,60px)}.copy .lead{font-size:17px;line-height:1.7;margin-inline:auto;max-width:560px}.points{justify-items:center;text-align:center;font-size:16px;gap:6px}}
 .cf{grid-area:form;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 0 0 1px rgba(15,17,21,.05),0 24px 50px -24px rgba(15,17,21,.22);position:relative;display:flex;flex-direction:column;border-radius:28px;background:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid rgba(255,255,255,.7);padding:clamp(22px,3.2vw,40px);overflow:hidden;min-height:0}
 .cf input:focus,.cf textarea:focus,.cf button:focus{outline:none}
 .cf :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
@@ -366,18 +366,18 @@ section.hero{min-height:100svh;padding:74px 0 14px;display:flex;flex-direction:c
 .hero>.wrap{width:min(1120px,100% - 40px)}
 .hero .grid{gap:clamp(8px,1.7svh,20px)}
 .hero .wmark{width:min(68%,260px);margin-bottom:clamp(12px,2.6svh,24px)}
-.hero .copy h1{font-size:clamp(22px,3.7svh,28px);margin-bottom:clamp(18px,3.4svh,30px);max-width:none;text-wrap:wrap}
-.hero .copy .lead{font-size:clamp(13.5px,2.1svh,15px);line-height:1.5;max-width:none;text-wrap:pretty}
+.hero .copy h1{font-size:clamp(32px,3.6vw,60px);margin-bottom:clamp(18px,3.4svh,30px);max-width:none;text-wrap:balance}
+.hero .copy .lead{font-size:17px;line-height:1.7;max-width:560px;text-wrap:pretty}
 .hero .cf{padding-top:clamp(14px,2.2svh,22px);padding-bottom:clamp(12px,2svh,22px)}
 .hero .cf h2{margin-bottom:clamp(8px,1.6svh,18px)}
 .hero .cf .track{margin-bottom:clamp(12px,2.2svh,26px)}
 .hero .cf .ql{font-size:clamp(1.15rem,2.9svh,1.3rem);margin-bottom:clamp(8px,1.6svh,18px)}
 .hero .cf .nav{margin-top:clamp(4px,1.2svh,18px)}
 .hero .cf .micro{margin-top:clamp(2px,1svh,16px);font-size:.8rem}
-.hero .points{font-size:clamp(13px,1.95svh,15px);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(0px,.5svh,6px) 1.6em;padding-top:0;margin-top:0}
+.hero .points{font-size:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(0px,.5svh,6px) 1.6em;padding-top:0;margin-top:0}
 .hero .points li{display:block;white-space:nowrap}
 }
-@media(min-width:520px) and (max-width:879px){.hero .copy h1{font-size:min(28px,4.5vw);white-space:nowrap}}
+
 @media(min-width:880px){.nx2-grid{grid-template-columns:minmax(300px,40%) 1fr;gap:24px}
 .nx2-wheel{--R:max(460px,78vh);left:calc(50vw + clamp(110px,15vw,230px) - var(--R))}
 .nx2-steps li{min-height:74vh}.nx2-steps li:first-child{min-height:64vh}}
