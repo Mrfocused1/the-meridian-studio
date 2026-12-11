@@ -699,7 +699,7 @@ function submit(){
  if(ep){
   busy=true;nx.disabled=true;nxl.textContent='Sending…';err.hidden=true;
   fetch(ep,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
-   .then(function(r){if(!r.ok)throw 0;busy=false;nx.disabled=false;nxl.textContent='Send';succeed('Thanks, it\'s with us.','We\'ll reply within one working day with times for a call.')})
+   .then(function(r){if(!r.ok)throw 0;window.msTrack&&window.msTrack('Lead');busy=false;nx.disabled=false;nxl.textContent='Send';succeed('Thanks, it\'s with us.','We\'ll reply within one working day with times for a call.')})
    .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';mail()});
   return}
  mail();

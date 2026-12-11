@@ -523,7 +523,7 @@ function submit(){
  if(ep){
   busy=true;nx.disabled=true;nxl.textContent='Sending…';err.hidden=true;
   fetch(ep,{method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},body:JSON.stringify(d)})
-   .then(function(r){if(!r.ok)throw 0;done()})
+   .then(function(r){if(!r.ok)throw 0;window.msTrack&&window.msTrack('Lead');done()})
    .catch(function(){busy=false;nx.disabled=false;nxl.textContent='Send';mail()});
   return}
  mail();
