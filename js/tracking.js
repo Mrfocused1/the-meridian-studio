@@ -17,7 +17,7 @@
  * With an empty ID this file does nothing except define a no-op window.msTrack.
  */
 (function () {
-  var CONFIG = { META_PIXEL_ID: '1416624253656859' };
+  var CONFIG = { META_PIXEL_ID: '' /* was 1416624253656859; paste back to re-enable the consent bar + pixel */ };
 
   window.msTrack = function () { return null; };
   if (!CONFIG.META_PIXEL_ID) return;
