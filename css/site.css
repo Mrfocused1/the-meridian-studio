@@ -182,3 +182,8 @@ footer .flinks a+a::before{content:"·";display:inline-block;margin:0 .6em;color
 footer .wrap{grid-template-areas:"addr links" "copy copy"}
 footer .wrap>span:first-child{grid-area:copy;margin-top:14px;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);font-size:.82rem;color:#7f8695}
 @media(max-width:760px){footer .wrap{grid-template-areas:"links" "addr" "copy"}}
+
+/* footer: address removed */
+footer .wrap{grid-template-areas:"links" "copy";grid-template-columns:1fr}
+footer .flinks{text-align:left}
+@media(max-width:760px){footer .wrap{grid-template-areas:"links" "copy"}}
