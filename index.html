@@ -493,6 +493,18 @@ footer a:hover,footer .flinks a:hover,footer .faddr a:hover{color:#f4f3ee}
 .logo{display:inline-flex;align-items:center;min-height:44px}
 footer .flinks a,footer .faddr a,a.tlink.u{display:inline-block;padding:14px 6px;margin:-14px -6px}
 @media print{header,.menu,.fx,.ring,.gal,video,footer .ft-dots{display:none!important}body{background:#fff}.reveal-bg .under{display:none}a{color:#000}[data-mrv]{opacity:1!important;transform:none!important}}
+/* footer layout: tidy two-column desktop, clean stack on mobile */
+footer .wrap{display:grid;grid-template-columns:1fr auto;grid-template-areas:"copy links" "addr addr";column-gap:32px;row-gap:14px;align-items:start;padding-top:28px;border-top:1px solid rgba(255,255,255,.1);font-size:.9rem;line-height:1.6}
+footer .wrap>span:first-child{grid-area:copy}
+footer .flinks{grid-area:links;text-align:right}
+footer .faddr{grid-area:addr;flex-basis:auto;color:#7f8695}
+footer .faddr a{color:#a4aab8}
+@media(max-width:760px){footer .wrap{grid-template-columns:1fr;grid-template-areas:"links" "copy" "addr";row-gap:18px}footer .flinks{text-align:left;line-height:2.2}footer .faddr .sep{display:none}footer .faddr a{display:block;margin-top:2px}}
+footer a{text-decoration:none}
+footer .wrap{border-top:0;background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.1)) top/100% 1px no-repeat;background-origin:content-box;background-clip:content-box;padding-top:28px}
+footer .wrap{background-origin:border-box;background-clip:border-box;background-size:calc(100% - 40px) 1px;background-position:center top}
+footer .flinks a+a::before{content:"·";display:inline-block;margin:0 .6em;color:#7f8695;text-decoration:none}
+@media(max-width:760px){footer .flinks{display:flex;flex-wrap:wrap;gap:0 22px}footer .flinks a+a::before{display:none}}
 </style>
 <script src="js/reveal.js"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}</script><script defer src="/_vercel/insights/script.js"></script>
@@ -627,8 +639,8 @@ footer .flinks a,footer .faddr a,a.tlink.u{display:inline-block;padding:14px 6px
 
 <footer><picture class="ft-dots"><img src="images/logo-dots.svg" alt="The Meridian Studio" width="2970" height="310" ></picture><div class="wrap">
  <span>© <script>document.write(new Date().getFullYear())</script> The Meridian Studio</span>
- <span class="flinks"><a href="#work">Work</a> · <a href="#services">Services</a> · <a href="#faq">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="https://www.instagram.com/wearemeridianstudio/" target="_blank" rel="noopener">Instagram</a> · <a href="support.html">Support</a></span>
- <span class="faddr">The Meridian Studio, 124 City Road, London EC1V 2NX · <a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></span>
+ <span class="flinks"><a href="#work">Work</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="https://www.instagram.com/wearemeridianstudio/" target="_blank" rel="noopener">Instagram</a><a href="support.html">Support</a></span>
+ <span class="faddr">The Meridian Studio, 124 City Road, London EC1V 2NX<span class="sep"> · </span><a href="mailto:hello@themeridianstudio.co.uk">hello@themeridianstudio.co.uk</a></span>
 </div></footer>
 <script>
 (function(){var b=document.querySelector('.burger'),m=document.getElementById('menu'),hs,st;
