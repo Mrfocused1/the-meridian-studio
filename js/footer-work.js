@@ -1,7 +1,7 @@
 /* Footer "Work" link: open the full-screen menu with the Portfolio list expanded. */
 (function () {
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('footer a[href$="#work"]');
+    var a = e.target.closest && e.target.closest('footer a[href$="#work"], [data-open-portfolio]');
     if (!a) return;
     var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
     if (!burger || !menu) return; /* no menu on this page: follow the link as normal */
